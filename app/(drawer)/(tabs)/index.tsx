@@ -2,7 +2,7 @@ import Header, { HeaderIcon } from '@/components/Header';
 import ThemeScroller from '@/components/ThemeScroller';
 import React from 'react';
 import CustomCard from '@/components/CustomCard';
-import { View, Text, Pressable, Image } from 'react-native';
+import { View, Text, Pressable, Image, ImageBackground } from 'react-native';
 import Icon from '@/components/Icon';
 import useShadow from '@/utils/useShadow';
 import Section from '@/components/layout/Section';
@@ -46,19 +46,19 @@ const HomeScreen = () => {
                             style={{ elevation: 10, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6.84, shadowOffset: { width: 0, height: 4 } }}
                             className='bg-light-primary py-3 px-10 mb-8 mt-3  dark:bg-white/20 rounded-full relative'>
                             <Icon name="Search" className="absolute top-2.5 left-3 z-50" size={20} />
-                            <ThemedText className='text-black dark:text-white'>Search here</ThemedText>
+                            <ThemedText className='text-black dark:text-white'>Sök här</ThemedText>
                         </Pressable>
                     </Link>
 
                     <View>
-                        <Section title="Popular services" titleSize="lg" link="/screens/products" linkText="View all">
+                        <Section title="Populära kategorier" titleSize="lg" link="/screens/products" linkText="View all">
                             <CardScroller space={5} className='mt-1'>
-                                <CategorySelect bg="bg-teal-600" icon="MonitorCheck" title="Web design" />
-                                <CategorySelect bg="bg-sky-600" icon="Feather" title="Logo design" />
-                                <CategorySelect bg="bg-pink-600" icon="Video" title="Video editing" />
-                                <CategorySelect bg="bg-lime-600" icon="PenTool" title="Architecture" />
-                                <CategorySelect bg="bg-purple-600" icon="Facebook" title="Social media" />
-                                <CategorySelect bg="bg-orange-600" icon="Award" title="Marketing" />
+                                <CategorySelect bg="bg-teal-600" title="Skönhet" />
+                                <CategorySelect bg="bg-sky-600" title="Träning" />
+                                <CategorySelect bg="bg-pink-600" title="Hem & livsstil" />
+                                <CategorySelect bg="bg-lime-600" title="Mode" />
+                                <CategorySelect bg="bg-purple-600" title="Resor" />
+                                <CategorySelect bg="bg-orange-600" title="Barn och familj" />
                             </CardScroller>
                         </Section>
 
@@ -78,7 +78,7 @@ const HomeScreen = () => {
                                 </View>
                                 <View className='flex-row items-center justify-start bg-white rounded-full mr-auto py-1 px-4 mt-1'>
                                     <Text className="text-sm text-black">
-                                        View all
+                                        Visa alla
                                     </Text>
                                 </View>
                             </View>
@@ -163,7 +163,7 @@ export const SearchPressable = () => {
                 style={{ ...shadowPresets.card }}
                 className='bg-light-primary py-3 px-10   dark:bg-white/20 rounded-full relative flex-1'>
                 <Icon name="Search" className="absolute top-2.5 left-3 z-50" size={20} />
-                <ThemedText className='text-black dark:text-white'>Search here</ThemedText>
+                <ThemedText className='text-black dark:text-white'>Sök här</ThemedText>
             </Pressable>
         </Link>
     )
@@ -171,14 +171,17 @@ export const SearchPressable = () => {
 
 const CategorySelect = (props: any) => {
     return (
-        <Link href="/screens/products" asChild>
-            <Pressable className={`flex-col flex items-between py-4 pl-4 justify-between w-28  rounded-xl ${props.bg}`}>
-                <View className='flex items-start justify-start mb-6'>
-                    <Icon name={props.icon} strokeWidth={1.2} size={24} color="white" />
-                </View>
-                <Text className="text-xs w-full text-left font-semibold text-white mt-1">{props.title}</Text>
-            </Pressable>
-        </Link>
+        <ImageBackground
+            source={require('@/assets/img/beauty.png')}
+            className="h-32 w-28 rounded-xl overflow-hidden"
+            imageStyle={{ borderRadius: 12 }}
+        >
+            <Link href="/screens/products" asChild>
+                <Pressable className="flex-col justify-end pl-4 pr-3.5 pb-5 h-full w-full">
+                    <Text className="text-xs w-full text-right font-semibold text-white">{props.title}</Text>
+                </Pressable>
+            </Link>
+        </ImageBackground>
     )
 }
 

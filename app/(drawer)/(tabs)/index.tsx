@@ -51,7 +51,7 @@ const HomeScreen = () => {
                     </Link>
 
                     <View>
-                        <Section title="Populära kategorier" titleSize="lg" link="/screens/products" linkText="View all">
+                        <Section title="Kategorier" titleSize="lg" link="/screens/products" linkText="Visa alla">
                             <CardScroller space={5} className='mt-1'>
                                 <CategorySelect bg="bg-teal-600" title="Skönhet" />
                                 <CategorySelect bg="bg-sky-600" title="Träning" />
@@ -63,7 +63,7 @@ const HomeScreen = () => {
                         </Section>
 
                         <CustomCard
-                            backgroundImage={require('@/assets/img/banner-2.jpg')}
+                            backgroundImage={require('@/assets/img/findcreator.png')}
                             className='w-full mt-6'
                             rounded='xl'
                             overlayOpacity={0}
@@ -72,8 +72,8 @@ const HomeScreen = () => {
                             <View className="p-6 w-full h-64 flex flex-col justify-end">
                                 <View className="flex-row items-center justify-between">
                                     <View>
-                                        <Text className="text-white text-2xl font-outfit-bold">Created with Multia.</Text>
-                                        <Text className="text-white text-xs mb-3">Check latest works from our creators</Text>
+                                        <Text className="text-white text-2xl font-outfit-bold">Hitta din kreatör.</Text>
+                                        <Text className="text-white text-xs mb-3">Upptäck det senaste från våra kreatörer </Text>
                                     </View>
                                 </View>
                                 <View className='flex-row items-center justify-start bg-white rounded-full mr-auto py-1 px-4 mt-1'>
@@ -84,7 +84,7 @@ const HomeScreen = () => {
                             </View>
                         </CustomCard>
 
-                        <Section title="Recently viewed" titleSize="lg" className='pt-10' link="/screens/products" linkText="View all">
+                        <Section title="Senast visade" titleSize="lg" className='pt-10' link="/screens/products" linkText="Visa alla">
                             <CardScroller space={5} className='mt-1 pb-4' >
                                 <Card
                                     title="Have a website for your business"
@@ -125,27 +125,27 @@ const HomeScreen = () => {
                             </CardScroller>
                         </Section>
 
-                        <Section title="Popular users" titleSize="lg" className='mt-6' link="/screens/products" linkText="View all">
+                        <Section title="Populära kreatörer" titleSize="lg" className='mt-6' link="/screens/products" linkText="Visa alla">
 
                             <CardScroller space={5} className='mt-1 pb-4'>
-                                <PopularUsers image={require('@/assets/img/banner.jpg')} avatar={require('@/assets/img/thomino.jpg')} name="John Doe" location="New York" rating={4.5} descfiption="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit" />
-                                <PopularUsers image={require('@/assets/img/banner-4.jpg')} avatar={require('@/assets/img/thomino.jpg')} name="John Doe" location="New York" rating={4.5} descfiption="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit" />
-                                <PopularUsers image={require('@/assets/img/banner-3.jpg')} avatar={require('@/assets/img/thomino.jpg')} name="John Doe" location="New York" rating={4.5} descfiption="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit" />
+                                <PopularUsers image={require('@/assets/img/banner.jpg')} avatar={require('@/assets/img/thomino.jpg')} name="John Doe" rating={4.5} descfiption="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit" />
+                                <PopularUsers image={require('@/assets/img/banner-4.jpg')} avatar={require('@/assets/img/thomino.jpg')} name="John Doe" rating={4.5} descfiption="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit" />
+                                <PopularUsers image={require('@/assets/img/banner-3.jpg')} avatar={require('@/assets/img/thomino.jpg')} name="John Doe" rating={4.5} descfiption="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit" />
                             </CardScroller>
                         </Section>
 
-                        <Section title="Upcoming events" titleSize="lg" className='mt-10' link="/screens/products" linkText="View all">
+                        <Section title="Plattformar" titleSize="lg" className='mt-10' link="/screens/products" linkText="Visa alla">
 
                             <CardScroller space={5} className='mt-1'>
                                 <View className='w-80'>
-                                    <EventCard image={require('@/assets/img/banner.jpg')} title="Web dev conference" location="New York" />
-                                    <EventCard image={require('@/assets/img/banner-4.jpg')} title="Figma workshop" location="Barcelona" />
-                                    <EventCard image={require('@/assets/img/banner-2.jpg')} title="Cursor discovery" location="New York" />
+                                    <EventCard image={require('@/assets/img/tik-tok.png')} title="Tiktok" location="New York" />
+                                    <EventCard image={require('@/assets/img/instagram.png')} title="Instagram" location="Barcelona" />
+                                    <EventCard image={require('@/assets/img/youtube.png')} title="Youtube" location="New York" />
                                 </View>
                                 <View className='w-80'>
-                                    <EventCard image={require('@/assets/img/banner-2.jpg')} title="Web dev conference" location="New York" />
-                                    <EventCard image={require('@/assets/img/banner-3.jpg')} title="Figma workshop" location="New York" />
-                                    <EventCard image={require('@/assets/img/banner.jpg')} title="Cursor discovery" location="New York" />
+                                    <EventCard image={require('@/assets/img/snapchat.png')} title="Snapchat" location="New York" />
+                                    <EventCard image={require('@/assets/img/facebook.png')} title="Facebook" location="New York" />
+                                    <EventCard image={require('@/assets/img/twitter.png')} title="Twitter" location="New York" />
                                 </View>
                             </CardScroller>
                         </Section>
@@ -189,24 +189,26 @@ const PopularUsers = (props: any) => {
     return (
         <Link href="/screens/user-profile" asChild>
             <Pressable
-            style={{
-                ...shadowPresets.card
-            }}
-            className="w-80 rounded-xl  bg-neutral-100 dark:bg-dark-secondary">
-                <Image source={props.image} className="w-full h-36 rounded-xl" />
-                <View className='p-4 pt-0 items-start -mt-10'>
-                    <View className='rounded-full border-4 border-light-secondary dark:border-dark-secondary'>
-                        <Avatar src={props.avatar} size="lg" />
+                style={shadowPresets.card}
+                className="w-40 rounded-xl bg-transparent items-center p-0"
+            >
+                <View className="w-full h-60 rounded-xl overflow-hidden relative">
+                    <Image source={props.avatar} className="w-full h-full rounded-xl" resizeMode="cover" />
+                    <View className="absolute bottom-2 left-2">
+                        <ThemedText className='text-sm font-semibold text-white dark:text-white'>{props.name}</ThemedText>
                     </View>
-                    <View className='w-full flex-row items-center justify-between'>
-                        <ThemedText className='text-base font-semibold mt-2'>{props.name}</ThemedText>
-                        <ShowRating rating={props.rating} />
+                    <View className="absolute bottom-2 right-2">
+                        <ShowRating rating={props.rating} className="text-white" color="white" />
                     </View>
-                    <View className='w-full flex-row items-center justify-start opacity-50'>
-                        <Icon name="MapPin" size={12} />
-                        <ThemedText className='text-xs ml-1'>{props.location}</ThemedText>
-                    </View>
-                    <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext mt-3'>{props.descfiption}</ThemedText>
+                </View>
+                <View className="w-full px-2 pb-2 mt-2">
+                    <ThemedText
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                        className="text-xs text-gray-600 dark:text-gray-300 font-light"
+                    >
+                        Skönhet, Mode, Inredning, Resor
+                    </ThemedText>
                 </View>
             </Pressable>
         </Link>
@@ -223,10 +225,7 @@ const EventCard = (props: any) => {
             <Image source={props.image} className=" w-16 h-16 rounded-xl" />
             <View className='ml-4'>
                 <ThemedText className='text-sm font-semibold  '>{props.title}</ThemedText>
-                <View className='flex-row items-center opacity-50'>
-                    <Icon name="MapPin" size={12} />
-                    <ThemedText className='text-xs ml-1'>{props.location}</ThemedText>
-                </View>
+                <ThemedText className='text-xs text-gray-500'>Upptäck innehåll på {props.title}</ThemedText>
             </View>
         </Pressable>
     )

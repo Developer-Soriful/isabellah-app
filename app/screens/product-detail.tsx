@@ -25,14 +25,14 @@ import { BlurView } from 'expo-blur';
 import AnimatedView from '@/components/AnimatedView';
 const service = {
     id: 1,
-    title: 'Professional Logo Design Package',
-    description: 'I will create a modern, versatile logo for your brand with unlimited revisions until you are 100% satisfied. This package includes multiple concepts and all source files for print and digital use.',
-    price: '$85',
+    title: 'UGC-video för hudvårdsmärke',
+    description: 'Jag skapar en autentisk UGC-video där jag visar hur jag använder era produkter och berättar om min upplevelse. Perfekt för annonser eller sociala medier. Levereras i vertikalt format.',
+    price: '950 kr',
     features: {
-        revisions: 'Unlimited',
-        deliveryDays: '3-5 days',
-        concepts: '3 initial concepts',
-        sourceFiles: 'Included (AI, EPS, SVG, PNG, JPG)',
+        revisions: 'Obegränsat',
+        deliveryDays: '3-5 dagar',
+        contentType: 'Video',
+        contentCount: '1 video + 2 bilder',
     },
     ratings: {
         overall: 4.9,
@@ -43,10 +43,10 @@ const service = {
     },
     provider: {
         id: 101,
-        name: 'Alex Thompson',
+        name: 'Emma Larsson',
         avatar: require('@/assets/img/user-3.jpg'),
-        location: 'San Francisco, CA',
-        joinedDate: 'January 2022'
+        location: 'Stockholm, Sverige',
+        joinedDate: 'Mars 2024'
     },
     images: [
         require('@/assets/img/service-1.jpg'),
@@ -59,57 +59,57 @@ const service = {
 const reviewsData = [
     {
         rating: 5,
-        description: "Absolutely amazing work! Alex delivered the perfect logo for my business. The communication was excellent throughout the process.",
-        date: "May 15, 2023",
-        username: "Sarah M.",
-        avatar: "https://randomuser.me/api/portraits/women/44.jpg"
+        description: "Emma levererade en fantastisk UGC-video som verkligen fångade vår produkt. Väldigt naturlig och engagerande!",
+        date: "Juni 12, 2024",
+        username: "SkincareLab",
+        avatar: "https://randomuser.me/api/portraits/women/65.jpg"
     },
     {
         rating: 5,
-        description: "Incredible attention to detail. I received multiple concepts and all were great. The final design exceeded my expectations!",
-        date: "April 3, 2023",
-        username: "Michael T.",
-        avatar: "https://randomuser.me/api/portraits/men/45.jpg"
+        description: "Vi är supernöjda! Hon följde briefen perfekt och levererade både video och bilder i toppkvalitet.",
+        date: "Maj 30, 2024",
+        username: "Glow Essentials",
+        avatar: "https://randomuser.me/api/portraits/men/42.jpg"
     },
     {
         rating: 4,
-        description: "Great quality work and very responsive. Would definitely recommend and use again for future projects.",
-        date: "March 22, 2023",
-        username: "Jessica K.",
-        avatar: "https://randomuser.me/api/portraits/women/63.jpg"
+        description: "Bra kvalitet och snabb leverans. Vi hade några ändringar, men Emma fixade dem direkt.",
+        date: "Maj 8, 2024",
+        username: "Nordic Skin",
+        avatar: "https://randomuser.me/api/portraits/women/58.jpg"
     },
     {
         rating: 5,
-        description: "Fantastic service! The logo perfectly captures my brand identity. Very professional and accommodating with revisions.",
-        date: "February 18, 2023",
-        username: "David R.",
-        avatar: "https://randomuser.me/api/portraits/men/67.jpg"
+        description: "Väldigt proffsig och resultatet blev bättre än väntat. Rekommenderas varmt för UGC inom skönhet.",
+        date: "April 22, 2024",
+        username: "PureGlow",
+        avatar: "https://randomuser.me/api/portraits/men/53.jpg"
     }
 ];
 
 const recommendedServices = [
     {
         id: 2,
-        title: "Website Development",
-        price: "$250",
+        title: "UGC för hårvård",
+        price: "790 kr",
         image: require('@/assets/img/service-1.jpg'),
     },
     {
         id: 3,
-        title: "Social Media Graphics",
-        price: "$65",
+        title: "Produktfoto för e-handel",
+        price: "650 kr",
         image: require('@/assets/img/service-3.jpg'),
     },
     {
         id: 4,
-        title: "Brand Identity Package",
-        price: "$150",
+        title: "Unboxing-video med röst",
+        price: "850 kr",
         image: require('@/assets/img/service-4.jpg'),
     },
     {
         id: 5,
-        title: "Custom Illustrations",
-        price: "$95",
+        title: "Lifestyle-foto med produkt",
+        price: "700 kr",
         image: require('@/assets/img/service-2.jpg'),
     },
 ];
@@ -120,7 +120,7 @@ const ServiceDetail = () => {
     const insets = useSafeAreaInsets();
 
     const totalPrice = expressDelivery
-        ? `$${(parseFloat(service.price.replace('$', '')) + 24).toFixed(2)}`
+        ? `${(parseFloat(service.price.replace(/[^\d.]/g, '')) + 24).toFixed(0)} kr`
         : service.price;
 
     const handleShare = async () => {
@@ -190,12 +190,12 @@ const ServiceDetail = () => {
                     <Divider className="mb-4 mt-8" />
 
                     {/* Service Features */}
-                    <Section title="Features" titleSize="lg" className="mb-6 mt-2">
+                    <Section title="Detta ingår" titleSize="lg" className="mb-6 mt-2">
                         <View className="mt-3">
-                            <FeatureItem icon="Repeat" label="Revisions" value={service.features.revisions} />
-                            <FeatureItem icon="Clock" label="Delivery Time" value={service.features.deliveryDays} />
-                            <FeatureItem icon="Layers" label="Initial Concepts" value={service.features.concepts} />
-                            <FeatureItem icon="FileText" label="Source Files" value={service.features.sourceFiles} />
+                            <FeatureItem icon="Repeat" label="Justeringar" value={service.features.revisions} />
+                            <FeatureItem icon="Clock" label="Leveranstid" value={service.features.deliveryDays} />
+                            <FeatureItem icon="Camera" label="Innehållstyp" value={service.features.contentType} />
+                            <FeatureItem icon="Image" label="Antal innehåll" value={service.features.contentCount} />
                         </View>
                     </Section>
 
@@ -205,22 +205,22 @@ const ServiceDetail = () => {
                     <View className="flex-row items-center justify-between">
                         <Switch
                             icon="Zap"
-                            label="Express Delivery (24-48 hours)"
-                            description="Get your design with priority support"
+                            label="Express leverans (24-48 hours)"
+                            description="Om ingen fysisk produkt behövs börjar leveranstiden direkt"
                             value={expressDelivery}
                             onChange={setExpressDelivery}
                             className="flex-1 py-3"
                         />
-                        <ThemedText className="font-medium ml-2">+$24</ThemedText>
+                        <ThemedText className="font-medium ml-2">+24 kr</ThemedText>
                     </View>
 
                     <Divider className="my-4" />
 
                     {/* Ratings & Reviews */}
                     <Section
-                        title="Reviews"
+                        title="Recensioner"
                         titleSize="lg"
-                        subtitle={`${service.ratings.reviews} reviews`}
+                        subtitle={`${service.ratings.reviews} recensioner`}
                         className="mb-6"
                     >
                         <View className="mt-4 bg-light-secondary dark:bg-dark-secondary p-4 rounded-lg">
@@ -232,13 +232,13 @@ const ServiceDetail = () => {
                             </View>
 
                             <View className="space-y-2">
-                                <RatingItem label="Communication" rating={service.ratings.communication} />
-                                <RatingItem label="Quality of Service" rating={service.ratings.quality} />
-                                <RatingItem label="Value for Money" rating={service.ratings.value} />
+                                <RatingItem label="Kommunikation" rating={service.ratings.communication} />
+                                <RatingItem label="Kvalite" rating={service.ratings.quality} />
+                                <RatingItem label="Leverans i tid" rating={service.ratings.value} />
                             </View>
                         </View>
 
-                        <ThemedText className="mt-6 mb-3 font-semibold text-lg">Client Reviews</ThemedText>
+                        <ThemedText className="mt-6 mb-3 font-semibold text-lg">Kundomdömen</ThemedText>
                         <CardScroller className="mt-1" space={10}>
                             {reviewsData.map((review, index) => (
                                 <View key={index} className="w-[280px] bg-light-secondary dark:bg-dark-secondary p-4 rounded-lg">
@@ -265,7 +265,7 @@ const ServiceDetail = () => {
                     <Divider className="my-4" />
 
                     {/* Recommended Services */}
-                    <Section title="You might also like" titleSize='lg' className='mb-4'>
+                    <Section title="Du kanske också gillar" titleSize='lg' className='mb-4'>
                         <CardScroller className='mt-1' space={5}>
                             {recommendedServices.map((item) => (
                                 <Card
@@ -297,12 +297,12 @@ const ServiceDetail = () => {
                 >
                     <Image source={require('@/assets/img/service-1.jpg')} className='w-14 h-14 rounded-xl mr-4' />
                     <View>
-                        <ThemedText className='text-xs opacity-60'>Service total</ThemedText>
+                        <ThemedText className='text-xs opacity-60'>Totalt pris</ThemedText>
                         <ThemedText className='text-2xl font-bold'>{totalPrice}</ThemedText>
                     </View>
                     <View className='flex-row gap-x-6 items-center ml-auto'>
                         <Button
-                            title='Book Now'
+                            title='Boka nu'
                             className='bg-black dark:bg-white ml-6 px-8'
                             textClassName='text-white dark:text-black'
                             size='large'

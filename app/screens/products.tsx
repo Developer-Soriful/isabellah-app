@@ -21,41 +21,41 @@ const { width } = Dimensions.get('window');
 const products = [
     {
         id: 1,
-        title: 'Design wordpress website with tailwind css',
-        price: '$29.99',
+        title: 'TikTok-video med produktfokus',
+        price: '29.99 kr',
         rating: 4.8,
         image: require('@/assets/img/service-1.jpg'),
-        badge: 'New',
+        badge: 'Ny',
     },
     {
         id: 2,
-        title: 'Do modern responsive website',
-        price: '$59.99',
+        title: 'Instagram Reels med röstpålägg',
+        price: '59.99 kr',
         rating: 4.6,
         image: require('@/assets/img/service-2.jpg'),
-        badge: 'Sale',
+        badge: 'Kampanj',
     },
     {
         id: 3,
-        title: 'Figma landing page, sass website',
-        price: '$89.99',
+        title: 'Unboxing-video i hemmiljö',
+        price: '89.99 kr',
         rating: 4.9,
         image: require('@/assets/img/service-3.jpg'),
     },
     {
         id: 4,
-        title: 'Design or build responsive website with tailwind css',
-        price: '$79.99',
+        title: 'Uppackningsvideo med manus',
+        price: '79.99 kr',
         rating: 4.7,
         image: require('@/assets/img/service-4.jpg'),
     },
     {
         id: 5,
-        title: 'Design wordpress website with tailwind css',
-        price: '$29.99',
+        title: 'Produktrecension i vloggstil',
+        price: '29.99 kr',
         rating: 4.8,
         image: require('@/assets/img/service-1.jpg'),
-        badge: 'New',
+        badge: 'Ny',
     }
 
 ];
@@ -81,15 +81,15 @@ export default function ProductsScreen() {
             />
 
             <ThemeScroller>
-                <Section className='mt-4 mb-8' title="Website design" subtitle="Choose from a variety of website designs" titleSize="3xl" />
+                <Section className='mt-4 mb-8' title="Skönhet" subtitle="Hyr en kreatörer inom denna kategori" titleSize="3xl" />
                 <CardScroller className='mb-4'>
-                    <Chip icon="SlidersHorizontal" size='lg' label="All" href="/screens/filters" />
-                    <SelectableChip initialLabel="Flat" />
-                    <SelectableChip initialLabel="Illustration" />
-                    <SelectableChip initialLabel="Animated" />
-                    <SelectableChip initialLabel="3D" />
-                    <SelectableChip initialLabel="Logo" />
-                    <SelectableChip initialLabel="Branding" />
+                    <Chip icon="SlidersHorizontal" size='lg' label="Alla" href="/screens/filters" />
+                    <SelectableChip initialLabel="Video" />
+                    <SelectableChip initialLabel="Foto" />
+                    <SelectableChip initialLabel="Recension" />
+                    <SelectableChip initialLabel="Unboxing" />
+                    <SelectableChip initialLabel="Tutorial" />
+                    <SelectableChip initialLabel="Vlogg" />
                 </CardScroller>
 
                 {isGridView ? (

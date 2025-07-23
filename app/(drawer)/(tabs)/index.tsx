@@ -53,12 +53,12 @@ const HomeScreen = () => {
                     <View>
                         <Section title="Kategorier" titleSize="lg" link="/screens/products" linkText="Visa alla">
                             <CardScroller space={5} className='mt-1'>
-                                <CategorySelect bg="bg-teal-600" title="Skönhet" />
-                                <CategorySelect bg="bg-sky-600" title="Träning" />
-                                <CategorySelect bg="bg-pink-600" title="Hem & livsstil" />
-                                <CategorySelect bg="bg-lime-600" title="Mode" />
-                                <CategorySelect bg="bg-purple-600" title="Resor" />
-                                <CategorySelect bg="bg-orange-600" title="Barn och familj" />
+                                <CategorySelect image={require('@/assets/img/beauty.jpg')} bg="bg-teal-600" title="Skönhet" />
+                                <CategorySelect image={require('@/assets/img/health.png')} bg="bg-sky-600" title="Hälsa" />
+                                <CategorySelect image={require('@/assets/img/fashion.jpg')} bg="bg-lime-600" title="Mode" />
+                                <CategorySelect image={require('@/assets/img/travels.jpg')} bg="bg-purple-600" title="Resor" />
+                                <CategorySelect image={require('@/assets/img/home.jpg')} bg="bg-pink-600" title="Hem" />
+                                <CategorySelect image={require('@/assets/img/lifestyle.jpg')} bg="bg-lime-600" title="Livsstil" />
                             </CardScroller>
                         </Section>
 
@@ -172,7 +172,7 @@ export const SearchPressable = () => {
 const CategorySelect = (props: any) => {
     return (
         <ImageBackground
-            source={require('@/assets/img/beauty.png')}
+            source={props.image}
             className="h-32 w-28 rounded-xl overflow-hidden"
             imageStyle={{ borderRadius: 12 }}
         >
@@ -205,7 +205,7 @@ const PopularUsers = (props: any) => {
                     <ThemedText
                         numberOfLines={1}
                         ellipsizeMode="tail"
-                        className="text-xs text-gray-600 dark:text-gray-300 font-light"
+                        className="text-xs text-gray-600 dark:text-gray-300 font-normal"
                     >
                         Skönhet, Mode, Inredning, Resor
                     </ThemedText>

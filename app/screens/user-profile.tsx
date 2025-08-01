@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Image, TouchableOpacity, Text, Share } from 'react-native';
+import { Video, ResizeMode } from 'expo-av';
+import { ScrollView } from 'react-native';
 import { router, Link } from 'expo-router';
 import ThemeTabs, { ThemeTab } from '@/components/ThemeTabs';
 import ThemedText from '@/components/ThemedText';
@@ -17,17 +19,17 @@ export default function UserProfileScreen() {
     const user = {
         id: 1,
         name: 'Alex Johnson',
-        location: 'New York, USA',
+        location: 'Stockholm, Sverige',
         rating: 4.9,
         reviewCount: 78,
-        bio: 'Full-stack web developer with 6+ years of experience specializing in React and Node.js. I build responsive, scalable web applications with a focus on performance and modern UX/UI principles.',
+        bio: 'Jag älskar shopping, träning och att skapa inspirerande innehåll inom hudvård, hår och kläder. Jag anpassar mig lätt efter ditt varumärke och era önskemål. Skicka gärna ett meddelande om du vill samarbeta!',
         features: {
-            experience: '6+ years',
-            projects: '85+ completed',
-            response: '1 hour',
-            languages: 'JavaScript, TypeScript, Python'
+            experience: '1+ år',
+            projects: '85+ avklarade',
+            response: '1 h',
+            platforms: 'Tiktok, Instagram'
         },
-        specialties: ['React', 'Node.js', 'MongoDB', 'AWS', 'Next.js'],
+        specialties: ['Hudvård', 'Pilates', 'Hund', 'Hårvård', 'Kläder'],
         services: [
             { id: 1, title: 'Custom Website Development', price: '$2,500', image: 'https://images.unsplash.com/photo-1547658719-da2b51169166', rating: 4.8 },
             { id: 2, title: 'Web App Development', price: '$4,800', image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e', rating: 4.9 },
@@ -36,10 +38,31 @@ export default function UserProfileScreen() {
             { id: 5, title: 'E-commerce Solutions', price: '$3,500', image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3', rating: 4.6 },
         ],
         reviews: [
-            { id: 1, user: 'Jamie Wilson', avatar: 'https://randomuser.me/api/portraits/women/44.jpg', rating: 5, content: 'Alex built an amazing web app for our startup. Clean code, excellent communication, and delivered on time!', date: '2 weeks ago' },
-            { id: 2, user: 'Michael Chen', avatar: 'https://randomuser.me/api/portraits/men/45.jpg', rating: 5, content: 'Incredibly talented developer who solved complex problems with elegant solutions. Will hire again!', date: '1 month ago' },
-            { id: 3, user: 'Sarah Miller', avatar: 'https://randomuser.me/api/portraits/women/63.jpg', rating: 4, content: 'Great work on our e-commerce site. Performance is excellent and the UI is beautiful.', date: '2 months ago' },
-        ]
+            { 
+              id: 1, 
+              user: 'Jamie Wilson', 
+              avatar: 'https://randomuser.me/api/portraits/women/44.jpg', 
+              rating: 5, 
+              content: 'Alex är otroligt professionell och skapade engagerande innehåll som verkligen ökade vår synlighet. Rekommenderas varmt!', 
+              date: '2 veckor sedan' 
+            },
+            { 
+              id: 2, 
+              user: 'Michael Chen', 
+              avatar: 'https://randomuser.me/api/portraits/men/45.jpg', 
+              rating: 5, 
+              content: 'Fantastisk kreativitet och snabb respons! Samarbetet med Alex överträffade våra förväntningar.', 
+              date: '1 månad sedan' 
+            },
+            { 
+              id: 3, 
+              user: 'Sarah Miller', 
+              avatar: 'https://randomuser.me/api/portraits/women/63.jpg', 
+              rating: 4, 
+              content: 'Bra innehåll med hög kvalitet. Kommunikation och leverans fungerade smidigt.', 
+              date: '2 månader sedan' 
+            },
+        ],
     };
 
     // Profile header component
@@ -64,7 +87,7 @@ export default function UserProfileScreen() {
                     <View className="flex-1 pl-4 pb-2">
                         <View className="flex-row items-center justify-end">
                             <ShowRating rating={user.rating} />
-                            <ThemedText className="ml-1 font-normal opacity-50">({user.reviewCount} reviews)</ThemedText>
+                            <ThemedText className="ml-1 font-normal opacity-50">({user.reviewCount} omdömen)</ThemedText>
                         </View>
                     </View>
                 </View>
@@ -151,7 +174,7 @@ export default function UserProfileScreen() {
     const handleShare = async () => {
         try {
             await Share.share({
-                message: `Check out this provider: ${user.name}`,
+                message: `Vill du samarbeta med ${user.name}? Spana in profilen!`,
                 title: user.name
             });
         } catch (error) {
@@ -175,7 +198,7 @@ export default function UserProfileScreen() {
                 type="fixed"
 
             >
-                <ThemeTab name="About">
+                <ThemeTab name="Om mig">
                     <View className="p-4">
                         <Section titleSize="md" title="Bio" className="">
                             <View className="mt-2">
@@ -183,16 +206,16 @@ export default function UserProfileScreen() {
                             </View>
                         </Section>
                         <Divider className='my-8' />
-                        <Section title="Provider Details" titleSize="md" className="">
+                        <Section title="Profilinformation" titleSize="md" className="">
                             <View className="mt-3 bg-light-primary dark:bg-dark-primary rounded-lg">
-                                <FeatureItem icon="Clock" label="Experience" value={user.features.experience} />
-                                <FeatureItem icon="CheckCircle" label="Projects" value={user.features.projects} />
-                                <FeatureItem icon="MessageCircle" label="Response Time" value={user.features.response} />
-                                <FeatureItem icon="Globe" label="Languages" value={user.features.languages} />
+                                <FeatureItem icon="Clock" label="Erfarenhet" value={user.features.experience} />
+                                <FeatureItem icon="CheckCircle" label="Projekt" value={user.features.projects} />
+                                <FeatureItem icon="MessageCircle" label="Svarstid" value={user.features.response} />
+                                <FeatureItem icon="Globe" label="Plattformar" value={user.features.platforms} />
                             </View>
                         </Section>
                         <Divider className='my-8' />
-                        <Section titleSize="md" title="Specialties" className="mb-4">
+                        <Section titleSize="md" title="Specialiteter" className="mb-4">
                             <View className="flex-row flex-wrap mt-2">
                                 {user.specialties.map((specialty, index) => (
                                     <View
@@ -204,10 +227,29 @@ export default function UserProfileScreen() {
                                 ))}
                             </View>
                         </Section>
+                        <Divider className='my-8' />
+                        <Section titleSize="md" title="Content" className="mb-4">
+                          <View className="mt-3">
+                            <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} className="flex-row gap-4">
+                              {[1, 2, 3].map((index) => (
+                                <Video
+                                  key={index}
+                                  source={require('@/assets/img/videoprofile.mov')}
+                                  rate={1.0}
+                                  volume={1.0}
+                                  isMuted={false}
+                                  resizeMode={ResizeMode.COVER}
+                                  useNativeControls
+                                  style={{ width: 240, height: 400, borderRadius: 12 }}
+                                />
+                              ))}
+                            </ScrollView>
+                          </View>
+                        </Section>
                     </View>
                 </ThemeTab>
 
-                <ThemeTab name="Services">
+                <ThemeTab name="Uppdrag">
                     <View className="p-4">
                         {user.services.map(service => (
                             <ServiceCard
@@ -222,7 +264,7 @@ export default function UserProfileScreen() {
                     </View>
                 </ThemeTab>
 
-                <ThemeTab name="Reviews">
+                <ThemeTab name="Omdömen">
                     {renderReviews()}
                 </ThemeTab>
             </ThemeTabs>

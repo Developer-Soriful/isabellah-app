@@ -34,7 +34,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'flex' : 'none' }}
             >
-              <TabButton labelAnimated={true} icon="LayoutGrid">Dashboard</TabButton>
+              <TabButton labelAnimated={true} icon="LayoutGrid">Översikt</TabButton>
             </TabTrigger>
             
             <TabTrigger 
@@ -43,7 +43,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'flex' : 'none' }}
             >
-              <TabButton labelAnimated={true} icon="FileText">Orders</TabButton>
+              <TabButton labelAnimated={true} icon="FileText">Ordrar</TabButton>
             </TabTrigger>
             
             <TabTrigger 
@@ -52,7 +52,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'flex' : 'none' }}
             >
-              <TabButton labelAnimated={true} icon="PieChart">Analytics</TabButton>
+              <TabButton labelAnimated={true} icon="PieChart">Analys</TabButton>
             </TabTrigger>
             
             <TabTrigger 
@@ -61,7 +61,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'flex' : 'none' }}
             >
-              <TabButton labelAnimated={true} icon="MessageSquare" hasBadge>Chat</TabButton>
+              <TabButton labelAnimated={true} icon="MessageSquare" hasBadge>Meddelanden</TabButton>
             </TabTrigger>
 
             {/* Consumer mode tabs */}
@@ -71,7 +71,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
-              <TabButton labelAnimated={true} icon="Home">Home</TabButton>
+              <TabButton labelAnimated={true} icon="Home">Hem</TabButton>
             </TabTrigger>
             
             <TabTrigger 
@@ -80,7 +80,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
-              <TabButton labelAnimated={true} icon="Package">Orders</TabButton>
+              <TabButton labelAnimated={true} icon="Package">Ordrar</TabButton>
             </TabTrigger>
             
             <TabTrigger 
@@ -89,7 +89,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
-              <TabButton labelAnimated={true} icon="Search">Search</TabButton>
+              <TabButton labelAnimated={true} icon="Search">Sök</TabButton>
             </TabTrigger>
             
             <TabTrigger 
@@ -98,7 +98,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
-              <TabButton labelAnimated={true} icon="Bookmark">Bookmarks</TabButton>
+              <TabButton labelAnimated={true} icon="Bookmark">Favoriter</TabButton>
             </TabTrigger>
 
             {/* Profile tab - always visible */}

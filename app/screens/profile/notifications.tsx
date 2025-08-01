@@ -40,15 +40,15 @@ const NotificationsScreen = () => {
         ]}
         />
       <ThemedScroller >
-      <Section titleSize='3xl' className='mt-10 pb-10' title="Notifications" subtitle="Manage how you receive notifications and updates" />  
+      <Section titleSize='3xl' className='mt-10 pb-10' title="Aviseringar" subtitle="Hantera hur du får aviseringar och uppdateringar" />  
 
         <View className="mb-8">
-          <ThemedText className="text-lg font-bold mb-4">Push Notifications</ThemedText>
+          <ThemedText className="text-lg font-bold mb-4">Push-aviseringar</ThemedText>
           
           
             <Switch 
-              label="Order Updates"
-              description="Get notified about your order status"
+              label="Beställningsuppdateringar"
+              description="Få notiser om din beställningsstatus"
               value={notifications.orderUpdates}
               onChange={(value) => handleToggle('orderUpdates', value)}
               disabled={!notifications.pushEnabled}
@@ -56,17 +56,18 @@ const NotificationsScreen = () => {
             />
             
             <Switch 
-              label="Promotions"
-              description="Sales, discounts and special offers"
+              label="Kampanjer"
+              description="Erbjudanden, rabatter och specialerbjudanden"
               value={notifications.promotions}
               onChange={(value) => handleToggle('promotions', value)}
               disabled={!notifications.pushEnabled}
               className="mb-4"
             />
             
+            {/*
             <Switch 
-              label="New Arrivals"
-              description="Be the first to know about new products"
+              label="Nya produkter"
+              description="Var först med att få veta om nya produkter"
               value={notifications.newArrivals}
               onChange={(value) => handleToggle('newArrivals', value)}
               disabled={!notifications.pushEnabled}
@@ -74,8 +75,8 @@ const NotificationsScreen = () => {
             />
             
             <Switch 
-              label="Back in Stock"
-              description="When items you're interested in are available"
+              label="Tillbaka i lager"
+              description="När produkter du är intresserad av finns tillgängliga"
               value={notifications.backInStock}
               onChange={(value) => handleToggle('backInStock', value)}
               disabled={!notifications.pushEnabled}
@@ -83,29 +84,32 @@ const NotificationsScreen = () => {
             />
             
             <Switch 
-              label="Price Drops"
-              description="Get notified when items in your wishlist drop in price"
+              label="Prisfall"
+              description="Få notiser när produkter på din önskelista sjunker i pris"
               value={notifications.priceDrops}
               onChange={(value) => handleToggle('priceDrops', value)}
               disabled={!notifications.pushEnabled}
               className="mb-2"
             />
+            */}
         </View>
 
         <View className="mt-8">
-          <ThemedText className="text-lg font-bold mb-4">Email Notifications</ThemedText>
+          <ThemedText className="text-lg font-bold mb-4">E-postaviseringar</ThemedText>
           
+          {/*
           <Switch 
-            label="Delivery Updates"
-            description="Tracking information and delivery confirmations"
+            label="Leveransuppdateringar"
+            description="Spårningsinformation och leveransbekräftelser"
             value={notifications.deliveryUpdates}
             onChange={(value) => handleToggle('deliveryUpdates', value)}
             className="mb-4"
           />
+          */}
           
           <Switch 
-            label="Marketing Emails"
-            description="Newsletters, promotions and product recommendations"
+            label="Marknadsföringsmail"
+            description="Nyhetsbrev, kampanjer och produktrekommendationer"
             value={notifications.marketingEmails}
             onChange={(value) => handleToggle('marketingEmails', value)}
             className="mb-2"

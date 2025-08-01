@@ -55,7 +55,8 @@
     "react-native-svg": "15.11.2",
     "react-native-web": "^0.20.0",
     "tailwind-merge": "^3.0.2",
-    "victory-native": "^37.3.6"
+    "victory-native": "^37.3.6",
+    "expo-av": "~15.1.7"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

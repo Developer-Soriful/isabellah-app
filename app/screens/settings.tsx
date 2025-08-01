@@ -12,14 +12,14 @@ export default function ProfileScreen() {
         <AnimatedView className='flex-1 bg-light-primary dark:bg-dark-primary' animation='fadeIn' duration={350} playOnlyOnce={false}   >
             <Header showBackButton />
             <ThemedScroller>
-                <Section titleSize='3xl' className='pt-4 pb-10 px-4' title="Settings" subtitle="Manage your account settings" />
+                <Section titleSize='3xl' className='pt-4 pb-10 px-4' title="Inställningar" subtitle="Hantera dina kontoinställningar" />
 
                 <View className='px-4'>
-                    <ListLink title="Payments" description="Manage payment methods" icon="CreditCard" href="/screens/profile/payments" />
-                    <ListLink title="Notifications" description="Push notifications, email notifications" icon="Bell" href="/screens/profile/notifications" />
-                    <ListLink title="Currency" description="USD - United states dollar" icon="DollarSign" href="/screens/profile/currency" />
-                    <ListLink title="Help" description="Contact support" icon="HelpCircle" href="/screens/help" />
-                    <ListLink title="Logout" description="Logout from your account" icon="LogOut" href="/screens/logout" />
+                    <ListLink title="Betalningar" description="Hantera betalningsmetoder" icon="CreditCard" href="/screens/profile/payments" />
+                    <ListLink title="Aviseringar" description="Push- och e-postmeddelanden" icon="Bell" href="/screens/profile/notifications" />
+                    {/*<ListLink title="Valuta" description="USD - Amerikansk dollar" icon="DollarSign" href="/screens/profile/currency" /> */}
+                    <ListLink title="Hjälp" description="Kontakta support" icon="HelpCircle" href="/screens/help" />
+                    <ListLink title="Logga ut" description="Logga ut från ditt konto" icon="LogOut" href="/screens/logout" />
                 </View>
             </ThemedScroller>
 

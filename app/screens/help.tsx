@@ -13,33 +13,43 @@ import Divider from '@/components/layout/Divider';
 const faqData = [
   {
     id: '1',
-    question: 'How do I track my order?',
-    answer: 'You can track your order by going to the Orders section in your account. Click on the specific order you want to track, and you will see its current status and tracking information if available.'
+    question: 'Vad är UGC och hur kan det hjälpa mitt företag?',
+    answer: 'UGC står för användargenererat innehåll och kan hjälpa ditt företag genom att skapa autentiskt och engagerande marknadsföringsmaterial från verkliga användare.'
   },
   {
     id: '2',
-    question: 'What is your return policy?',
-    answer: 'We accept returns within 30 days of purchase. Items must be in their original condition with tags attached. To start a return, go to your Orders section and select the item you wish to return.'
+    question: 'Hur hittar jag rätt kreatörer för mitt projekt?',
+    answer: 'Använd plattformens sök- och filtreringsverktyg för att enkelt hitta kreatörer som matchar dina behov och mål.'
   },
   {
     id: '3',
-    question: 'How long does shipping take?',
-    answer: 'Standard shipping usually takes 3-5 business days within the continental US. Express shipping is 1-2 business days. International shipping can take 7-14 business days depending on the destination country.'
+    question: 'Hur går en beställning till?',
+    answer: 'Lägg en beställning genom att välja kreatör och beskriva ditt projekt. Granska och godkänn materialet innan leverans avslutas.'
   },
   {
     id: '4',
-    question: 'Do you ship internationally?',
-    answer: 'Yes, we ship to most countries worldwide. International shipping rates and delivery times vary based on the destination. You can see the exact shipping cost during checkout.'
+    question: 'Vilka typer av innehåll kan jag beställa?',
+    answer: 'Du kan beställa olika typer av innehåll som video, bilder, recensioner och textinlägg beroende på vad som passar ditt varumärke.'
   },
   {
-    id: '5',
-    question: 'How do I change or cancel my order?',
-    answer: 'You can change or cancel your order within 1 hour of placing it. Please contact our customer service team immediately. After this window, your order may have already been processed for shipping.'
+    id: '7',
+    question: 'Hur fungerar betalningen?',
+    answer: 'Betalningen hanteras tryggt via plattformen med säkra betalningsmetoder och eventuellt escrow-skydd.'
   },
   {
-    id: '6',
-    question: 'Are there any discount codes available?',
-    answer: 'We regularly offer promotions and discount codes. You can subscribe to our newsletter to receive updates on our latest deals, or check our social media pages for exclusive offers.'
+    id: '8',
+    question: 'Vad händer om jag inte är nöjd med det levererade innehållet?',
+    answer: 'Du kan begära revisioner eller reklamera innehållet enligt våra riktlinjer för att säkerställa att du blir nöjd.'
+  },
+  {
+    id: '9',
+    question: 'Hur lång tid tar det att få mitt innehåll levererat?',
+    answer: 'Leveranstider varierar beroende på projektets omfattning men du kan följa statusen direkt i plattformen.'
+  },
+  {
+    id: '10',
+    question: 'Hur fungerar rättigheter och licenser för det innehåll jag beställer?',
+    answer: 'Du får full användningsrätt för det innehåll du beställer, enligt de avtal som finns på plattformen.'
   }
 ];
 
@@ -47,21 +57,21 @@ const faqData = [
 const contactInfo = [
   {
     id: 'email',
-    type: 'Email',
+    type: 'E-post',
     value: 'support@velora.com',
     icon: 'Mail' as const,
     action: () => Linking.openURL('mailto:support@velora.com')
   },
   {
     id: 'phone',
-    type: 'Phone',
+    type: 'Telefon',
     value: '+1 (800) 555-1234',
     icon: 'Phone' as const,
     action: () => Linking.openURL('tel:+18005551234')
   },
   {
     id: 'hours',
-    type: 'Business Hours',
+    type: 'Öppettider',
     value: 'Monday-Friday: 9am-6pm EST',
     icon: 'Clock' as const,
     action: undefined
@@ -71,13 +81,13 @@ const contactInfo = [
 export default function HelpScreen() {
   return (
     <View className="flex-1 bg-light-primary dark:bg-dark-primary">
-      <Header title="Help & Support" showBackButton />
+      <Header title="Hjälp & Support" showBackButton />
       
       <ScrollView showsVerticalScrollIndicator={false}>
         <AnimatedView animation="fadeIn" duration={400}>
           {/* FAQ Section */}
           <Section 
-            title="Frequently Asked Questions" 
+            title="Vanliga frågor och svar" 
             titleSize="xl" 
             className="px-global pt-6 pb-2"
           />
@@ -100,10 +110,10 @@ export default function HelpScreen() {
           
           {/* Contact Section */}
           <Section 
-            title="Contact Us" 
+            title="Kontakta oss" 
             titleSize="xl" 
             className="px-global pb-2 mt-14"
-            subtitle="We're here to help with any questions or concerns"
+            subtitle="Vi finns här för att hjälpa dig med frågor eller funderingar"
           />
           
           <View className="px-global pb-8">
@@ -132,7 +142,7 @@ export default function HelpScreen() {
             ))}
             
             <Button 
-              title="Email Us" 
+              title="Skicka e-post" 
               iconStart="Mail"
               className="mt-8"
               onPress={() => Linking.openURL('mailto:support@velora.com')}

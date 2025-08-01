@@ -92,28 +92,28 @@ const ProviderOrdersScreen = () => {
                 <Section
                     titleSize='3xl'
                     className='mt-20 mb-12'
-                    title="Your Orders"
-                    subtitle={`${filteredOrders.length} orders`}
+                    title="Dina ordrar"
+                    subtitle={`${filteredOrders.length} ordrar`}
                 />
 
                 <CardScroller className='mb-6' space={5}>
                     <Chip
-                        label="All"
+                        label="Alla"
                         isSelected={selectedStatus === 'all'}
                         onPress={() => setSelectedStatus('all')}
                     />
                     <Chip
-                        label={`Pending (${pendingCount})`}
+                        label={`Pågående (${pendingCount})`}
                         isSelected={selectedStatus === 'pending'}
                         onPress={() => setSelectedStatus('pending')}
                     />
                     <Chip
-                        label={`Completed (${completedCount})`}
+                        label={`Slutförda (${completedCount})`}
                         isSelected={selectedStatus === 'completed'}
                         onPress={() => setSelectedStatus('completed')}
                     />
                     <Chip
-                        label={`Canceled (${canceledCount})`}
+                        label={`Avbrutna (${canceledCount})`}
                         isSelected={selectedStatus === 'canceled'}
                         onPress={() => setSelectedStatus('canceled')}
                     />
@@ -141,6 +141,14 @@ export const OrderCard = ({ order }: { order: MarketplaceOrder }) => {
             default: return 'bg-gray-500';
         }
     };
+    const getStatusText = (status: string) => {
+        switch (status) {
+            case 'completed': return 'Slutförd';
+            case 'pending': return 'Pågående';
+            case 'canceled': return 'Avbruten';
+            default: return status.charAt(0).toUpperCase() + status.slice(1);
+        }
+    };
     return (
         <Link key={order.id} href={`/screens/order-detail?id=${order.id}`} asChild>
             <TouchableOpacity activeOpacity={0.8}>
@@ -150,7 +158,7 @@ export const OrderCard = ({ order }: { order: MarketplaceOrder }) => {
                         <ThemedText className="font-semibold text-lg flex-1 mr-2">{order.serviceName}</ThemedText>
                         <View className="flex-row items-center">
                             <ThemedText className="text-xs opacity-50">
-                                {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                                {getStatusText(order.status)}
                             </ThemedText>
                             <View className={`w-2 h-2 ml-2 rounded-full ${getStatusColor(order.status)}`}></View>
                         </View>

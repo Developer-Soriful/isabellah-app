@@ -75,8 +75,8 @@ const DashboardScreen = () => {
         {
             id: 1,
             type: 'purchase',
-            title: 'Purchase Successful',
-            message: 'Your purchase of Vintage Camera has been confirmed',
+            title: 'Order godkänd',
+            message: 'Din leverans är bekräftad av kunden',
             time: '2 min ago',
             read: false,
             icon: 'ShoppingBag'
@@ -84,7 +84,7 @@ const DashboardScreen = () => {
         {
             id: 2,
             type: 'message',
-            title: 'New Message',
+            title: 'Nytt meddelande',
             message: 'Alex has sent you a message about your listing',
             time: '1 hour ago',
             read: true,
@@ -98,7 +98,7 @@ const DashboardScreen = () => {
         {
             id: 3,
             type: 'offer',
-            title: 'New Offer',
+            title: 'Nytt erbjudande',
             message: 'Sarah made an offer on your Antique Chair',
             time: '2 hours ago',
             read: false,
@@ -127,21 +127,21 @@ const DashboardScreen = () => {
                     <Section
                         titleSize='3xl'
                         className='mt-10 mb-6'
-                        title="Welcome back"
+                        title="Välkommen tillbaka"
                         subtitle="Last visit was 2 days ago"
                     />
 
                     <View className='flex-row w-full mb-10 mt-10'>
 
                         <StatCard
-                            title="Revenue"
-                            value="$10,923.00"
+                            title="Intäkter"
+                            value="10,923 kr"
                             trend={{ value: "+20.2%", positive: true }}
                         />
                         <View className='w-2' />
 
                         <StatCard
-                            title="Orders"
+                            title="Ordrar"
                             value="1,240"
                             trend={{ value: "+8.2%", positive: true }}
                         />
@@ -152,9 +152,9 @@ const DashboardScreen = () => {
                     <Section
                         titleSize='lg'
                         className='mb-2'
-                        title="Recent orders"
+                        title="Senaste ordrar"
                         link="/(drawer)/(tabs)/provider-orders"
-                        linkText="View all"
+                        linkText="Visa alla"
                     />
                     {pendingOrders.map(order => (
                         <OrderCard key={order.id} order={order} />
@@ -163,9 +163,9 @@ const DashboardScreen = () => {
                     <Section
                         titleSize='lg'
                         className='mt-10 mb-2'
-                        title="Recent notifications"
+                        title="Senaste aviseringar"
                         link="/screens/notifications"
-                        linkText="View all"
+                        linkText="Visa alla"
                     />
                     <View className="overflow-hidden">
                         {recentNotifications.map(notification => (

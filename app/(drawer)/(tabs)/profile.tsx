@@ -47,8 +47,8 @@ export default function ProfileScreen() {
                         <AnimatedView className='' animation='scaleIn'>
                             <BecomeProvider />
                             <View className='gap-1 px-4'>
-                                <ListLink showChevron title="Edit profile" description="Photo, email, password" icon="Edit2" href="/screens/edit-profile" />
-                                <ListLink showChevron title="Your orders" description="View your orders" icon="Calendar" href="/(drawer)/(tabs)/orders" />
+                                <ListLink showChevron title="Ändra profil" description="Profilbild, email, lösenord" icon="Edit2" href="/screens/edit-profile" />
+                                <ListLink showChevron title="Mina ordrar" description="Se mina ordrar" icon="Calendar" href="/(drawer)/(tabs)/orders" />
                                 <ListLink showChevron title="Become a provider" description="Become a provider" icon="HandCoins" href="/screens/onboarding-start" />
                             </View>
                         </AnimatedView>

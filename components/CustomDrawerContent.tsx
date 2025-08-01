@@ -18,12 +18,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
             <SearchPressable />
 
             <View className='flex-col pb-6 mb-6 mt-10 border-b border-light-secondary dark:border-dark-secondary'>
-                <NavItem href="/(drawer)/(tabs)/profile" icon="User" label="Profile" />
-                <NavItem href="/screens/onboarding-start" icon="Lightbulb" label="Onboarding" />
-                <NavItem href="/screens/welcome-new" icon="Package" label="Welcome" />
-                <NavItem href="/screens/notification-permission" icon="ShieldCheck" label="Permissions" />
-                <NavItem href="/screens/chat/list" icon="MessageCircle" label="Chat" />
-                <NavItem href="/screens/login" icon="ArrowLeft" label="Sign out" />
+                <NavItem href="/(drawer)/(tabs)/profile" icon="User" label="Profil" />
+                <NavItem href="/screens/onboarding-start" icon="Lightbulb" label="Kom igång" />
+                <NavItem href="/screens/welcome-new" icon="Package" label="Välkommen" />
+                <NavItem href="/screens/notification-permission" icon="ShieldCheck" label="Behörigheter" />
+                <NavItem href="/screens/chat/list" icon="MessageCircle" label="Chatt" />
+                <NavItem href="/screens/login" icon="ArrowLeft" label="Logga ut" />
 
             </View>
             <View className='flex-row justify-between items-center'>    

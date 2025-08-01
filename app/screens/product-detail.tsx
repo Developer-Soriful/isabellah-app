@@ -324,7 +324,7 @@ const ServiceDetail = () => {
                 }}
             >
                 <View className="px-4 pb-8 pt-4">
-                    <ThemedText className="text-lg font-bold mb-4">Confirm Your Order</ThemedText>
+                    <ThemedText className="text-lg font-bold mb-4">Bekräfta din order</ThemedText>
                     <View className="flex-row items-center mb-6">
                         <Image
                             source={service.images[0]}
@@ -333,14 +333,14 @@ const ServiceDetail = () => {
                         <View className="ml-3">
                             <ThemedText className="font-bold">{service.title}</ThemedText>
                             <ThemedText className="text-light-subtext dark:text-dark-subtext">
-                                {totalPrice} {expressDelivery && '(includes express delivery)'}
+                                {totalPrice} {expressDelivery && '(inkluderad express leverans)'}
                             </ThemedText>
                         </View>
                     </View>
 
                     <View className="flex-row gap-2 w-full">
                         <Button
-                            title="Cancel"
+                            title="Avbryt"
                             rounded="full"
                             className="flex-1 bg-light-primary dark:bg-dark-primary/40"
                             textClassName='text-black dark:text-white'
@@ -350,7 +350,7 @@ const ServiceDetail = () => {
                             className="flex-1 bg-highlight"
                             rounded="full"
                             textClassName='text-white'
-                            title="Proceed to Checkout"
+                            title="Fortsätt"
                             onPress={() => {
                                 actionSheetRef.current?.hide();
                                 router.push('/screens/checkout');

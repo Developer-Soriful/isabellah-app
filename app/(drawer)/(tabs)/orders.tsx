@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, Pressable, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Pressable, Platform } from 'react-native';
 import ThemedText from '@/components/ThemedText';
 import ThemedScroller from '@/components/ThemeScroller';
 import Section from '@/components/layout/Section';
@@ -30,7 +30,7 @@ const OrdersScreen = () => {
     const orders: MarketplaceOrder[] = [
         {
             id: 1,
-            serviceName: 'Custom Logo Design',
+            serviceName: 'Produktrecension',
             providerName: 'Alex Thompson',
             providerAvatar: require('@/assets/img/user-3.jpg'),
             date: 'Oct 15, 2023',
@@ -40,7 +40,7 @@ const OrdersScreen = () => {
         },
         {
             id: 2,
-            serviceName: 'Website Development',
+            serviceName: 'Unboxing-video',
             providerName: 'Sarah Miller',
             providerAvatar: require('@/assets/img/user-2.jpg'),
             date: 'Nov 3, 2023',
@@ -50,7 +50,7 @@ const OrdersScreen = () => {
         },
         {
             id: 3,
-            serviceName: 'Social Media Graphics',
+            serviceName: '1 video + 2 bilder',
             providerName: 'Michael Chen',
             providerAvatar: require('@/assets/img/user-1.jpg'),
             date: 'Sep 20, 2023',
@@ -60,7 +60,7 @@ const OrdersScreen = () => {
         },
         {
             id: 4,
-            serviceName: 'UI/UX Design for Mobile',
+            serviceName: 'Produktpresentation',
             providerName: 'Jamie Wilson',
             providerAvatar: require('@/assets/img/user-4.jpg'),
             date: 'Dec 5, 2023',
@@ -70,7 +70,7 @@ const OrdersScreen = () => {
         },
         {
             id: 5,
-            serviceName: 'Custom Illustration',
+            serviceName: 'Sociala medier-inlägg',
             providerName: 'Alex Thompson',
             providerAvatar: require('@/assets/img/thomino.jpg'),
             date: 'Jan 10, 2024',
@@ -97,70 +97,69 @@ const OrdersScreen = () => {
                     <Section
                         titleSize='3xl'
                         className='my-16'
-                        title="Your Orders"
-                        subtitle={`${filteredOrders.length} orders`}
+                        title="Mina samarbeten"
+                        subtitle={`${filteredOrders.length} ordrar`}
                     />
 
                     <CardScroller className='mb-4' space={5}>
                         <Chip
-                            label="All"
+                            label="Alla"
                             isSelected={selectedStatus === 'all'}
                             onPress={() => setSelectedStatus('all')}
                         />
                         <Chip
-                            label={`Pending (${pendingCount})`}
+                            label={`Pågående (${pendingCount})`}
                             isSelected={selectedStatus === 'pending'}
                             onPress={() => setSelectedStatus('pending')}
                         />
                         <Chip
-                            label={`Completed (${completedCount})`}
+                            label={`Avslutade (${completedCount})`}
                             isSelected={selectedStatus === 'completed'}
                             onPress={() => setSelectedStatus('completed')}
                         />
                         <Chip
-                            label={`Canceled (${canceledCount})`}
+                            label={`Avbrutna (${canceledCount})`}
                             isSelected={selectedStatus === 'canceled'}
                             onPress={() => setSelectedStatus('canceled')}
                         />
                     </CardScroller>
 
                     <View className="flex-row flex-wrap justify-between">
-                        {filteredOrders.map(order => (
+                        {filteredOrders.map((order) => (
                             <Link key={order.id} href={`/screens/order-detail?id=${order.id}`} asChild>
                                 <Pressable
-                                    style={{ ...shadowPresets.card }}
-                                     className="w-full mb-4 rounded-xl   bg-light-secondary dark:bg-dark-secondary">
-                                    <View className="relative">
-                                        <Image source={order.image} className="w-full h-40 rounded-xl" />
-
-                                        <View className={`px-2 py-1 rounded-md absolute top-2 right-2 ${order.status === 'completed' ? 'bg-green-500/90' :
-                                            order.status === 'pending' ? 'bg-yellow-500/90' :
-                                                'bg-red-500/90'
-                                            }`}>
-                                            <ThemedText className={`text-xs text-white`}>
-                                                {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
-                                            </ThemedText>
-                                        </View>
+                                  style={{ ...shadowPresets.card }}
+                                  className="w-full mb-4 rounded-xl bg-light-secondary dark:bg-dark-secondary p-4"
+                                >
+                                  <View className="flex-row items-center">
+                                    {/* Profilbild */}
+                                    <View className="rounded-full border-4 border-light-secondary dark:border-dark-secondary mr-4">
+                                      <Avatar src={order.providerAvatar} size="md" />
                                     </View>
 
-                                    <View className='p-3 pt-0 items-start -mt-6'>
-                                        <View className='rounded-full border-4 border-light-secondary dark:border-dark-secondary'>
-                                            <Avatar src={order.providerAvatar} size="md" />
-                                        </View>
-
-                                        <View className='w-full flex-row items-center justify-between mt-1'>
-                                            <ThemedText className='text-base font-semibold'>{order.serviceName}</ThemedText>
-                                        </View>
-
-                                        <View className='w-full flex-row items-center justify-start opacity-60 mt-0'>
-                                            <ThemedText className='text-xs'>{order.providerName}</ThemedText>
-                                        </View>
-
-                                        <View className='w-full flex-row justify-between items-center mt-6'>
-                                            <ThemedText className='text-xs '>{order.date}</ThemedText>
-                                            <ThemedText className='text-sm font-bold'>{order.totalPaid}</ThemedText>
-                                        </View>
+                                    {/* Textinformation */}
+                                    <View className="flex-1">
+                                      <ThemedText className="text-base font-semibold">{order.serviceName}</ThemedText>
+                                      <ThemedText className="text-xs opacity-60">{order.providerName}</ThemedText>
                                     </View>
+
+                                    {/* Status */}
+                                    <View className={`px-2 py-1 rounded-md 
+                                      ${order.status === 'completed' ? 'bg-green-500/90' : 
+                                        order.status === 'pending' ? 'bg-yellow-500/90' : 
+                                        'bg-red-500/90'}`}>
+                                      <ThemedText className="text-xs text-white capitalize">
+                                        {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                                      </ThemedText>
+                                    </View>
+                                  </View>
+
+                                  {/* Under textdelen kan du lägga till totalpris och datum om du vill */}
+                                  <View className="flex-row justify-between mt-4 px-2">
+                                    {/* Ta bort eller behåll datum-raden om du vill */}
+                                    <ThemedText className="text-xs text-gray-500">{order.date}</ThemedText>
+                                    <ThemedText className="text-sm font-bold">{order.totalPaid}</ThemedText>
+                                  </View>
                                 </Pressable>
                             </Link>
                         ))}

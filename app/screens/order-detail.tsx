@@ -174,25 +174,25 @@ const getStatusDetails = (status: OrderStatus) => {
       return {
         color: 'text-white',
         bgColor: 'bg-yellow-500',
-        label: 'Pending'
+        label: 'Pågående'
       };
     case 'completed':
       return {
         color: 'text-white',
         bgColor: 'bg-green-500',
-        label: 'Completed'
+        label: 'Slutförd'
       };
     case 'canceled':
       return {
         color: 'text-white',
         bgColor: 'bg-red-500',
-        label: 'Canceled'
+        label: 'Avbruten'
       };
     default:
       return {
         color: 'text-white',
         bgColor: 'bg-gray-500',
-        label: 'Unknown'
+        label: 'Okänd'
       };
   }
 };
@@ -210,14 +210,14 @@ export default function OrderDetailScreen() {
     return (
       <View className="flex-1 bg-light-primary dark:bg-dark-primary">
         <Header 
-          title="Order Details" 
+          title="Orderdetaljer" 
           showBackButton 
         />
         <View className="flex-1 items-center justify-center px-6">
           <Icon name="FileX" size={64} className="text-light-secondary dark:text-dark-secondary mb-4" />
-          <ThemedText className="text-xl font-bold mb-2">Order not found</ThemedText>
+          <ThemedText className="text-xl font-bold mb-2">Order hittades inte</ThemedText>
           <ThemedText className="text-center text-light-subtext dark:text-dark-subtext">
-            The service order you're looking for doesn't exist or has been deleted.
+            Den tjänstorder du söker finns inte eller har raderats.
           </ThemedText>
         </View>
       </View>
@@ -230,7 +230,7 @@ export default function OrderDetailScreen() {
     <View className="flex-1 bg-light-primary dark:bg-dark-primary">
       <Header 
         showBackButton 
-        title="Order Details"
+        title="Orderdetaljer"
       />
 
       <ScrollView
@@ -257,7 +257,7 @@ export default function OrderDetailScreen() {
           <Divider className="h-1 bg-light-secondary dark:bg-dark-darker" />
 
           {/* Service Provider */}
-          <Section title="Service Provider" titleSize="lg" className="px-global pt-4">
+          <Section title="Leverantör" titleSize="lg" className="px-global pt-4">
             <View className="flex-row items-center mt-4 mb-6">
               <View className="mr-3">
                 <Avatar src={order.provider.avatar} size="lg" link={`/screens/user-profile`}/>
@@ -273,7 +273,7 @@ export default function OrderDetailScreen() {
           <Divider className="mt-4 h-1 bg-light-secondary dark:bg-dark-darker" />
 
           {/* Service details */}
-          <Section title="Service Details" titleSize="lg" className="px-global pt-4">
+          <Section title="Tjänstedetaljer" titleSize="lg" className="px-global pt-4">
             <View className="py-3">
               <Image
                 source={order.service.image}
@@ -282,14 +282,14 @@ export default function OrderDetailScreen() {
               />
               <ThemedText className="text-base font-semibold">{order.service.name}</ThemedText>
               <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext mt-1">
-                Category: {order.service.category}
+                Kategori: {order.service.category}
               </ThemedText>
               <ThemedText className="text-sm mt-3">
                 {order.service.description}
               </ThemedText>
               <View className="flex-row items-center justify-between mt-3">
                 <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext">
-                  Expected delivery: {order.deliveryDate}
+                  Förväntad leverans: {order.deliveryDate}
                 </ThemedText>
                 <ThemedText className="font-bold">
                   {order.service.price}
@@ -301,34 +301,34 @@ export default function OrderDetailScreen() {
           <Divider className="mt-4 h-1 bg-light-secondary dark:bg-dark-darker" />
 
           {/* Order summary */}
-          <Section title="Order Summary" titleSize="lg" className="px-global pt-4">
+          <Section title="Ordersammanfattning" titleSize="lg" className="px-global pt-4">
             <View className="space-y-2 mt-2">
               <View className="flex-row justify-between">
-                <ThemedText className="text-light-subtext dark:text-dark-subtext">Subtotal</ThemedText>
+                <ThemedText className="text-light-subtext dark:text-dark-subtext">Delsumma</ThemedText>
                 <ThemedText>{order.subtotal}</ThemedText>
               </View>
 
               <View className="flex-row justify-between">
-                <ThemedText className="text-light-subtext dark:text-dark-subtext">Service Fee</ThemedText>
+                <ThemedText className="text-light-subtext dark:text-dark-subtext">Serviceavgift</ThemedText>
                 <ThemedText>{order.serviceFee}</ThemedText>
               </View>
 
               {order.discount && (
                 <View className="flex-row justify-between">
-                  <ThemedText className="text-light-subtext dark:text-dark-subtext">Discount</ThemedText>
+                  <ThemedText className="text-light-subtext dark:text-dark-subtext">Rabatt</ThemedText>
                   <ThemedText className="text-green-500">{order.discount}</ThemedText>
                 </View>
               )}
 
               <View className="flex-row justify-between">
-                <ThemedText className="text-light-subtext dark:text-dark-subtext">Tax</ThemedText>
+                <ThemedText className="text-light-subtext dark:text-dark-subtext">Skatt</ThemedText>
                 <ThemedText>{order.tax}</ThemedText>
               </View>
 
               <Divider className="my-2" />
 
               <View className="flex-row justify-between">
-                <ThemedText className="font-bold text-base">Total</ThemedText>
+                <ThemedText className="font-bold text-base">Totalt</ThemedText>
                 <ThemedText className="font-bold text-base">{order.total}</ThemedText>
               </View>
             </View>
@@ -337,7 +337,7 @@ export default function OrderDetailScreen() {
           <Divider className="mt-4 h-1 bg-light-secondary dark:bg-dark-darker" />
 
           {/* Payment method */}
-          <Section title="Payment Method" titleSize="lg" className="px-global pt-4">
+          <Section title="Betalningsmetod" titleSize="lg" className="px-global pt-4">
             <View className="flex-row items-center mt-2">
               <Icon
                 name={order.paymentMethod.type === 'credit_card' ? 'CreditCard' :
@@ -352,7 +352,7 @@ export default function OrderDetailScreen() {
           <Divider className="mt-4 h-1 bg-light-secondary dark:bg-dark-darker" />
 
           {/* Order timeline */}
-          <Section title="Order Timeline" titleSize="lg" className="px-global pt-4 pb-4">
+          <Section title="Orderhistorik" titleSize="lg" className="px-global pt-4 pb-4">
             <View className="mt-6">
               {/* Ordered */}
               <View className="flex-row mb-1">
@@ -365,7 +365,7 @@ export default function OrderDetailScreen() {
                   )}
                 </View>
                 <View>
-                  <ThemedText className="font-semibold">Order Placed</ThemedText>
+                  <ThemedText className="font-semibold">Order lagd</ThemedText>
                   <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext mt-1">
                     {order.timeline.ordered}
                   </ThemedText>
@@ -384,7 +384,7 @@ export default function OrderDetailScreen() {
                     )}
                   </View>
                   <View>
-                    <ThemedText className="font-semibold">Order Accepted</ThemedText>
+                    <ThemedText className="font-semibold">Order accepterad</ThemedText>
                     <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext mt-1">
                       {order.timeline.accepted}
                     </ThemedText>
@@ -404,7 +404,7 @@ export default function OrderDetailScreen() {
                     )}
                   </View>
                   <View>
-                    <ThemedText className="font-semibold">In Progress</ThemedText>
+                    <ThemedText className="font-semibold">Pågående</ThemedText>
                     <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext mt-1">
                       {order.timeline.inProgress}
                     </ThemedText>
@@ -421,7 +421,7 @@ export default function OrderDetailScreen() {
                     </View>
                   </View>
                   <View>
-                    <ThemedText className="font-semibold">Completed</ThemedText>
+                    <ThemedText className="font-semibold">Slutförd</ThemedText>
                     <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext mt-1">
                       {order.timeline.completed}
                     </ThemedText>
@@ -438,7 +438,7 @@ export default function OrderDetailScreen() {
                     </View>
                   </View>
                   <View>
-                    <ThemedText className="font-semibold">Order Canceled</ThemedText>
+                    <ThemedText className="font-semibold">Order avbruten</ThemedText>
                     <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext mt-1">
                       {order.timeline.canceled}
                     </ThemedText>
@@ -456,13 +456,13 @@ export default function OrderDetailScreen() {
           {order.status === 'pending' ? (
             <View className="flex-row space-x-3">
               <Button
-                title="Cancel Order"
+                title="Avbryt order"
                 variant="outline"
                 className="flex-1"
                 rounded="full"
               />
               <Button
-                title="Contact Provider"
+                title="Kontakta leverantör"
                 href={`/screens/chat/conversation?id=${order.provider.id}`}
                 className="flex-1"
                 rounded="full"
@@ -470,7 +470,7 @@ export default function OrderDetailScreen() {
             </View>
           ) : (
             <Button
-              title="Leave a Review"
+              title="Lämna en recension"
               href="/screens/review"
               className="w-full"
               rounded="full"

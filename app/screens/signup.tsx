@@ -10,6 +10,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 export default function SignupScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
+    const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -23,10 +25,10 @@ export default function SignupScreen() {
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email) {
-      setEmailError('Email is required');
+      setEmailError('E-post krävs');
       return false;
     } else if (!emailRegex.test(email)) {
-      setEmailError('Please enter a valid email');
+      setEmailError('Ange en giltig e-postadress');
       return false;
     }
     setEmailError('');
@@ -41,46 +43,46 @@ export default function SignupScreen() {
     if (password.length >= 8) {
       strength += 25;
     } else {
-      feedback.push('At least 8 characters');
+      feedback.push('Minst 8 tecken');
     }
 
     // Uppercase check
     if (/[A-Z]/.test(password)) {
       strength += 25;
     } else {
-      feedback.push('Add uppercase letter');
+      feedback.push('Minst en stor bokstav krävs');
     }
 
     // Lowercase check
     if (/[a-z]/.test(password)) {
       strength += 25;
     } else {
-      feedback.push('Add lowercase letter');
+      feedback.push('Minst en liten bokstav krävs');
     }
 
     // Numbers or special characters check
     if (/[0-9!@#$%^&*(),.?":{}|<>]/.test(password)) {
       strength += 25;
     } else {
-      feedback.push('Add number or special character');
+      feedback.push('Lägg till siffra eller specialtecken');
     }
 
     setPasswordStrength(strength);
-    setStrengthText(feedback.join(' • ') || 'Strong password!');
+    setStrengthText(feedback.join(' • ') || 'Starkt lösenord!');
     return strength >= 75;
   };
 
   const validatePassword = (password: string) => {
     if (!password) {
-      setPasswordError('Password is required');
+      setPasswordError('Lösenord krävs');
       return false;
     } else if (password.length < 8) {
-      setPasswordError('Password must be at least 8 characters');
+      setPasswordError('Lösenord måste vara minst 8 tecken');
       return false;
     }
     const isStrong = checkPasswordStrength(password);
     if (!isStrong) {
-      setPasswordError('Please create a stronger password');
+      setPasswordError('Skapa ett starkare lösenord');
       return false;
     }
     setPasswordError('');
@@ -89,10 +91,10 @@ export default function SignupScreen() {
 
   const validateConfirmPassword = (confirmPassword: string) => {
     if (!confirmPassword) {
-      setConfirmPasswordError('Confirm password is required');
+      setConfirmPasswordError('Bekräfta lösenord krävs');
       return false;
     } else if (confirmPassword !== password) {
-      setConfirmPasswordError('Passwords do not match');
+      setConfirmPasswordError('Lösenorden matchar inte');
       return false;
     }
     setConfirmPasswordError('');
@@ -123,10 +125,28 @@ export default function SignupScreen() {
   return (
     <View className="flex-1 bg-light-primary dark:bg-dark-primary p-6" style={{paddingTop: insets.top}}>
      
-      
       <View className="mt-8">
         <ThemedText className="text-4xl font-outfit-bold mb-14">Multia<Text className="text-highlight">.</Text></ThemedText>
-        <ThemedText className="text-xl font-bold mb-4">Create account</ThemedText>
+        <ThemedText className="text-xl font-bold mb-4">Skapa konto</ThemedText>
+    
+        <View className="flex-row justify-between">
+          <View className="flex-1 mr-2">
+            <Input
+              label="Förnamn"
+              value={firstName}
+              onChangeText={(text) => setFirstName(text)}
+              autoCapitalize="words"
+            />
+          </View>
+          <View className="flex-1 ml-2">
+            <Input
+              label="Efternamn"
+              value={lastName}
+              onChangeText={(text) => setLastName(text)}
+              autoCapitalize="words"
+            />
+          </View>
+        </View>
         
         <Input
           label="Email"
@@ -143,7 +163,7 @@ export default function SignupScreen() {
         />
         
         <Input
-          label="Password"
+          label="Lösenord"
           //leftIcon="lock"
           value={password}
           onChangeText={(text) => {
@@ -157,7 +177,7 @@ export default function SignupScreen() {
         />
        
         <Input
-          label="Confirm password"
+          label="Bekräfta lösenord"
           //leftIcon="lock"
           value={confirmPassword}
           onChangeText={(text) => {
@@ -184,20 +204,18 @@ export default function SignupScreen() {
         
         
         <Button 
-          title="Sign up" 
+          title="Skapa konto" 
           onPress={handleSignup} 
           loading={isLoading}
           size="large"
           className="mb-6"
         />
         
-       
-        
         <View className="flex-row justify-center">
-          <ThemedText className="text-light-subtext dark:text-dark-subtext">Already have an account? </ThemedText>
+          <ThemedText className="text-light-subtext dark:text-dark-subtext">Har du redan ett konto? </ThemedText>
           <Link href="/screens/login" asChild>
             <Pressable>
-              <ThemedText className="underline">Log in</ThemedText>
+              <ThemedText className="underline">Logga in</ThemedText>
             </Pressable>
           </Link>
         </View>

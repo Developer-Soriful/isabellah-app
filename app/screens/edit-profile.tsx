@@ -20,8 +20,22 @@ import Icon from '@/components/Icon';
 export default function EditProfileScreen() {
   const [profileImage, setProfileImage] = useState<string | null>(null);
 
+  // Kontaktperson
+  const [firstName, setFirstName] = useState('John');
+  const [lastName, setLastName] = useState('Doe');
+  const [email, setEmail] = useState('john.doe@example.com');
+
+  // Företagsinfo
+  const [companyName, setCompanyName] = useState('');
+  const [organizationNumber, setOrganizationNumber] = useState('');
+  const [companyAddress, setCompanyAddress] = useState('');
+  const [industry, setIndustry] = useState('');
+  const [website, setWebsite] = useState('');
+  const [companyDescription, setCompanyDescription] = useState('');
+
+  // TODO: hantera visning baserat på roll (köpare/säljare)
+
   const pickImage = async () => {
-    // No permissions request is necessary for launching the image library
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true,
@@ -36,13 +50,14 @@ export default function EditProfileScreen() {
 
   return (
     <>
-      <Header showBackButton
+      <Header
+        showBackButton
         rightComponents={[
-          <Button title="Save changes" />
+          <Button title="Spara ändringar" />
         ]}
       />
       <ThemedScroller>
-        <Section titleSize='3xl' className='pt-4 pb-10' title="Profile Settings" subtitle="Manage your account settings" />
+        <Section titleSize='3xl' className='pt-4 pb-10' title="Profilinställningar" subtitle="Hantera dina kontoinställningar" />
 
         <View className="items-center flex-row mb-8 mt-6">
           <TouchableOpacity
@@ -60,62 +75,85 @@ export default function EditProfileScreen() {
                 <Icon name="Plus" size={25} className="text-light-subtext dark:text-dark-subtext" />
               </View>
             )}
-
           </TouchableOpacity>
           <View className="ml-4">
-            <Button title={profileImage ? 'Change photo' : 'Upload photo'} className="text-sm text-light-subtext dark:text-dark-subtext" onPress={pickImage} />
+            <Button title={profileImage ? 'Byt bild' : 'Ladda upp bild'} className="text-sm text-light-subtext dark:text-dark-subtext" onPress={pickImage} />
 
             {profileImage && (
               <Button
                 className='mt-2'
-                title="Remove photo"
+                title="Ta bort bild"
                 variant="ghost"
                 onPress={() => setProfileImage(null)}
               />
             )}
           </View>
         </View>
-        <Section titleSize='xl' className='pt-4 pb-8' title="Personal information" subtitle="Manage your personal information" />
-        <Input
-          label="First Name"
-          value="John"
-          keyboardType="email-address"
-          autoCapitalize="none" />
-        <Input
-          label="Last Name"
-          value="Doe"
-          containerClassName='flex-1'
-          keyboardType="email-address"
-          autoCapitalize="none" />
 
+        {/* Kontaktperson */}
+        <Section titleSize='xl' className='pt-4 pb-8' title="Kontaktperson" subtitle="Din information som företagsrepresentant" />
         <Input
-          label="Email"
+          label="Förnamn"
+          value={firstName}
+          onChangeText={setFirstName}
+          autoCapitalize="words"
+        />
+        <Input
+          label="Efternamn"
+          value={lastName}
+          onChangeText={setLastName}
+          autoCapitalize="words"
+        />
+        <Input
+          label="E-post"
+          value={email}
+          onChangeText={setEmail}
           keyboardType="email-address"
-          value="john.doe@example.com"
-          autoCapitalize="none" />
-
+          autoCapitalize="none"
+        />
 
         <Divider className='my-4' />
 
-        <Section titleSize='xl' className='pt-4 pb-4' title="Interests" subtitle="Choose your interests to personalize your experience" />
-        <View className="flex-row gap-2 flex-wrap">
-          <Chip label="Logo design" />
-          <Chip label="UI/UX design" />
-          <Chip label="Web design" />
-          <Chip label="Mobile design" />
-          <Chip label="Graphic design" />
-          <Chip label="Illustration" />
-          <Chip label="Motion design" />
-          <Chip label="Product design" />
-          <Chip label="Interior design" />
-          <Chip label="Fashion design" />
-          <Chip label="Architecture design" />
-          <Chip label="Industrial design" />
-
-        </View>
-
-
-
+        {/* Företagsinfo */}
+        <Section titleSize='xl' className='pt-4 pb-8' title="Företagsinformation" subtitle="Information om företaget" />
+        <Input
+          label="Företagsnamn"
+          value={companyName}
+          onChangeText={setCompanyName}
+          autoCapitalize="words"
+        />
+        <Input
+          label="Organisationsnummer"
+          value={organizationNumber}
+          onChangeText={setOrganizationNumber}
+          keyboardType="number-pad"
+          autoCapitalize="none"
+        />
+        <Input
+          label="Adress"
+          value={companyAddress}
+          onChangeText={setCompanyAddress}
+          autoCapitalize="words"
+        />
+        <Input
+          label="Bransch"
+          value={industry}
+          onChangeText={setIndustry}
+          autoCapitalize="words"
+        />
+        <Input
+          label="Webbplats"
+          value={website}
+          onChangeText={setWebsite}
+          autoCapitalize="none"
+        />
+        <Input
+          label="Beskrivning av företaget"
+          value={companyDescription}
+          onChangeText={setCompanyDescription}
+          multiline
+          numberOfLines={4}
+        />
 
       </ThemedScroller>
     </>

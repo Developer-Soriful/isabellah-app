@@ -80,7 +80,7 @@ export default function Layout() {
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
-              <TabButton labelAnimated={true} icon="Package">Ordrar</TabButton>
+              <TabButton labelAnimated={true} icon="Package">Samarbeten</TabButton>
             </TabTrigger>
             
             <TabTrigger 

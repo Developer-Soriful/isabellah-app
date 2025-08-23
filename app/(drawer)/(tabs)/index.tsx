@@ -1,9 +1,9 @@
 import Header, { HeaderIcon } from '@/components/Header';
 import ThemeScroller from '@/components/ThemeScroller';
-import React from 'react';
+import React, { useState } from 'react';
 import CustomCard from '@/components/CustomCard';
-import { View, Text, Pressable, Image, ImageBackground } from 'react-native';
-import Icon from '@/components/Icon';
+import { View, Text, Pressable, Image, ImageBackground, Modal, TextInput, ScrollView } from 'react-native';
+import Icon, { IconName } from '@/components/Icon';
 import useShadow from '@/utils/useShadow';
 import Section from '@/components/layout/Section';
 import { CardScroller } from '@/components/CardScroller';
@@ -29,6 +29,10 @@ const HomeScreen = () => {
         <DrawerButton key="drawer-button" />
     ];
 
+    const [showPlatformModal, setShowPlatformModal] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+    const allPlatforms = ["Instagram", "Tiktok", "Youtube", "Snapchat", "Facebook", "X", "Threads", "LinkedIn", "Pinterest", "Twitch", "Kick", "BeReal", "OnlyFans"];
+
     return (
         <View className="flex-1 bg-light-primary dark:bg-dark-primary">
             <Header
@@ -53,23 +57,45 @@ const HomeScreen = () => {
                     <View>
                         <Section title="Kategorier" titleSize="lg" link="/screens/products" /*linkText="Visa alla"*/>
                             <CardScroller space={5} className='mt-1'>
-                                <CategorySelect image={require('@/assets/img/beauty.png')} bg="bg-teal-600" title="Skönhet" />
-                                <CategorySelect image={require('@/assets/img/health.png')} bg="bg-sky-600" title="Hälsa" />
-                                <CategorySelect image={require('@/assets/img/fashion.jpg')} bg="bg-lime-600" title="Mode" />
-                                <CategorySelect image={require('@/assets/img/travels.jpg')} bg="bg-purple-600" title="Resor" />
-                                <CategorySelect image={require('@/assets/img/home.jpg')} bg="bg-pink-600" title="Hem" />
-                                <CategorySelect image={require('@/assets/img/lifestyle.jpg')} bg="bg-lime-600" title="Livsstil" />
+                                <View className="flex-row flex-wrap gap-2 px-1 py-1">
+{[
+  { label: 'Skönhet', icon: 'Star' as IconName },
+  { label: 'Hälsa', icon: 'Heart' as IconName },
+  { label: 'Mode', icon: 'Shirt' as IconName },
+  { label: 'Resor', icon: 'Globe' as IconName },
+  { label: 'Hem', icon: 'Home' as IconName },
+  { label: 'Livsstil', icon: 'Star' as IconName },
+].map((item) => (
+  <Link key={item.label} href="/screens/products" asChild>
+    <Pressable className="flex-row items-center bg-white border border-gray-200 rounded-full px-3 py-1.5">
+      <Icon name={item.icon} size={14} className="mr-2" />
+      <Text className="text-xs text-black">{item.label}</Text>
+    </Pressable>
+  </Link>
+))}
+                                </View>
                             </CardScroller>
                         </Section>
 
+                        <View className="flex-row flex-wrap gap-2 px-4 py-2">
+                            {["Instagram", "Tiktok", "Youtube", "Snapchat"].map((filter) => (
+                                <Pressable key={filter} className="border border-gray-300 bg-white px-3 py-1 rounded-full">
+                                    <Text className="text-xs text-black">{filter}</Text>
+                                </Pressable>
+                            ))}
+                            <Pressable onPress={() => setShowPlatformModal(true)} className="border border-gray-300 bg-white px-3 py-1 rounded-full">
+                                <Text className="text-xs text-black">+ Fler plattformar</Text>
+                            </Pressable>
+                        </View>
+
                         <CustomCard
-                            backgroundImage={require('@/assets/img/herob.png')}
+                            backgroundImage={require('@/assets/img/homebanner.png')}
                             className='w-full mt-6'
                             rounded='xl'
                             overlayOpacity={0}
                             href="/screens/products"
                         >
-                            <View className="p-6 w-full h-64 flex flex-col justify-end">
+                            <View className="p-6 w-full h-44 flex flex-col justify-end">
                                 <View className="flex-row items-center justify-between">
                                     <View>
                                         <Text className="text-white text-2xl font-outfit-bold">Hitta din kreatör.</Text>
@@ -133,25 +159,45 @@ const HomeScreen = () => {
                                 <PopularUsers image={require('@/assets/img/banner-3.jpg')} avatar={require('@/assets/img/thomino.jpg')} name="John Doe" rating={4.5} descfiption="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Lorem ipsum dolor sit amet, consectetur adipiscing elit" />
                             </CardScroller>
                         </Section>
-
-                        <Section title="Plattformar" titleSize="lg" className='mt-10' link="/screens/products" /*linkText="Visa alla"*/>
-
-                            <CardScroller space={5} className='mt-1'>
-                                <View className='w-80'>
-                                    <EventCard image={require('@/assets/img/tik-tok.png')} title="Tiktok" location="New York" />
-                                    <EventCard image={require('@/assets/img/instagram.png')} title="Instagram" location="Barcelona" />
-                                    <EventCard image={require('@/assets/img/youtube.png')} title="Youtube" location="New York" />
-                                </View>
-                                <View className='w-80'>
-                                    <EventCard image={require('@/assets/img/snapchat.png')} title="Snapchat" location="New York" />
-                                    <EventCard image={require('@/assets/img/facebook.png')} title="Facebook" location="New York" />
-                                    <EventCard image={require('@/assets/img/twitter.png')} title="Twitter" location="New York" />
-                                </View>
-                            </CardScroller>
-                        </Section>
                     </View>
                 </AnimatedView>
             </ThemeScroller>
+
+            <Modal
+                visible={showPlatformModal}
+                animationType="slide"
+                transparent
+                onRequestClose={() => setShowPlatformModal(false)}
+            >
+                <View className="flex-1 bg-black/30 justify-end">
+                    <View className="bg-white dark:bg-dark-primary rounded-t-3xl p-6 max-h-[70%]">
+                        <Text className="text-lg font-bold mb-4 text-black dark:text-white">Välj en plattform</Text>
+                        <TextInput
+                            placeholder="Sök plattform..."
+                            value={searchQuery}
+                            onChangeText={setSearchQuery}
+                            className="border border-gray-300 rounded-full px-4 py-2 mb-4 text-black bg-white"
+                            placeholderTextColor="#999"
+                        />
+                        <ScrollView className="mb-4">
+                            {allPlatforms
+                                .filter(p => p.toLowerCase().includes(searchQuery.toLowerCase()))
+                                .map((p) => (
+                                    <Pressable key={p} className="py-2 border-b border-gray-100" onPress={() => {
+                                        setSearchQuery('');
+                                        setShowPlatformModal(false);
+                                        console.log('Vald plattform:', p);
+                                    }}>
+                                        <Text className="text-black dark:text-white text-base">{p}</Text>
+                                    </Pressable>
+                                ))}
+                        </ScrollView>
+                        <Pressable onPress={() => setShowPlatformModal(false)} className="mt-2">
+                            <Text className="text-center text-red-500 font-semibold">Stäng</Text>
+                        </Pressable>
+                    </View>
+                </View>
+            </Modal>
         </View>
     );
 }
@@ -196,10 +242,13 @@ const PopularUsers = (props: any) => {
                     <Image source={props.avatar} className="w-full h-full rounded-xl" resizeMode="cover" />
                     <View className="absolute bottom-2 left-2">
                         <ThemedText className='text-sm font-semibold text-white dark:text-white'>{props.name}</ThemedText>
+                        <ShowRating rating={props.rating} className="text-white mt-0.5" color="white" />
+                        <View className="flex-row gap-1 mt-1">
+                            <Text className="text-[10px] px-2 py-0.5 rounded-full bg-white text-black">Instagram</Text>
+                            <Text className="text-[10px] px-2 py-0.5 rounded-full bg-white text-black">Tiktok</Text>
+                        </View>
                     </View>
-                    <View className="absolute bottom-2 right-2">
-                        <ShowRating rating={props.rating} className="text-white" color="white" />
-                    </View>
+                    {/* Right-side rating removed since now displayed under name */}
                 </View>
             </Pressable>
         </Link>
@@ -219,6 +268,21 @@ const EventCard = (props: any) => {
                 <ThemedText className='text-xs text-gray-500'>Upptäck kreatörer inom {props.title}</ThemedText>
             </View>
         </Pressable>
+    )
+}
+
+
+const PlatformCard = (props: any) => {
+    return (
+        <Link href="/screens/products" asChild>
+            <Pressable
+                style={{ ...shadowPresets.card, backgroundColor: props.bgColor }}
+                className="w-[30%] mb-6 mx-[0.90%] items-center p-2 rounded-lg"
+            >
+                <Image source={props.image} className="w-10 h-10 rounded-xl" />
+                <ThemedText className='text-sm font-semibold mt-2 text-black'>{props.title}</ThemedText>
+            </Pressable>
+        </Link>
     )
 }
 

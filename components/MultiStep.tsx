@@ -232,7 +232,7 @@ export default function MultiStep({
       {/* Bottom Navigation */}
       <View className="px-4 py-3 border-t border-light-secondary dark:border-dark-secondary">
         <Button
-          title={isLastStep ? "Complete" : "Next"}
+          title={isLastStep ? "Jag är redo" : "Nästa"}
           onPress={handleNext}
           className="w-full"
           size="large"

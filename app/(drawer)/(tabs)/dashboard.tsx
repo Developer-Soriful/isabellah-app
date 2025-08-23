@@ -127,8 +127,7 @@ const DashboardScreen = () => {
                     <Section
                         titleSize='3xl'
                         className='mt-10 mb-6'
-                        title="Välkommen tillbaka"
-                        subtitle="Last visit was 2 days ago"
+                        title={'Välkommen tillbaka,\nIsabella'}
                     />
 
                     <View className='flex-row w-full mb-10 mt-10'>
@@ -141,7 +140,7 @@ const DashboardScreen = () => {
                         <View className='w-2' />
 
                         <StatCard
-                            title="Ordrar"
+                            title="Samarbeten"
                             value="1,240"
                             trend={{ value: "+8.2%", positive: true }}
                         />
@@ -152,7 +151,7 @@ const DashboardScreen = () => {
                     <Section
                         titleSize='lg'
                         className='mb-2'
-                        title="Senaste ordrar"
+                        title="Senaste uppdrag"
                         link="/(drawer)/(tabs)/provider-orders"
                         linkText="Visa alla"
                     />

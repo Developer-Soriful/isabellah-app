@@ -48,8 +48,8 @@ export default function ProfileScreen() {
                             <BecomeProvider />
                             <View className='gap-1 px-4'>
                                 <ListLink showChevron title="Ändra profil" description="Profilbild, email, lösenord" icon="Edit2" href="/screens/edit-profile" />
-                                <ListLink showChevron title="Mina ordrar" description="Se mina ordrar" icon="Calendar" href="/(drawer)/(tabs)/orders" />
-                                <ListLink showChevron title="Become a provider" description="Become a provider" icon="HandCoins" href="/screens/onboarding-start" />
+                                <ListLink showChevron title="Mina samarbeten" description="Se alla mina samarbeten" icon="Calendar" href="/(drawer)/(tabs)/orders" />
+                                <ListLink showChevron title="?????" description="??????" icon="CreditCard" href="/screens/payments" />
                             </View>
                         </AnimatedView>
                     )}
@@ -64,15 +64,16 @@ export default function ProfileScreen() {
 
 export const BecomeProvider = () => {
     return (
-        <Link asChild href="/screens/onboarding-start">
-            <TouchableOpacity activeOpacity={0.8}>
-                <ImageBackground source={require('@/assets/img/banner-2.jpg')} className='w-full object-cover rounded-xl overflow-hidden mb-4'>
-                    <View className='w-full p-6'>
-                        <Text className='text-xl text-white font-outfit-bold'>Become a provider</Text>
-                        <Text className='text-sm text-white'>Onboarding flow screens</Text>
+        <View>
+            <ImageBackground source={require('@/assets/img/banner-2.jpg')} className='w-full object-cover rounded-xl overflow-hidden mb-4'>
+                <View className='w-full p-6 flex-row items-center justify-between'>
+                    <View>
+                        <Text className='text-xl text-white font-outfit-bold'>Skapa uppdrag</Text>
+                        <Text className='text-sm text-white/90 mt-1'>Kommer snart</Text>
                     </View>
-                </ImageBackground>
-            </TouchableOpacity>
-        </Link>
+                    <Text className='text-white text-2xl ml-4'>🔒</Text>
+                </View>
+            </ImageBackground>
+        </View>
     );
 }

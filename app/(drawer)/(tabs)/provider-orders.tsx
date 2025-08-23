@@ -92,8 +92,8 @@ const ProviderOrdersScreen = () => {
                 <Section
                     titleSize='3xl'
                     className='mt-20 mb-12'
-                    title="Dina ordrar"
-                    subtitle={`${filteredOrders.length} ordrar`}
+                    title="Mina uppdrag"
+                    subtitle={`${filteredOrders.length} uppdrag`}
                 />
 
                 <CardScroller className='mb-6' space={5}>
@@ -152,7 +152,7 @@ export const OrderCard = ({ order }: { order: MarketplaceOrder }) => {
     return (
         <Link key={order.id} href={`/screens/order-detail?id=${order.id}`} asChild>
             <TouchableOpacity activeOpacity={0.8}>
-                <View className="p-5 bg-light-secondary dark:bg-dark-secondary/70 mb-3 rounded-lg">
+                <View className="p-5 bg-white dark:bg-dark-secondary shadow-md shadow-black/10 mb-3 rounded-lg">
                     {/* Top row - Service name and status */}
                     <View className="flex-row items-center justify-between mb-1">
                         <ThemedText className="font-semibold text-lg flex-1 mr-2">{order.serviceName}</ThemedText>

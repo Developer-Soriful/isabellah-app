@@ -22,6 +22,10 @@ export default function SignupScreen() {
   const [passwordStrength, setPasswordStrength] = useState(0);
   const [strengthText, setStrengthText] = useState('');
 
+  // Role selection state
+  const [selectedRole, setSelectedRole] = useState<string | null>(null);
+  const [roleError, setRoleError] = useState(false);
+
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email) {
@@ -102,6 +106,12 @@ export default function SignupScreen() {
   };
 
   const handleSignup = () => {
+    if (!selectedRole) {
+      setRoleError(true);
+      return;
+    } else {
+      setRoleError(false);
+    }
     const isEmailValid = validateEmail(email);
     const isPasswordValid = validatePassword(password);
     const isConfirmPasswordValid = validateConfirmPassword(confirmPassword);
@@ -112,7 +122,7 @@ export default function SignupScreen() {
       setTimeout(() => {
         setIsLoading(false);
         // Navigate to home screen after successful login
-        router.replace('/(drawer)/(tabs)/');
+        router.replace('./onboarding-start');
       }, 1500);
     }
   };
@@ -124,7 +134,6 @@ export default function SignupScreen() {
 
   return (
     <View className="flex-1 bg-light-primary dark:bg-dark-primary p-6" style={{paddingTop: insets.top}}>
-     
       <View className="mt-8">
         <ThemedText className="text-4xl font-outfit-bold mb-14">Multia<Text className="text-highlight">.</Text></ThemedText>
         <ThemedText className="text-xl font-bold mb-4">Skapa konto</ThemedText>
@@ -202,7 +211,41 @@ export default function SignupScreen() {
           </View>
         )}
         
-        
+        <View className="flex-row justify-center space-x-4 mb-6">
+          <Pressable
+            onPress={() => {
+              setSelectedRole('creator');
+              setRoleError(false);
+            }}
+            className={`px-8 py-4 rounded-full border ${
+              selectedRole === 'creator' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
+            }`}
+            android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
+          >
+            <ThemedText className={`font-semibold text-sm ${
+              selectedRole === 'creator' ? 'text-white' : 'text-gray-700'
+            }`}>
+              Kreatör
+            </ThemedText>
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              setSelectedRole('business');
+              setRoleError(false);
+            }}
+            className={`px-8 py-4 rounded-full border ${
+              selectedRole === 'business' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
+            }`}
+            android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
+          >
+            <ThemedText className={`font-semibold text-sm ${
+              selectedRole === 'business' ? 'text-white' : 'text-gray-700'
+            }`}>
+              Företagare
+            </ThemedText>
+          </Pressable>
+        </View>
+
         <Button 
           title="Skapa konto" 
           onPress={handleSignup} 

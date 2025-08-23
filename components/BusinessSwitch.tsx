@@ -50,7 +50,7 @@ const BusinessSwitch = () => {
                     <Icon name="RefreshCw" size={18} color={colors.invert} />
                 </Animated.View>
                 <Text className="text-white text-base ml-3 font-medium dark:text-neutral-900">
-                    {isBusinessMode ? "Switch to browsing" : "Switch to business"}
+                    {isBusinessMode ? "Switch to browsing" : "Switch to seller"}
                 </Text>
             </Pressable>
         </View>

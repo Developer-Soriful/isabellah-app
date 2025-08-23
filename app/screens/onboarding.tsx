@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, ScrollView, Image, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, ScrollView, Image, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
 import { router } from 'expo-router';
 import MultiStep, { Step } from '@/components/MultiStep';
 import Selectable from '@/components/forms/Selectable';
@@ -12,157 +12,195 @@ import Input from '@/components/forms/Input';
 import Section from '@/components/layout/Section';
 import * as ImagePicker from 'expo-image-picker';
 import ShowRating from '@/components/ShowRating';
+import { contentTypes, categories, platforms } from '../constants/metaOptions';
 
 interface OnboardingData {
-    profession: string;
-    availability: string[];
-    rateType: string;
-    rateAmount: string;
+    profession: string; // 'ugc' | 'influencer' | 'both' | ''
     profileImage?: string;
     coverImage?: string;
     location?: string;
     description?: string;
+    categories?: string[];
+    platforms?: string[];
+    socials?: Record<string, string>;
 }
-
-const professionOptions: Array<{ label: string; icon: IconName; value: string }> = [
-    { label: 'Web Developer', icon: 'Code', value: 'web' },
-    { label: 'Mobile Developer', icon: 'Phone', value: 'mobile' },
-    { label: 'UI/UX Designer', icon: 'Palette', value: 'ui-ux' },
-    { label: 'Graphic Designer', icon: 'Image', value: 'graphic' },
-    { label: 'Logo Designer', icon: 'PenTool', value: 'logo' },
-    { label: 'Motion Designer', icon: 'Video', value: 'motion' }
-];
-
-const availabilityOptions: Array<{ label: string; icon: IconName }> = [
-    { label: 'Full Time', icon: 'Clock' },
-    { label: 'Part Time', icon: 'Clock' },
-    { label: 'Freelance', icon: 'UserPlus' },
-    { label: 'Remote', icon: 'Globe' }
-];
-
-const rateTypeOptions: Array<{ label: string; value: string }> = [
-    { label: 'Hourly Rate', value: 'hourly' },
-    { label: 'Daily Rate', value: 'daily' },
-    { label: 'Project Rate', value: 'project' }
-];
 
 interface StepProps {
     data: OnboardingData;
     updateData: (updates: Partial<OnboardingData>) => void;
 }
 
-const ProfessionStep: React.FC<StepProps> = ({ data, updateData }) => (
-    <ScrollView className="p-4 px-8">
-        <View className='mb-10'>
-            <ThemedText className='text-3xl font-extrabold mt-auto'>Select your profession</ThemedText>
-            <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>What services do you provide?</ThemedText>
-        </View>
 
-
-        {professionOptions.map((option) => (
-            <Selectable
-                key={option.value}
-                title={option.label}
-                icon={option.icon}
-                selected={data.profession === option.value}
-                onPress={() => updateData({ profession: option.value })}
-            />
-        ))}
-    </ScrollView>
-);
-
-const AvailabilityStep: React.FC<StepProps> = ({ data, updateData }) => (
-    <ScrollView className="p-4 px-8">
-        <View className='mb-10'>
-            <ThemedText className='text-3xl font-extrabold mt-auto'>Availability</ThemedText>
-            <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>Select all that apply</ThemedText>
-        </View>
-
-        <View className="flex-col">
-            {availabilityOptions.map((option) => (
-                <Selectable
-                    key={option.label}
-                    title={option.label}
-                    icon={option.icon}
-                    selected={data.availability.includes(option.label)}
-                    onPress={() => {
-                        const newAvailability = data.availability.includes(option.label)
-                            ? data.availability.filter(a => a !== option.label)
-                            : [...data.availability, option.label];
-                        updateData({ availability: newAvailability });
-                    }}
-                />
-            ))}
-        </View>
-    </ScrollView>
-);
-
-const RatesStep: React.FC<StepProps> = ({ data, updateData }) => {
+// Step 1: CreatorTypeStep
+const CreatorTypeStep: React.FC<StepProps> = ({ data, updateData }) => {
     return (
         <ScrollView className="p-4 px-8">
             <View className='mb-10'>
-                <ThemedText className='text-3xl font-extrabold mt-auto'>What are your rates?</ThemedText>
-                <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>How do you charge for your services?</ThemedText>
+                <ThemedText className='text-3xl font-extrabold mt-auto'>Vilken typ av kreatör är du?</ThemedText>
+                <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>
+                    Välj om du är UGC-skapare, Influencer eller båda.
+                </ThemedText>
+            </View>
+            {contentTypes.map((option) => (
+                <Selectable
+                    key={option.value}
+                    title={option.label}
+                    icon={option.icon as IconName}
+                    selected={data.profession === option.value}
+                    onPress={() => updateData({ profession: option.value })}
+                />
+            ))}
+        </ScrollView>
+    );
+};
+
+// Step 2: CategoriesStep
+const CategoriesStep: React.FC<StepProps> = ({ data, updateData }) => {
+    const selectedCategories = data.categories || [];
+    const handleToggleCategory = (cat: string) => {
+        const isSelected = selectedCategories.includes(cat);
+        const newCategories = isSelected
+            ? selectedCategories.filter(c => c !== cat)
+            : [...selectedCategories, cat];
+        updateData({ categories: newCategories });
+    };
+    return (
+        <ScrollView className="p-6 px-8">
+          <View className="items-center">
+            <View className='mb-10 w-full'>
+                <ThemedText className='text-3xl font-extrabold text-center'>Vilka områden är du aktiv inom?</ThemedText>
+                <ThemedText className='text-base text-center text-light-subtext dark:text-dark-subtext'>Välj dina kategorier</ThemedText>
+            </View>
+            <View className="flex-row flex-wrap gap-3 justify-center mb-8">
+                {categories.map(cat => (
+                  <Chip
+                    key={cat}
+                    label={cat}
+                    isSelected={selectedCategories.includes(cat)}
+                    onPress={() => handleToggleCategory(cat)}
+                    size="lg"
+                  />
+                ))}
+            </View>
+          </View>
+        </ScrollView>
+    );
+};
+
+// Step 3: PlatformsStep
+const PlatformsStep: React.FC<StepProps> = ({ data, updateData }) => {
+    const selectedPlatforms = data.platforms || [];
+    const handleTogglePlatform = (pf: string) => {
+        const isSelected = selectedPlatforms.includes(pf);
+        const newPlatforms = isSelected
+            ? selectedPlatforms.filter(p => p !== pf)
+            : [...selectedPlatforms, pf];
+        updateData({ platforms: newPlatforms });
+    };
+    return (
+        <ScrollView className="p-6 px-8">
+          <View className="items-center">
+            <View className='mb-10 w-full'>
+                <ThemedText className='text-3xl font-extrabold text-center'>Vilka plattformar jobbar du med?</ThemedText>
+                <ThemedText className='text-base text-center text-light-subtext dark:text-dark-subtext'>Välj en eller flera</ThemedText>
+            </View>
+            <View className="flex-row flex-wrap gap-3 justify-center">
+                {platforms.map(pf => (
+                  <Chip
+                    key={pf}
+                    label={pf}
+                    isSelected={selectedPlatforms.includes(pf)}
+                    onPress={() => handleTogglePlatform(pf)}
+                    size="lg"
+                  />
+                ))}
+            </View>
+          </View>
+        </ScrollView>
+    );
+};
+
+
+const SocialsStep: React.FC<StepProps> = ({ data, updateData }) => {
+  const selectedPlatforms = data.platforms || [];
+
+  const handleSocialChange = (platform: string, value: string) => {
+    updateData({
+      socials: {
+        ...data.socials,
+        [platform]: value,
+      },
+    });
+  };
+
+  return (
+    <ScrollView className="p-4 px-8">
+      <View className='mb-10'>
+        <ThemedText className='text-3xl font-extrabold'>Dina sociala medier</ThemedText>
+        <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>Fyll i användarnamn eller länk för varje plattform.</ThemedText>
+      </View>
+
+      {selectedPlatforms.map((platform) => (
+        <View key={platform} className="mb-4">
+          <Input
+            variant='classic'
+            label={platform}
+            placeholder={`@dittnamn eller länk till ${platform}`}
+            value={data.socials?.[platform] || ''}
+            onChangeText={(text) => handleSocialChange(platform, text)}
+          />
+        </View>
+      ))}
+    </ScrollView>
+  );
+};
+
+const PortfolioStep: React.FC<StepProps> = ({ data, updateData }) => {
+    const [portfolio, setPortfolio] = useState<string[]>([]);
+
+    const handleAddImage = async () => {
+        const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            aspect: [4, 3],
+            quality: 1,
+        });
+
+        if (!result.canceled) {
+            const newImage = result.assets[0].uri;
+            setPortfolio([...portfolio, newImage]);
+        }
+    };
+
+    return (
+        <ScrollView className="p-4 px-8">
+            <View className='mb-10'>
+                <ThemedText className='text-3xl font-extrabold'>Ladda upp ditt portfolio</ThemedText>
+                <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>
+                Ladda upp bilder eller videor från tidigare uppdrag – eller skapa egna exempel! {"\n"}
+                Det ökar dina chanser att få samarbeten.
+                </ThemedText>
             </View>
 
-            <Section
-                title="Hourly Rate"
-                titleSize="md"
-                padding="sm"
+            <TouchableOpacity
+                onPress={handleAddImage}
+                activeOpacity={1}
+                className="w-full h-32 mb-6 items-center justify-center rounded-lg border border-dashed border-gray-400 dark:border-gray-600 bg-white dark:bg-dark-secondary px-4"
             >
-                <Input
-                    rightIcon="DollarSign"
-                    containerClassName="mt-1"
-                    variant='classic'
-                    placeholder="Enter your hourly rate"
-                    keyboardType="numeric"
-                    value={data.rateType === 'hourly' ? data.rateAmount : ''}
-                    onChangeText={(text) => {
-                        const numericText = text.replace(/[^0-9]/g, '');
-                        updateData({ rateType: 'hourly', rateAmount: numericText });
-                    }}
-                />
-            </Section>
+                <Icon name="Plus" size={36} className="text-gray-400" />
+            </TouchableOpacity>
 
-            <Section
-                title="Daily Rate"
-                titleSize="md"
-                padding="sm"
-            >
-                <Input
-                    containerClassName="mt-1"
-                    rightIcon="DollarSign"
-                    variant='classic'
-                    placeholder="Enter your daily rate"
-                    keyboardType="numeric"
-                    value={data.rateType === 'daily' ? data.rateAmount : ''}
-                    onChangeText={(text) => {
-                        const numericText = text.replace(/[^0-9]/g, '');
-                        updateData({ rateType: 'daily', rateAmount: numericText });
-                    }}
-                />
-            </Section>
-
-            <Section
-                title="Project Rate"
-                titleSize="md"
-                padding="sm"
-            >
-                <Input
-                    rightIcon="DollarSign"
-                    containerClassName="mt-1"
-                    variant='classic'
-                    placeholder="Enter your project rate"
-                    keyboardType="numeric"
-                    value={data.rateType === 'project' ? data.rateAmount : ''}
-                    onChangeText={(text) => {
-                        const numericText = text.replace(/[^0-9]/g, '');
-                        updateData({ rateType: 'project', rateAmount: numericText });
-                    }}
-                />
-            </Section>
+            <View className="flex-row flex-wrap gap-4">
+                {portfolio.map((uri, index) => (
+                    <Image
+                        key={index}
+                        source={{ uri }}
+                        className="w-24 h-24 rounded-lg"
+                    />
+                ))}
+            </View>
         </ScrollView>
-    )
+    );
 };
 
 const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
@@ -195,16 +233,16 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
     return (
         <ScrollView className="p-4 px-8">
             <View className='mb-10'>
-                <ThemedText className='text-3xl font-extrabold mt-auto'>Profile Details</ThemedText>
-                <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>Add information to complete your profile</ThemedText>
+                <ThemedText className='text-3xl font-extrabold mt-auto'>Profil information</ThemedText>
+                <ThemedText className='text-base text-light-subtext dark:text-dark-subtext'>Lägg till information för att färdigställa din profil</ThemedText>
             </View>
 
             <View className='flex-row items-center justify-between mb-4'>
                 <View className="items-center">
                     <TouchableOpacity
                         onPress={pickProfileImage}
+                        activeOpacity={1}
                         className="relative"
-                        activeOpacity={0.9}
                     >
                         {data.profileImage ? (
                             <Image
@@ -218,15 +256,15 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
                         )}
                     </TouchableOpacity>
                     <ThemedText className="mt-2 text-light-subtext dark:text-dark-subtext">
-                        Profile picture
+                        Profil bild
                     </ThemedText>
                 </View>
                 
                 <View className="ml-4 flex-1">
                     <TouchableOpacity
                         onPress={pickCoverImage}
+                        activeOpacity={1}
                         className="relative w-full"
-                        activeOpacity={0.9}
                     >
                         {data.coverImage ? (
                             <Image
@@ -241,36 +279,22 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
                         )}
                     </TouchableOpacity>
                     <ThemedText className="mt-2 text-center text-light-subtext dark:text-dark-subtext">
-                        Cover photo
+                        Omslagsbild
                     </ThemedText>
                 </View>
             </View>
 
-            <Section 
-                title="Location" 
-                titleSize="md"
-                padding="sm"
-                className='mt-0'
-            >
-                <Input
-                    variant='classic'
-                    containerClassName="mt-1"
-                    rightIcon="MapPin"
-                    placeholder="Enter your location"
-                    value={data.location}
-                    onChangeText={(text) => updateData({ location: text })}
-                />
-            </Section>
+            {/* Location section removed */}
 
             <Section 
-                title="About" 
+                title="Om mig" 
                 titleSize="md"
                 padding="sm"
             >
                 <Input
                     variant='classic'
                     containerClassName="mt-1"
-                    placeholder="Write a brief description about yourself"
+                    placeholder="Om dig och dina samarbeten"
                     value={data.description}
                     onChangeText={(text) => updateData({ description: text })}
                     isMultiline={true}
@@ -286,10 +310,10 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
     return (
         <View className="p-8 flex-1">
             <View className="items-center mb-8">
-                <ThemedText className="text-2xl font-bold mb-2">Profile Created!</ThemedText>
+                <ThemedText className="text-2xl font-bold mb-2">Din profil har skapats!</ThemedText>
                 <ThemedText className="text-base text-light-subtext dark:text-dark-subtext text-center">
-                    Your profile has been created successfully. Here's how it will look:
-                </ThemedText>
+                Så här kommer den se ut för andra:
+                    </ThemedText>
             </View>
             
             <View className="w-full rounded-xl overflow-hidden bg-light-secondary dark:bg-dark-secondary mb-8">
@@ -316,7 +340,6 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
                                 className="w-16 h-16 rounded-full"
                             />
                         ) : (
-                           
                             <Image 
                                 source={require('@/assets/img/thomino.jpg')}
                                 className="w-16 h-16 rounded-full"
@@ -328,20 +351,7 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
                         <ThemedText className='text-base font-semibold mt-2'>Alex Johnson</ThemedText>
                         <ShowRating rating={4.9} />
                     </View>
-                    
-                    {data.location ? (
-                        <View className='w-full flex-row items-center justify-start opacity-50 mt-1'>
-                            <Icon name="MapPin" size={12} />
-                            <ThemedText className='text-xs ml-1'>{data.location}</ThemedText>
-                        </View>
-                    ) : (
-                        <View className='w-full flex-row items-center justify-start opacity-50 mt-1'>
-                            <Icon name="MapPin" size={12} />
-                            <ThemedText className='text-xs ml-1'>New York, USA</ThemedText>
-                        </View>
-                    )}
-                    
-                   
+
                     
                     {data.description ? (
                         <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext mt-3'>
@@ -359,26 +369,128 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
     );
 };
 
+const VerificationStep: React.FC<StepProps> = ({ data, updateData }) => {
+    // Add state for the three fields and ID images
+    const [fullName, setFullName] = useState('');
+    const [address, setAddress] = useState('');
+    const [ssn, setSsn] = useState('');
+    const [idImages, setIdImages] = useState<string[]>([]);
+
+    // Autofill full name if available
+    useEffect(() => {
+        // If there are fields in data for first/last name, use them, otherwise leave as is
+        // For now, just use description as fallback (since no first/last in data)
+        // This can be adapted if such fields are added
+    }, []);
+
+    const handleAddIdImage = async () => {
+        const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ImagePicker.MediaTypeOptions.Images,
+            allowsEditing: true,
+            aspect: [4, 3],
+            quality: 1,
+        });
+        if (!result.canceled) {
+            setIdImages([...idImages, result.assets[0].uri]);
+        }
+    };
+
+    return (
+        <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : undefined}
+            style={{ flex: 1 }}
+        >
+            <ScrollView className="p-4 px-8">
+                <View className="mb-10">
+                    <ThemedText className="text-3xl font-extrabold">
+                        Snart klart!
+                    </ThemedText>
+                    <ThemedText className="text-base text-light-subtext dark:text-dark-subtext">
+                        Vi behöver bara några uppgifter till för att verifiera dig
+                    </ThemedText>
+                </View>
+                <View className="mb-4">
+                    <Input
+                        variant="classic"
+                        label="Fullständigt namn"
+                        placeholder="För- och efternamn"
+                        value={fullName}
+                        onChangeText={setFullName}
+                    />
+                </View>
+                <View className="mb-4">
+                    <Input
+                        variant="classic"
+                        label="Adress"
+                        placeholder="Din adress"
+                        value={address}
+                        onChangeText={setAddress}
+                    />
+                </View>
+                <View className="mb-4">
+                    <Input
+                        variant="classic"
+                        label="Personnummer"
+                        placeholder="ÅÅÅÅMMDD-XXXX"
+                        value={ssn}
+                        onChangeText={setSsn}
+                        keyboardType="numeric"
+                    />
+                </View>
+                <Section
+                    title="Ladda upp ID"
+                    titleSize="md"
+                    padding="sm"
+                >
+                    <ThemedText className="text-base mb-2">
+                        Ladda upp en bild på ditt ID (t.ex. körkort eller pass)
+                    </ThemedText>
+                    <TouchableOpacity
+                        onPress={handleAddIdImage}
+                        activeOpacity={1}
+                        className="w-full h-32 mb-6 items-center justify-center rounded-lg border border-dashed border-gray-400 dark:border-gray-600 bg-white dark:bg-dark-secondary"
+                    >
+                        <Icon name="Plus" size={30} className="text-gray-400" />
+                    </TouchableOpacity>
+                    <View className="flex-row flex-wrap gap-4">
+                        {idImages.map((uri, idx) => (
+                            <Image
+                                key={idx}
+                                source={{ uri }}
+                                className="w-24 h-24 rounded-lg"
+                            />
+                        ))}
+                    </View>
+                </Section>
+            </ScrollView>
+        </KeyboardAvoidingView>
+    );
+};
+
 export default function OnboardingScreen() {
     const [data, setData] = useState<OnboardingData>({
         profession: '',
-        availability: [],
-        rateType: 'hourly',
-        rateAmount: '',
         profileImage: '',
         coverImage: '',
-        location: '',
         description: '',
+        categories: [],
+        platforms: [],
     });
 
     const updateData = (updates: Partial<OnboardingData>) => {
-        setData(current => ({ ...current, ...updates }));
+        if (updates.socials) {
+            setData(current => ({
+                ...current,
+                socials: { ...current.socials, ...updates.socials }
+            }));
+        } else {
+            setData(current => ({ ...current, ...updates }));
+        }
     };
 
     return (
         <MultiStep
             onComplete={() => {
-                // Use the theme-aware navigation to prevent flicker
                 router.push({
                     pathname: '/screens/user-profile',
                     params: {}
@@ -387,34 +499,36 @@ export default function OnboardingScreen() {
             onClose={() => router.push('/(drawer)/(tabs)/')}
             showStepIndicator={false}
         >
-            <Step title="Profession">
-                <ProfessionStep
+            <Step title="Creator Type">
+                <CreatorTypeStep data={data} updateData={updateData} />
+            </Step>
+            <Step title="Kategorier">
+                <CategoriesStep data={data} updateData={updateData} />
+            </Step>
+            <Step title="Plattformar">
+                <PlatformsStep data={data} updateData={updateData} />
+            </Step>
+            <Step title="Socials">
+                <SocialsStep data={data} updateData={updateData} />
+            </Step>
+            <Step title="Portfolio">
+                <PortfolioStep
                     data={data}
                     updateData={updateData}
                 />
             </Step>
-
-            <Step title="Availability">
-                <AvailabilityStep
-                    data={data}
-                    updateData={updateData}
-                />
-            </Step>
-
-            <Step title="Rates">
-                <RatesStep
-                    data={data}
-                    updateData={updateData}
-                />
-            </Step>
-
             <Step title="Profile">
                 <ProfileDetailsStep
                     data={data}
                     updateData={updateData}
                 />
             </Step>
-
+            <Step title="Verifiering">
+                <VerificationStep
+                    data={data}
+                    updateData={updateData}
+                />
+            </Step>
             <Step title="Success">
                 <SuccessStep
                     data={data}
@@ -423,4 +537,4 @@ export default function OnboardingScreen() {
             </Step>
         </MultiStep>
     );
-} 
+}

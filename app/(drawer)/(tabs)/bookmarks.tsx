@@ -75,8 +75,8 @@ const BookmarksScreen = () => {
           <Section
             titleSize='3xl'
             className='my-16'
-            title="Saved Services"
-            subtitle={`${filteredItems.length} services in your bookmarks`}
+            title="Sparade uppdrag"
+            subtitle={`${filteredItems.length} uppdrag att titta på`}
           />
 
           <CardScroller className='mb-4' space={5}>

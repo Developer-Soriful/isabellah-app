@@ -54,16 +54,16 @@ const MainSearchScreen = () => {
 
         <ThemedScroller>
 
-          <Category bg="bg-green-600" name="Graphics & Design" description="Logo & brand identity, art & illustration" icon="Feather" />
-          <Category bg="bg-sky-600" name="Digital Marketing" description="Social media marketing, email marketing" icon="Facebook" />
-          <Category bg="bg-pink-600" name="Video & Animation" description="Video production, animation" icon="Video" />
-          <Category bg="bg-lime-600" name="Music & Audio" description="Music production, sound design" icon="Music" />
-          <Category bg="bg-purple-600" name="Programming & Tech" description="Web development, mobile apps" icon="MonitorCheck" />
-          <Category bg="bg-orange-600" name="Writing & Translation" description="Content writing, translation" icon="BookType" />
-          <Category bg="bg-red-600" name="Business & Marketing" description="Marketing strategy, business plan" icon="Award" />
-          <Category bg="bg-blue-600" name="Architecture & Interior" description="Interior design, architecture" icon="PenTool" />
-          <Category bg="bg-yellow-600" name="Science & Education" description="Research, data analysis" icon="Rocket" />
-          <Category bg="bg-teal-600" name="Photography" description="Photo editing, retouching" icon="Camera" />
+          <Category bg="bg-pink-300" name="Skönhet" description="Smink, hudvård, hårvård" icon="Feather" />
+          <Category bg="bg-purple-400" name="Mode" description="Kläder, accessoarer, styling" icon="ShoppingBag" />
+          <Category bg="bg-green-400" name="Hälsa" description="Välmående, kost, träning" icon="Heart" />
+          <Category bg="bg-yellow-400" name="Livsstil" description="Resor, vardag, inspiration" icon="Coffee" />
+          <Category bg="bg-teal-400" name="Inredning" description="Hem, dekoration, design" icon="Home" />
+          <Category bg="bg-blue-400" name="Teknik" description="Gadgets, appar, prylar" icon="Cpu" />
+          <Category bg="bg-orange-400" name="Mat & Dryck" description="Recept, matlagning, drycker" icon="Coffee" />
+          <Category bg="bg-red-400" name="Träning & Sport" description="Fitness, sport, aktiviteter" icon="Activity" />
+          <Category bg="bg-indigo-400" name="Resor" description="Semester, äventyr, tips" icon="MapPin" />
+          <Category bg="bg-pink-400" name="Underhållning" description="Film, musik, spel" icon="Music" />
 
 
 
@@ -84,7 +84,7 @@ const Category = (props: any) => (
         <ThemedText className='text-base font-bold'>{props.name}</ThemedText>
         <ThemedText className='text-sm'>{props.description}</ThemedText>
       </View>
-      <Icon name="ChevronRight" size={24} strokeWidth={1.3} className="opacity-50 ml-auto " />
+      <Icon name="ChevronRight" size={24} strokeWidth={1.3} color="white" className="opacity-50 ml-auto " />
     </TouchableOpacity>
   </Link>
 )

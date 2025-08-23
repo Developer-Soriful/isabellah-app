@@ -6,6 +6,10 @@ import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useThemeColors from '@/app/contexts/ThemeColors';
+import { auth } from '../../firebaseConfig'; 
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../../firebaseConfig';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -14,15 +18,16 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [loginError, setLoginError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email) {
-      setEmailError('Email is required');
+      setEmailError('E-post krävs');
       return false;
     } else if (!emailRegex.test(email)) {
-      setEmailError('Please enter a valid email');
+      setEmailError('Ange en giltig e-post');
       return false;
     }
     setEmailError('');
@@ -31,28 +36,47 @@ export default function LoginScreen() {
 
   const validatePassword = (password: string) => {
     if (!password) {
-      setPasswordError('Password is required');
+      setPasswordError('Lösenord krävs');
       return false;
     } else if (password.length < 6) {
-      setPasswordError('Password must be at least 6 characters');
+      setPasswordError('Lösenord måste vara minst 6 tecken');
       return false;
     }
     setPasswordError('');
     return true;
   };
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     const isEmailValid = validateEmail(email);
     const isPasswordValid = validatePassword(password);
 
     if (isEmailValid && isPasswordValid) {
       setIsLoading(true);
-      // Simulate API call
-      setTimeout(() => {
+      try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const uid = userCredential.user.uid;
+        const userDoc = await getDoc(doc(db, 'users', uid));
+
+        if (!userDoc.exists()) {
+          throw new Error('Användaruppgifter kunde inte hittas.');
+        }
+
+        const role = userDoc.data().role;
+
+        if (role === 'creator') {
+          router.replace('/(drawer)/(tabs)/dashboard');
+        } else if (role === 'business') {
+          router.replace('/(drawer)/(tabs)'); //index
+        } else {
+          throw new Error('Ogiltig roll.');
+        }
+      } catch (error: any) {
+        setLoginError('Inloggningen misslyckades. Vänligen försök igen.');
+        setEmailError('');
+        setPasswordError('');
+      } finally {
         setIsLoading(false);
-        // Navigate to home screen after successful login
-        router.replace('/(drawer)/(tabs)/');
-      }, 1500);
+      }
     }
   };
 
@@ -67,14 +91,15 @@ export default function LoginScreen() {
       
       <View className="mt-8">
       <ThemedText className="text-4xl font-outfit-bold mb-14">Multia<Text className="text-highlight">.</Text></ThemedText>
-        <ThemedText className="text-3xl font-bold mb-1">Welcome back</ThemedText>
-        <ThemedText className="text-light-subtext dark:text-dark-subtext mb-14">Sign in to your account</ThemedText>
+        <ThemedText className="text-3xl font-bold mb-1">Välkommen tillbaka</ThemedText>
+        <ThemedText className="text-light-subtext dark:text-dark-subtext mb-14">Logga in på ditt konto</ThemedText>
         
         <Input
-          label="Email"
+          label="E-post"
           value={email}
           onChangeText={(text) => {
             setEmail(text);
+            setLoginError('');
             if (emailError) validateEmail(text);
           }}
           error={emailError}
@@ -84,10 +109,11 @@ export default function LoginScreen() {
         />
         
         <Input
-          label="Password"
+          label="Lösenord"
           value={password}
           onChangeText={(text) => {
             setPassword(text);
+            setLoginError('');
             if (passwordError) validatePassword(text);
           }}
           error={passwordError}
@@ -96,12 +122,17 @@ export default function LoginScreen() {
         />
         
         <Link className='underline text-black dark:text-white text-sm mb-4' href="/screens/forgot-password">
-            Forgot Password?
+            Glömt lösenord?
         </Link>
        
+        {loginError ? (
+          <ThemedText className="text-red-500 text-xs mt-4 mb-4 text-center">
+            {loginError}
+          </ThemedText>
+        ) : null}
         
         <Button 
-          title="Login" 
+          title="Logga in" 
           onPress={handleLogin} 
           loading={isLoading}
           size="large"
@@ -109,10 +140,10 @@ export default function LoginScreen() {
         />
         
         <View className="flex-row justify-center">
-          <ThemedText className="text-light-subtext dark:text-dark-subtext">Don't have an account? </ThemedText>
+          <ThemedText className="text-light-subtext dark:text-dark-subtext">Har du inget konto? </ThemedText>
           <Link href="/screens/signup" asChild>
             <Pressable>
-              <ThemedText className="underline">Sign up</ThemedText>
+              <ThemedText className="underline">Registrera dig</ThemedText>
             </Pressable>
           </Link>
         </View>

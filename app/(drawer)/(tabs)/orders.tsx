@@ -97,8 +97,8 @@ const OrdersScreen = () => {
                     <Section
                         titleSize='3xl'
                         className='my-16'
-                        title="Mina samarbeten"
-                        subtitle={`${filteredOrders.length} ordrar`}
+                        title="Samarbeten med kreatörer"
+                        subtitle={`Totalt ${filteredOrders.length} ordrar`}
                     />
 
                     <CardScroller className='mb-4' space={5}>
@@ -113,7 +113,7 @@ const OrdersScreen = () => {
                             onPress={() => setSelectedStatus('pending')}
                         />
                         <Chip
-                            label={`Avslutade (${completedCount})`}
+                            label={`Slutförda (${completedCount})`}
                             isSelected={selectedStatus === 'completed'}
                             onPress={() => setSelectedStatus('completed')}
                         />
@@ -129,7 +129,7 @@ const OrdersScreen = () => {
                             <Link key={order.id} href={`/screens/order-detail?id=${order.id}`} asChild>
                                 <Pressable
                                   style={{ ...shadowPresets.card }}
-                                  className="w-full mb-4 rounded-xl bg-light-secondary dark:bg-dark-secondary p-4"
+                                  className="w-full mb-4 rounded-xl bg-white dark:bg-dark-secondary p-4 border border-black/5 dark:border-white/10"
                                 >
                                   <View className="flex-row items-center">
                                     {/* Profilbild */}
@@ -149,7 +149,11 @@ const OrdersScreen = () => {
                                         order.status === 'pending' ? 'bg-yellow-500/90' : 
                                         'bg-red-500/90'}`}>
                                       <ThemedText className="text-xs text-white capitalize">
-                                        {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                                        {order.status === 'completed'
+                                          ? 'Slutförd'
+                                          : order.status === 'pending'
+                                          ? 'Pågående'
+                                          : 'Avbruten'}
                                       </ThemedText>
                                     </View>
                                   </View>

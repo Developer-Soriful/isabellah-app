@@ -6,6 +6,7 @@ import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import useThemeColors from '@/app/contexts/ThemeColors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { registerUser } from '@/services/auth/registerUser';
 
 export default function SignupScreen() {
   const insets = useSafeAreaInsets();
@@ -105,7 +106,7 @@ export default function SignupScreen() {
     return true;
   };
 
-  const handleSignup = () => {
+  const handleSignup = async () => {
     if (!selectedRole) {
       setRoleError(true);
       return;
@@ -118,12 +119,22 @@ export default function SignupScreen() {
 
     if (isEmailValid && isPasswordValid && isConfirmPasswordValid) {
       setIsLoading(true);
-      // Simulate API call
-      setTimeout(() => {
+      try {
+        await registerUser({
+          email,
+          password,
+          firstName,
+          lastName,
+          role: selectedRole === 'creator' ? 'creator' : 'företagare',
+        });
+
         setIsLoading(false);
-        // Navigate to home screen after successful login
         router.replace('./onboarding-start');
-      }, 1500);
+      } catch (error) {
+        console.error('Registration failed:', error);
+        setIsLoading(false);
+        // Optional: show user-friendly error message
+      }
     }
   };
 

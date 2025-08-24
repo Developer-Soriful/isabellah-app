@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { View, ScrollView, Image, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
 import { router } from 'expo-router';
+import { updateUserProfile } from '../../services/auth/updateUserProfile';
+import { getAuth } from 'firebase/auth';
 import MultiStep, { Step } from '@/components/MultiStep';
 import Selectable from '@/components/forms/Selectable';
 import ThemedText from '@/components/ThemedText';
@@ -490,11 +492,33 @@ export default function OnboardingScreen() {
 
     return (
         <MultiStep
-            onComplete={() => {
-                router.push({
-                    pathname: '/screens/user-profile',
-                    params: {}
-                });
+            onComplete={async () => {
+                try {
+                    const auth = getAuth();
+                    const currentUser = auth.currentUser;
+
+                    if (!currentUser) {
+                        console.error('Ingen användare är inloggad.');
+                        return;
+                    }
+
+                    await updateUserProfile(currentUser.uid, {
+                        profession: data.profession,
+                        categories: data.categories,
+                        platforms: data.platforms,
+                        description: data.description,
+                        profileImage: data.profileImage,
+                        coverImage: data.coverImage,
+                        socials: data.socials,
+                    });
+
+                    router.push({
+                        pathname: '/screens/user-profile',
+                        params: {}
+                    });
+                } catch (error) {
+                    console.error('Fel vid uppdatering av användarprofil:', error);
+                }
             }}
             onClose={() => router.push('/(drawer)/(tabs)/')}
             showStepIndicator={false}

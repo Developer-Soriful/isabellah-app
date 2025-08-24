@@ -9,5 +9,5 @@ export const categories = [
 ];
 
 export const platforms = [
-  'Instagram', 'TikTok', 'YouTube', 'Facebook', 'Twitch'
+  'Instagram', 'TikTok', 'YouTube', 'Facebook', 'Twitch', 'Snapchat', 'X'
 ];

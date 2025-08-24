@@ -1,5 +1,3 @@
-
-
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '../../firebaseConfig';
@@ -10,6 +8,8 @@ interface RegisterUserProps {
   firstName: string;
   lastName: string;
   role: 'creator' | 'företagare';
+  profileImage?: string;
+  description?: string;
 }
 
 export async function registerUser({
@@ -18,6 +18,8 @@ export async function registerUser({
   firstName,
   lastName,
   role,
+  profileImage,
+  description,
 }: RegisterUserProps): Promise<void> {
   try {
     // Create user with Firebase Auth
@@ -36,6 +38,8 @@ export async function registerUser({
       firstName,
       lastName,
       role,
+      profileImage: profileImage || '',
+      description: description || '',
       createdAt: serverTimestamp(),
     });
   } catch (error) {

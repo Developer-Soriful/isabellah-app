@@ -21,8 +21,8 @@ interface OnboardingData {
     profession: string; // 'ugc' | 'influencer' | 'both' | ''
     profileImage?: string;
     coverImage?: string;
-    location?: string;
-    description?: string;
+    // location removed
+    bio?: string;
     categories?: string[];
     platforms?: string[];
     socials?: Record<string, string>;
@@ -304,10 +304,10 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
                     variant='classic'
                     containerClassName="mt-1"
                     placeholder="Om dig och dina samarbeten"
-                    value={data.description}
+                    value={data.bio}
                     onChangeText={(text) => {
-                        updateData({ description: text });
-                        console.log('Updated description:', text);
+                        updateData({ bio: text });
+                        console.log('Updated bio:', text);
                     }}
                     isMultiline={true}
                 />
@@ -363,9 +363,9 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
                         </ThemedText>
                         <ShowRating rating={4.9} />
                     </View>
-                    {data.description ? (
+                    {data.bio ? (
                         <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext mt-3'>
-                            {data.description}
+                            {data.bio}
                         </ThemedText>
                     ) : (
                         <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext mt-3'>
@@ -481,7 +481,7 @@ export default function OnboardingScreen() {
         profession: '',
         profileImage: '',
         coverImage: '',
-        description: '',
+        bio: '',
         categories: [],
         platforms: [],
     });
@@ -509,11 +509,12 @@ export default function OnboardingScreen() {
                         return;
                     }
 
+                    // Ensure profileImage and coverImage are passed to Firestore
                     await updateUserProfile(currentUser.uid, {
                         profession: data.profession,
                         categories: data.categories,
                         platforms: data.platforms,
-                        description: data.description,
+                        bio: data.bio,
                         profileImage: data.profileImage,
                         coverImage: data.coverImage,
                         socials: data.socials,

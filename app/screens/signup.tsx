@@ -125,7 +125,7 @@ export default function SignupScreen() {
           password,
           firstName,
           lastName,
-          role: selectedRole === 'creator' ? 'creator' : 'företagare',
+          role: selectedRole === 'creator' ? 'creator' : 'business',
         });
 
         setIsLoading(false);

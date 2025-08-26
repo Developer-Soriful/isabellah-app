@@ -7,9 +7,7 @@ interface RegisterUserProps {
   password: string;
   firstName: string;
   lastName: string;
-  role: 'creator' | 'företagare';
-  profileImage?: string;
-  description?: string;
+  role: 'creator' | 'business';
 }
 
 export async function registerUser({
@@ -18,8 +16,6 @@ export async function registerUser({
   firstName,
   lastName,
   role,
-  profileImage,
-  description,
 }: RegisterUserProps): Promise<void> {
   try {
     // Create user with Firebase Auth
@@ -34,12 +30,9 @@ export async function registerUser({
     // Create user document in Firestore
     await setDoc(doc(db, 'users', user.uid), {
       uid: user.uid,
-      email,
       firstName,
       lastName,
       role,
-      profileImage: profileImage || '',
-      description: description || '',
       createdAt: serverTimestamp(),
     });
   } catch (error) {

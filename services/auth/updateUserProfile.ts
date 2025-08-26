@@ -1,5 +1,3 @@
-
-
 import { doc, updateDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { db } from '../../firebaseConfig';
@@ -8,7 +6,7 @@ export const updateUserProfile = async (uid: string, updates: Partial<{
     profession: string;
     categories: string[];
     platforms: string[];
-    description: string;
+    bio: string;
     profileImage: string;
     coverImage: string;
     socials: Record<string, string>;

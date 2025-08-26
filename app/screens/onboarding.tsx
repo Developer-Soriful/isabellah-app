@@ -10,6 +10,7 @@ import { Chip } from '@/components/Chip';
 import Icon, { IconName } from '@/components/Icon';
 import { Button } from '@/components/Button';
 import useThemeColors from '@/app/contexts/ThemeColors';
+import useUserData from '../hooks/useUserData';
 import Input from '@/components/forms/Input';
 import Section from '@/components/layout/Section';
 import * as ImagePicker from 'expo-image-picker';
@@ -49,7 +50,10 @@ const CreatorTypeStep: React.FC<StepProps> = ({ data, updateData }) => {
                     title={option.label}
                     icon={option.icon as IconName}
                     selected={data.profession === option.value}
-                    onPress={() => updateData({ profession: option.value })}
+                    onPress={() => {
+                        console.log('Profession selected:', option.value);
+                        updateData({ profession: option.value });
+                    }}
                 />
             ))}
         </ScrollView>
@@ -65,6 +69,7 @@ const CategoriesStep: React.FC<StepProps> = ({ data, updateData }) => {
             ? selectedCategories.filter(c => c !== cat)
             : [...selectedCategories, cat];
         updateData({ categories: newCategories });
+        console.log('Updated categories:', newCategories);
     };
     return (
         <ScrollView className="p-6 px-8">
@@ -98,6 +103,7 @@ const PlatformsStep: React.FC<StepProps> = ({ data, updateData }) => {
             ? selectedPlatforms.filter(p => p !== pf)
             : [...selectedPlatforms, pf];
         updateData({ platforms: newPlatforms });
+        console.log('Updated platforms:', newPlatforms);
     };
     return (
         <ScrollView className="p-6 px-8">
@@ -133,6 +139,7 @@ const SocialsStep: React.FC<StepProps> = ({ data, updateData }) => {
         [platform]: value,
       },
     });
+    console.log(`Updated social for ${platform}:`, value);
   };
 
   return (
@@ -298,7 +305,10 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
                     containerClassName="mt-1"
                     placeholder="Om dig och dina samarbeten"
                     value={data.description}
-                    onChangeText={(text) => updateData({ description: text })}
+                    onChangeText={(text) => {
+                        updateData({ description: text });
+                        console.log('Updated description:', text);
+                    }}
                     isMultiline={true}
                 />
             </Section>
@@ -308,28 +318,27 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
 
 const SuccessStep: React.FC<StepProps> = ({ data }) => {
     const colors = useThemeColors();
-    
+    const { authUser } = useUserData();
     return (
         <View className="p-8 flex-1">
             <View className="items-center mb-8">
                 <ThemedText className="text-2xl font-bold mb-2">Din profil har skapats!</ThemedText>
                 <ThemedText className="text-base text-light-subtext dark:text-dark-subtext text-center">
                 Så här kommer den se ut för andra:
-                    </ThemedText>
+                </ThemedText>
             </View>
-            
             <View className="w-full rounded-xl overflow-hidden bg-light-secondary dark:bg-dark-secondary mb-8">
                 {/* Cover Image */}
                 {data.coverImage ? (
-                    <Image 
-                        source={{ uri: data.coverImage }} 
-                        className="w-full h-44 rounded-t-xl" 
+                    <Image
+                        source={{ uri: data.coverImage }}
+                        className="w-full h-44 rounded-t-xl"
                         resizeMode="cover"
                     />
                 ) : (
-                    <Image 
-                        source={require('@/assets/img/banner.jpg')} 
-                        className="w-full h-44 rounded-t-xl" 
+                    <Image
+                        source={require('@/assets/img/banner.jpg')}
+                        className="w-full h-44 rounded-t-xl"
                         resizeMode="cover"
                     />
                 )}
@@ -337,24 +346,23 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
                     {/* Profile Picture */}
                     <View className='rounded-full border-4 border-light-secondary dark:border-dark-secondary'>
                         {data.profileImage ? (
-                            <Image 
-                                source={{ uri: data.profileImage }} 
+                            <Image
+                                source={{ uri: data.profileImage }}
                                 className="w-16 h-16 rounded-full"
                             />
                         ) : (
-                            <Image 
+                            <Image
                                 source={require('@/assets/img/thomino.jpg')}
                                 className="w-16 h-16 rounded-full"
                             />
                         )}
                     </View>
-                    
                     <View className='w-full flex-row items-center justify-between'>
-                        <ThemedText className='text-base font-semibold mt-2'>Alex Johnson</ThemedText>
+                        <ThemedText className='text-base font-semibold mt-2'>
+                            {authUser?.displayName || 'Namn saknas'}
+                        </ThemedText>
                         <ShowRating rating={4.9} />
                     </View>
-
-                    
                     {data.description ? (
                         <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext mt-3'>
                             {data.description}
@@ -366,7 +374,6 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
                     )}
                 </View>
             </View>
-            
         </View>
     );
 };

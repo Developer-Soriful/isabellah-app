@@ -4,10 +4,12 @@ import { auth, db } from '@/firebaseConfig';
 
 export default function useUserData() {
   const [user, setUser] = useState<any>(null);
+  const [authUser, setAuthUser] = useState(auth.currentUser);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchUser = async () => {
+      setAuthUser(auth.currentUser);
       const uid = auth.currentUser?.uid;
       if (!uid) return;
 
@@ -21,5 +23,5 @@ export default function useUserData() {
     fetchUser();
   }, []);
 
-  return { user, loading };
+  return { user, authUser, loading };
 }

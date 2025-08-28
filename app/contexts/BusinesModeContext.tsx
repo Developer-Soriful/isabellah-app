@@ -1,8 +1,13 @@
 import React, { createContext, useContext, useState } from "react";
 
-const BusinessModeContext = createContext({
+const BusinessModeContext = createContext<{
+  isBusinessMode: boolean;
+  toggleMode: () => void;
+  setIsBusinessMode: (value: boolean) => void;
+}>({
   isBusinessMode: false,
   toggleMode: () => {},
+  setIsBusinessMode: () => {},
 });
 
 export const BusinessModeProvider = ({ children }: { children: React.ReactNode }) => {
@@ -13,7 +18,7 @@ export const BusinessModeProvider = ({ children }: { children: React.ReactNode }
   };
 
   return (
-    <BusinessModeContext.Provider value={{ isBusinessMode, toggleMode }}>
+    <BusinessModeContext.Provider value={{ isBusinessMode, toggleMode, setIsBusinessMode }}>
       {children}
     </BusinessModeContext.Provider>
   );

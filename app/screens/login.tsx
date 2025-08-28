@@ -1,3 +1,4 @@
+import { doc, getDoc } from 'firebase/firestore';
 import React, { useState } from 'react';
 import { View, Pressable, StyleSheet, Text } from 'react-native';
 import { Stack, Link, router } from 'expo-router';
@@ -6,10 +7,9 @@ import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useThemeColors from '@/app/contexts/ThemeColors';
-import { auth } from '../../firebaseConfig'; 
+import { auth, db } from '../../firebaseConfig'; 
 import { signInWithEmailAndPassword } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../../firebaseConfig';
+import { useBusinessMode } from '../contexts/BusinesModeContext';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -20,6 +20,7 @@ export default function LoginScreen() {
   const [passwordError, setPasswordError] = useState('');
   const [loginError, setLoginError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const { setIsBusinessMode } = useBusinessMode();
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -53,23 +54,22 @@ export default function LoginScreen() {
     if (isEmailValid && isPasswordValid) {
       setIsLoading(true);
       try {
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        const uid = userCredential.user.uid;
-        const userDoc = await getDoc(doc(db, 'users', uid));
-
-        if (!userDoc.exists()) {
-          throw new Error('Användaruppgifter kunde inte hittas.');
+        await signInWithEmailAndPassword(auth, email, password);
+        const user = auth.currentUser;
+        if (user) {
+          const userDocRef = doc(db,'users', user.uid);
+          const userDocSnap = await getDoc(userDocRef);
+          if (userDocSnap.exists()) {
+            const userData = userDocSnap.data();
+            if (userData.role === 'creator') {
+              setIsBusinessMode(true);
+            } else {
+              setIsBusinessMode(false);
+            }
+          }
         }
-
-        const role = userDoc.data().role;
-
-        if (role === 'creator') {
-          router.replace('/(drawer)/(tabs)/dashboard');
-        } else if (role === 'business') {
-          router.replace('/(drawer)/(tabs)'); //index
-        } else {
-          throw new Error('Ogiltig roll.');
-        }
+        // Inloggning lyckades, navigera vidare
+        router.replace('/(drawer)/(tabs)/dashboard');
       } catch (error: any) {
         setLoginError('Inloggningen misslyckades. Vänligen försök igen.');
         setEmailError('');

@@ -7,7 +7,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import useThemedNavigation from './hooks/useThemedNavigation';
 import { Platform } from 'react-native';
 import { BusinessModeProvider } from './contexts/BusinesModeContext';
-
+import { AuthProvider } from './contexts/AuthContext';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 NativeWindStyleSheet.setOutput({
   default: 'native',
@@ -33,11 +34,15 @@ function ThemedLayout() {
 export default function RootLayout() {
   return (
     <GestureHandlerRootView className={`bg-light-primary dark:bg-dark-primary ${Platform.OS === 'ios' ? 'pb-0 ' : ''}`} style={{ flex: 1 }}>
-      <BusinessModeProvider>
-        <ThemeProvider>
-          <ThemedLayout />
-        </ThemeProvider>
-      </BusinessModeProvider>
+      <SafeAreaProvider>
+        <AuthProvider>
+          <BusinessModeProvider>
+            <ThemeProvider>
+              <ThemedLayout />
+            </ThemeProvider>
+          </BusinessModeProvider>
+        </AuthProvider>
+      </SafeAreaProvider>
     </GestureHandlerRootView>
   );
 }

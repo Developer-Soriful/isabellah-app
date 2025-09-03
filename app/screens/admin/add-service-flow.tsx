@@ -15,10 +15,13 @@ import ThemedText from '@/components/ThemedText';
 import MultiStep, { Step } from '@/components/MultiStep';
 import { Button } from '@/components/Button';
 
+import { categories, taskTypes } from '../../constants/metaOptions';
 
 const AddServiceFlow = () => {
     const navigation = useNavigation();
     const [currentStepIndex, setCurrentStepIndex] = useState(0);
+    
+    const [selectedTaskType, setSelectedTaskType] = useState<string | null>(null);
     
     // Define state for form data
     const [serviceName, setServiceName] = useState('');
@@ -89,33 +92,33 @@ const AddServiceFlow = () => {
             >
                 <Step title="Category">
                     <View className="px-4 pt-6">
-                        <Text className='dark:text-white text-2xl font-medium mb-6'>Choose service category</Text>
-                        <PickerBox title="Design" description="Logo, UI/UX, graphics, illustrations" />
-                        <PickerBox title="Development" description="Web, mobile, software development" />
-                        <PickerBox title="Marketing" description="Social media, SEO, content marketing" />
-                        <PickerBox title="Content" description="Writing, video editing, translation" />
+                        <Text className='dark:text-white text-2xl font-medium mb-6'>Vad är detta för typ av uppdrag?</Text>
+                        {taskTypes.map((task) => (
+                            <PickerBox
+                                key={task.value}
+                                title={task.label}
+                                description={task.description}
+                                selected={selectedTaskType === task.value}
+                                onPress={() => setSelectedTaskType(task.value)}
+                            />
+                        ))}
                     </View>
                 </Step>
                 
-                <Step title="Basic Information">
+                <Step title="Grundläggande information">
                     <View className="px-4 pt-6">
-                        <ThemedText className='text-2xl font-medium'>Basic information</ThemedText>
-                        <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm mb-4'>Describe your service in few words and add photos</ThemedText>
+                        <ThemedText className='text-2xl font-medium'>Grundläggande information</ThemedText>
+                        <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm mb-4'>Beskriv ditt uppdrag med några meningar och lägg till bilder</ThemedText>
 
                         <MultipleImagePicker />
                         <View className='mt-6'>
-                            <Input rightIcon='Tag' label="Service name" value={serviceName} onChangeText={setServiceName} />
+                            <Input rightIcon='Tag' label="Titel på uppdrag" value={serviceName} onChangeText={setServiceName} />
                             <Select
-                                label="Category"
-                                options={[
-                                    { label: 'Design', value: 'design' },
-                                    { label: 'Development', value: 'development' },
-                                    { label: 'Marketing', value: 'marketing' },
-                                    { label: 'Content', value: 'content' },
-                                ]}
+                                label="Kategori"
+                                options={categories}
                                 onChange={() => { }}
                             />
-                            <Input isMultiline label="Description" value={description} onChangeText={setDescription} />
+                            <Input isMultiline label="Beskrivning" value={description} onChangeText={setDescription} />
                         </View>
                     </View>
                 </Step>
@@ -149,24 +152,23 @@ const AddServiceFlow = () => {
 interface PickerBoxProps {
     title: string;
     description: string;
+    selected: boolean;
+    onPress: () => void;
 }
 
-const PickerBox: React.FC<PickerBoxProps> = ({ title, description }) => {
-    const [isPressed, setIsPressed] = useState(false);
+const PickerBox: React.FC<PickerBoxProps> = ({ title, description, selected, onPress }) => {
     return (
         <Pressable
-            onPress={() => setIsPressed(!isPressed)}
-            className={`w-full p-4 relative items-center flex-row justify-between  rounded-lg border ${isPressed ? ' border-sky-500  border-2 mb-[8px]' : 'mb-[10px] border-black/40 dark:border-white/40'}`} // Change the icon name based on the state
+            onPress={onPress}
+            className={`w-full p-4 relative items-center flex-row justify-between rounded-lg border ${selected ? 'border-sky-500 border-2 mb-[8px]' : 'mb-[10px] border-black/40 dark:border-white/40'}`}
         >
-
             <View>
-                <ThemedText className={`text-base font-medium line-clamp-1`}>{title}</ThemedText>
-                <ThemedText className={`text-sm `}>{description}</ThemedText>
+                <ThemedText className="text-base font-medium line-clamp-1">{title}</ThemedText>
+                <ThemedText className="text-sm">{description}</ThemedText>
             </View>
-
         </Pressable>
-    )
-}
+    );
+};
 
 interface SuggestionProps {
     isOptions?: boolean;

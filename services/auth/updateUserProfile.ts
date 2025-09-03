@@ -1,5 +1,4 @@
 import { doc, updateDoc } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
 import { db } from '../../firebaseConfig';
 
 export const updateUserProfile = async (uid: string, updates: Partial<{
@@ -10,14 +9,9 @@ export const updateUserProfile = async (uid: string, updates: Partial<{
     profileImage: string;
     coverImage: string;
     socials: Record<string, string>;
+    experience: string; // 👈 lägg till detta
+
 }>) => {
-  const auth = getAuth();
-  const user = auth.currentUser;
-
-  if (!user) {
-    throw new Error('Ingen användare är inloggad.');
-  }
-
-  const userRef = doc(db, 'users', user.uid);
+  const userRef = doc(db, 'users', uid);
   await updateDoc(userRef, updates);
 };

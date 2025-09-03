@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity, Text, Share } from 'react-native';
 import { Video, ResizeMode } from 'expo-av';
 import { ScrollView } from 'react-native';
@@ -14,9 +14,21 @@ import Favorite from '@/components/Favorite';
 import ShowRating from '@/components/ShowRating';
 import Avatar from '@/components/Avatar';
 import Divider from '@/components/layout/Divider';
+import { useAuth } from '../contexts/AuthContext';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '@/firebaseConfig';
+
 export default function UserProfileScreen() {
+    const { user } = useAuth();
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [bio, setBio] = useState('');
+    const [categories, setCategories] = useState<string[]>([]);
+    const [platforms, setPlatforms] = useState('');
+    const [experience, setExperience] = useState('');
+
     // Mock user data
-    const user = {
+    const userStatic = {
         id: 1,
         name: 'Alex Johnson',
         location: 'Stockholm, Sverige',
@@ -65,6 +77,25 @@ export default function UserProfileScreen() {
         ],
     };
 
+    useEffect(() => {
+      const fetchUserData = async () => {
+        if (user?.uid) {
+          const userRef = doc(db, 'users', user.uid);
+          const userSnap = await getDoc(userRef);
+          if (userSnap.exists()) {
+            const data = userSnap.data();
+            setFirstName(data.firstName || '');
+            setLastName(data.lastName || '');
+            setBio(data.bio || '');
+            setCategories(data.categories || []);
+            setPlatforms(Array.isArray(data.platforms) ? data.platforms.join(', ') : data.platforms || '');
+            setExperience(data.experience ? `${data.experience} år` : '');
+          }
+        }
+      };
+      fetchUserData();
+    }, [user?.uid]);
+
     // Profile header component
     const ProfileHeader = () => (
         <View>
@@ -86,17 +117,17 @@ export default function UserProfileScreen() {
                     />
                     <View className="flex-1 pl-4 pb-2">
                         <View className="flex-row items-center justify-end">
-                            <ShowRating rating={user.rating} />
-                            <ThemedText className="ml-1 font-normal opacity-50">({user.reviewCount} omdömen)</ThemedText>
+                            <ShowRating rating={userStatic.rating} />
+                            <ThemedText className="ml-1 font-normal opacity-50">({userStatic.reviewCount} omdömen)</ThemedText>
                         </View>
                     </View>
                 </View>
 
-                <ThemedText className="text-2xl font-bold mt-2">{user.name}</ThemedText>
+                <ThemedText className="text-2xl font-bold mt-2">{firstName} {lastName}</ThemedText>
                 <View className="flex-row items-center mt-1">
                     <Icon name="MapPin" size={16} />
                     <ThemedText className="ml-1 text-light-subtext dark:text-dark-subtext">
-                        {user.location}
+                        {userStatic.location}
                     </ThemedText>
                 </View>
             </View>
@@ -144,7 +175,7 @@ export default function UserProfileScreen() {
     // Render reviews as a list
     const renderReviews = () => (
         <List variant="divided" className="py-4 px-4" spacing={16}>
-            {user.reviews.map(review => (
+            {userStatic.reviews.map(review => (
                 <View key={review.id} className=" p-4 bg-light-secondary/10 dark:bg-dark-secondary/10 rounded-lg">
                     <View className="flex-row items-center mb-2">
                         <Image
@@ -174,8 +205,8 @@ export default function UserProfileScreen() {
     const handleShare = async () => {
         try {
             await Share.share({
-                message: `Vill du samarbeta med ${user.name}? Spana in profilen!`,
-                title: user.name
+                message: `Vill du samarbeta med ${firstName} ${lastName}? Spana in profilen!`,
+                title: `${firstName} ${lastName}`
             });
         } catch (error) {
             console.error('Error sharing:', error);
@@ -202,22 +233,22 @@ export default function UserProfileScreen() {
                     <View className="p-4">
                         <Section titleSize="md" title="Bio" className="">
                             <View className="mt-2">
-                                <ThemedText className='text-sm'>{user.bio}</ThemedText>
+                                <ThemedText className='text-sm'>{bio}</ThemedText>
                             </View>
                         </Section>
                         <Divider className='my-8' />
                         <Section title="Profilinformation" titleSize="md" className="">
                             <View className="mt-3 bg-light-primary dark:bg-dark-primary rounded-lg">
-                                <FeatureItem icon="Clock" label="Erfarenhet" value={user.features.experience} />
-                                <FeatureItem icon="CheckCircle" label="Projekt" value={user.features.projects} />
-                                <FeatureItem icon="MessageCircle" label="Svarstid" value={user.features.response} />
-                                <FeatureItem icon="Globe" label="Plattformar" value={user.features.platforms} />
+                                <FeatureItem icon="Clock" label="Erfarenhet" value={experience} />
+                                <FeatureItem icon="CheckCircle" label="Projekt" value={userStatic.features.projects} />
+                                <FeatureItem icon="MessageCircle" label="Svarstid" value={userStatic.features.response} />
+                                <FeatureItem icon="Globe" label="Plattformar" value={platforms} />
                             </View>
                         </Section>
                         <Divider className='my-8' />
                         <Section titleSize="md" title="Specialiteter" className="mb-4">
                             <View className="flex-row flex-wrap mt-2">
-                                {user.specialties.map((specialty, index) => (
+                                {categories.map((specialty, index) => (
                                     <View
                                         key={index}
                                         className="bg-light-secondary dark:bg-dark-secondary rounded-full px-4 py-2 mr-2 mb-2"
@@ -251,7 +282,7 @@ export default function UserProfileScreen() {
 
                 <ThemeTab name="Uppdrag">
                     <View className="p-4">
-                        {user.services.map(service => (
+                        {userStatic.services.map(service => (
                             <ServiceCard
                                 key={service.id}
                                 id={service.id}

@@ -9,15 +9,27 @@ export default function useUserData() {
 
   useEffect(() => {
     const fetchUser = async () => {
-      setAuthUser(auth.currentUser);
-      const uid = auth.currentUser?.uid;
-      if (!uid) return;
+      try {
+        const currentUser = auth.currentUser;
+        setAuthUser(currentUser);
+        if (!currentUser?.uid) {
+          setLoading(false);
+          return;
+        }
 
-      const userDoc = await getDoc(doc(db, 'users', uid));
-      if (userDoc.exists()) {
-        setUser(userDoc.data());
+        const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
+        if (userDoc.exists()) {
+          setUser({
+            id: userDoc.id,
+            uid: currentUser.uid,
+            ...userDoc.data(),
+          });
+        }
+      } catch (error) {
+        console.error("Fel vid hämtning av användardata:", error);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
 
     fetchUser();

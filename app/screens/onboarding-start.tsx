@@ -3,11 +3,12 @@ import { View, ScrollView, Image, Platform } from 'react-native';
 import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useUserData from '../hooks/useUserData';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function OnboardingStart() {
     const insets = useSafeAreaInsets();
-    const { user, loading } = useUserData();
+    const { user } = useAuth();
+    
     
     return (
         <View className=" flex-1 flex justify-between h-full bg-light-primary dark:bg-dark-primary">
@@ -17,7 +18,7 @@ export default function OnboardingStart() {
 
             <View className='px-6 pb-6'>
                 <ThemedText className='text-4xl font-outfit-bold mt-auto'>
-                  {loading ? 'Välkommen' : `Välkommen, ${user?.firstName}`}
+                  {user?.firstName ? `Välkommen, ${user.firstName}` : 'Välkommen'}
                 </ThemedText>
                 <ThemedText className='text-base text-light-subtext dark:text-dark-subtext mt-2'>Vi är glada att ha dig här! Nu sätter vi igång med att ställa in ditt konto i några snabba steg.</ThemedText>
             </View>

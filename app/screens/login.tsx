@@ -10,6 +10,7 @@ import useThemeColors from '@/app/contexts/ThemeColors';
 import { auth, db } from '../../firebaseConfig'; 
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useBusinessMode } from '../contexts/BusinesModeContext';
+import { useAuth } from '../contexts/AuthContext';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -21,6 +22,7 @@ export default function LoginScreen() {
   const [loginError, setLoginError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { setIsBusinessMode } = useBusinessMode();
+  const { setUser } = useAuth();
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

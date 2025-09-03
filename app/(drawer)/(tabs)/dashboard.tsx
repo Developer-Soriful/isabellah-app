@@ -1,3 +1,4 @@
+import { useAuth } from '@/app/contexts/AuthContext';
 import Header, { HeaderIcon } from '@/components/Header';
 import ThemeScroller from '@/components/ThemeScroller';
 import React from 'react';
@@ -40,6 +41,7 @@ interface Notification {
 }
 
 const DashboardScreen = () => {
+    const { user } = useAuth();
     const rightComponents = [
         <HeaderIcon key="notifications-icon" hasBadge icon="Bell" href="/screens/notifications" />
     ];
@@ -127,7 +129,7 @@ const DashboardScreen = () => {
                     <Section
                         titleSize='3xl'
                         className='mt-10 mb-6'
-                        title={'Välkommen tillbaka,\nIsabella'}
+                        title={`Välkommen tillbaka,\n${user?.firstName || 'Användare'}`}
                     />
 
                     <View className='flex-row w-full mb-10 mt-10'>

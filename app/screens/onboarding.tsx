@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, ScrollView, Image, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
 import { router } from 'expo-router';
 import { updateUserProfile } from '../../services/auth/updateUserProfile';
-import { getAuth } from 'firebase/auth';
+import { getAuth, updateProfile } from 'firebase/auth';
 import MultiStep, { Step } from '@/components/MultiStep';
 import Selectable from '@/components/forms/Selectable';
 import ThemedText from '@/components/ThemedText';
@@ -10,7 +10,7 @@ import { Chip } from '@/components/Chip';
 import Icon, { IconName } from '@/components/Icon';
 import { Button } from '@/components/Button';
 import useThemeColors from '@/app/contexts/ThemeColors';
-import useUserData from '../hooks/useUserData';
+import { useAuth } from '@/app/contexts/AuthContext';
 import Input from '@/components/forms/Input';
 import Section from '@/components/layout/Section';
 import * as ImagePicker from 'expo-image-picker';
@@ -26,7 +26,41 @@ interface OnboardingData {
     categories?: string[];
     platforms?: string[];
     socials?: Record<string, string>;
+    experience?: string; // 👈 lägg till denna rad
 }
+// ExperienceStep
+const ExperienceStep: React.FC<StepProps> = ({ data, updateData }) => {
+    const experienceOptions = [
+        { label: '0–1 år', value: '0-1' },
+        { label: '2–4 år', value: '2-4' },
+        { label: '5+ år', value: '5+' }
+    ];
+    const selectedExperience = data.experience || '';
+
+    return (
+        <ScrollView className="p-6 px-8">
+            <View className="items-center">
+                <View className='mb-10 w-full'>
+                    <ThemedText className='text-3xl font-extrabold text-center'>Hur mycket erfarenhet har du?</ThemedText>
+                    <ThemedText className='text-base text-center text-light-subtext dark:text-dark-subtext'>
+                        Välj hur länge du har arbetat som kreatör
+                    </ThemedText>
+                </View>
+                <View className="flex-row flex-wrap gap-3 justify-center">
+                    {experienceOptions.map(opt => (
+                        <Chip
+                            key={opt.value}
+                            label={opt.label}
+                            isSelected={selectedExperience === opt.value}
+                            onPress={() => updateData({ experience: opt.value })}
+                            size="lg"
+                        />
+                    ))}
+                </View>
+            </View>
+        </ScrollView>
+    );
+};
 
 interface StepProps {
     data: OnboardingData;
@@ -318,7 +352,7 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
 
 const SuccessStep: React.FC<StepProps> = ({ data }) => {
     const colors = useThemeColors();
-    const { authUser } = useUserData();
+    const { user } = useAuth();
     return (
         <View className="p-8 flex-1">
             <View className="items-center mb-8">
@@ -359,7 +393,7 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
                     </View>
                     <View className='w-full flex-row items-center justify-between'>
                         <ThemedText className='text-base font-semibold mt-2'>
-                            {authUser?.displayName || 'Namn saknas'}
+                            {user?.firstName || 'Namn saknas'}
                         </ThemedText>
                         <ShowRating rating={4.9} />
                     </View>
@@ -376,7 +410,7 @@ const SuccessStep: React.FC<StepProps> = ({ data }) => {
             </View>
         </View>
     );
-};
+}
 
 const VerificationStep: React.FC<StepProps> = ({ data, updateData }) => {
     // Add state for the three fields and ID images
@@ -518,6 +552,13 @@ export default function OnboardingScreen() {
                         profileImage: data.profileImage,
                         coverImage: data.coverImage,
                         socials: data.socials,
+                        experience: data.experience, // 👈 lägg till detta
+                    });
+
+                    // Update Firebase Auth profile so AuthContext is notified
+                    await updateProfile(currentUser, {
+                        displayName: data.bio || '',
+                        photoURL: data.profileImage || '',
                     });
 
                     router.push({
@@ -533,6 +574,9 @@ export default function OnboardingScreen() {
         >
             <Step title="Creator Type">
                 <CreatorTypeStep data={data} updateData={updateData} />
+            </Step>
+            <Step title="Erfarenhet">
+                <ExperienceStep data={data} updateData={updateData} />
             </Step>
             <Step title="Kategorier">
                 <CategoriesStep data={data} updateData={updateData} />

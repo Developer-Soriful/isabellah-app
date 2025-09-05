@@ -9,10 +9,12 @@ import ThemedScroller from '@/components/ThemeScroller';
 import { Link } from 'expo-router';
 import BusinessSwitch from '@/components/BusinessSwitch';
 import React from 'react';
+import { useAuth } from '@/app/contexts/AuthContext';
 
 
 export default function ProfileScreen() {
     const { isBusinessMode } = useBusinessMode();
+    const { user } = useAuth();
     return (
         <View className="flex-1 bg-light-primary dark:bg-dark-primary">
             <Header rightComponents={[<HeaderIcon icon="Settings" href="/screens/settings" />]} />
@@ -25,9 +27,9 @@ export default function ProfileScreen() {
                             <Avatar src={require('@/assets/img/thomino.jpg')} size="xxl" />
                         </AnimatedView>
                         <View className="flex-1 mt-4 items-center justify-center">
-                            <ThemedText className="text-2xl font-bold">Alex Johnson</ThemedText>
+                            <ThemedText className="text-2xl font-bold">{user?.firstName} {user?.lastName}</ThemedText>
                             <View className='flex flex-row items-center'>
-                                <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext ml-2'>alex@gmail.com</ThemedText>
+                                <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext ml-2'>{user?.email}</ThemedText>
                             </View>
                         </View>
 

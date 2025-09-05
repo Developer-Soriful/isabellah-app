@@ -115,10 +115,10 @@ const CategoriesStep: React.FC<StepProps> = ({ data, updateData }) => {
             <View className="flex-row flex-wrap gap-3 justify-center mb-8">
                 {categories.map(cat => (
                   <Chip
-                    key={cat}
-                    label={cat}
-                    isSelected={selectedCategories.includes(cat)}
-                    onPress={() => handleToggleCategory(cat)}
+                    key={cat.value}
+                    label={cat.label}
+                    isSelected={selectedCategories.includes(cat.value)}
+                    onPress={() => handleToggleCategory(cat.value)}
                     size="lg"
                   />
                 ))}

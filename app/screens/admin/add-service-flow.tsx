@@ -1,7 +1,7 @@
 import { Image, Pressable, Text, View, Alert, BackHandler, Easing, StyleSheet, ActivityIndicator, Modal, KeyboardAvoidingView, Platform } from 'react-native';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import ActionSheet, { ActionSheetRef } from 'react-native-actions-sheet';
+import ActionSheet, { ActionSheetRef, FlatList } from 'react-native-actions-sheet';
 import Icon from '@/components/Icon';
 import { useNavigation } from '@react-navigation/native';
 import useThemeColors from '@/app/contexts/ThemeColors';
@@ -22,11 +22,15 @@ const AddServiceFlow = () => {
     const [currentStepIndex, setCurrentStepIndex] = useState(0);
     
     const [selectedTaskType, setSelectedTaskType] = useState<string | null>(null);
+
+    const categorySheetRef = useRef<ActionSheetRef>(null);
+    const [selectedCategory, setSelectedCategory] = useState<any>(null);
     
     // Define state for form data
     const [serviceName, setServiceName] = useState('');
     const [description, setDescription] = useState('');
     const [basePrice, setBasePrice] = useState('');
+    const [baseDeliveryTime, setBaseDeliveryTime] = useState('');
     
     const handleDeleteService = () => {
         Alert.alert(
@@ -52,11 +56,32 @@ const AddServiceFlow = () => {
     };
 
     const handleComplete = () => {
+        if (!basePrice.trim() || !baseDeliveryTime.trim()) {
+            Alert.alert("Vänligen fyll i baspris och normal leveranstid innan du slutför.");
+            return;
+        }
         console.log("Service Added Successfully");
         navigation.goBack();
     };
+
+    const validateStep = (index: number) => {
+        switch (index) {
+            case 0:
+                return !!selectedTaskType;
+            case 1:
+                return !!serviceName && !!description && !!selectedCategory;
+            case 2:
+                return !!basePrice.trim() && !!baseDeliveryTime.trim();
+            default:
+                return true;
+        }
+    };
     
     const handleStepChange = (nextStep: number) => {
+        if (!validateStep(currentStepIndex)) {
+            Alert.alert("Vänligen fyll i alla obligatoriska fält innan du går vidare.");
+            return false;
+        }
         setCurrentStepIndex(nextStep);
         return true;
     };
@@ -113,30 +138,41 @@ const AddServiceFlow = () => {
                         <MultipleImagePicker />
                         <View className='mt-6'>
                             <Input rightIcon='Tag' label="Titel på uppdrag" value={serviceName} onChangeText={setServiceName} />
-                            <Select
+                            <Input
                                 label="Kategori"
-                                options={categories}
-                                onChange={() => { }}
+                                value={selectedCategory?.label || ''}
+                                onPressIn={() => categorySheetRef.current?.show()}
+                                editable={false}
+                                rightIcon="ChevronDown"
                             />
                             <Input isMultiline label="Beskrivning" value={description} onChangeText={setDescription} />
                         </View>
                     </View>
                 </Step>
                 
-                <Step title="Pricing">
+                <Step title="Pris">
                     <View className="px-4 pt-6">
-                        <ThemedText className='text-2xl font-medium'>Pricing</ThemedText>
-                        <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm mb-4'>Set a base price for your service</ThemedText>
+                        <ThemedText className='text-2xl font-medium'>Pris</ThemedText>
+                        <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm mb-4'>Ange ett baspris för ditt uppdrag</ThemedText>
                         <Input
                             keyboardType="numeric"
-                            label="Base price"
+                            label="Baspris (SEK)"
                             value={basePrice}
                             onChangeText={setBasePrice}
                         />
+                        <Input
+                            keyboardType="numeric"
+                            label="Normal leveranstid (dagar)"
+                            value={baseDeliveryTime}
+                            onChangeText={setBaseDeliveryTime}
+                        />
+                        <ThemedText className='text-light-subtext dark:text-dark-subtext text-xs mt-0.5 ml-1 mb-2'>
+                            Om uppdraget kräver att en fysisk produkt skickas till dig, räknas leveranstiden från och med den dag du mottagit produkten.
+                        </ThemedText>
                         <View className='mt-8 flex-row items-center'>
                             <View className='mr-auto'>
-                                <ThemedText className=' text-xl font-medium'>Options</ThemedText>
-                                <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm mb-4'>Package types, duration, delivery time</ThemedText>
+                                <ThemedText className=' text-xl font-medium'>Tillval</ThemedText>
+                                <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm mb-4'>Paketalternativ, längd, leveranstid</ThemedText>
                             </View>
                             <Suggestion isOptions />
                         </View>
@@ -145,6 +181,35 @@ const AddServiceFlow = () => {
                     </View>
                 </Step>
             </MultiStep>
+
+            <ActionSheet
+                ref={categorySheetRef}
+                containerStyle={{
+                    backgroundColor: useThemeColors().bg,
+                    borderTopLeftRadius: 20,
+                    borderTopRightRadius: 20,
+                    paddingBottom: 20,
+                    paddingTop: 12,
+                    paddingHorizontal: 20,
+                }}
+            >
+                <FlatList
+                    style={{ maxHeight: 280 }}
+                    data={categories}
+                    keyExtractor={(item) => item.value}
+                    renderItem={({ item }) => (
+                        <Pressable
+                            onPress={() => {
+                                setSelectedCategory(item);
+                                categorySheetRef.current?.hide();
+                            }}
+                            className="py-3 px-2"
+                        >
+                            <Text className="text-base">{item.label}</Text>
+                        </Pressable>
+                    )}
+                />
+            </ActionSheet>
         </View>
     );
 }
@@ -163,8 +228,8 @@ const PickerBox: React.FC<PickerBoxProps> = ({ title, description, selected, onP
             className={`w-full p-4 relative items-center flex-row justify-between rounded-lg border ${selected ? 'border-sky-500 border-2 mb-[8px]' : 'mb-[10px] border-black/40 dark:border-white/40'}`}
         >
             <View>
-                <ThemedText className="text-base font-medium line-clamp-1">{title}</ThemedText>
-                <ThemedText className="text-sm">{description}</ThemedText>
+                <ThemedText className="text-sm font-medium line-clamp-1">{title}</ThemedText>
+                <ThemedText className="text-xs">{description}</ThemedText>
             </View>
         </Pressable>
     );
@@ -200,11 +265,11 @@ export const Suggestion: React.FC<SuggestionProps> = ({ isOptions }) => {
                     <View className='w-full'>
                         {isOptions ? (
                             <>
-                                <SuggestionItem hasCheckbox title="Package Type" description="Basic, Standard, Premium" />
-                                <SuggestionItem hasCheckbox title="Delivery Time" description="1 day, 3 days, 7 days, 14 days" />
-                                <SuggestionItem hasCheckbox title="Revisions" description="1 revision, 3 revisions, Unlimited" />
-                                <SuggestionItem hasCheckbox title="Additional Services" description="Source files, Commercial use, Rush delivery" />
-                                <SuggestionItem hasCheckbox title="Number of concepts" description="1, 3, 5, 10 concepts" />
+                                <SuggestionItem hasCheckbox title="Paketalternativ" description="Basic, Standard, Premium" />
+                                <SuggestionItem hasCheckbox title="Leveranstid" description="1 day, 3 days, 7 days, 14 days" />
+                                <SuggestionItem hasCheckbox title="Revideringar" description="1 revision, 3 revisions, Unlimited" />
+                                <SuggestionItem hasCheckbox title="Ytterligare tjänster" description="Source files, Commercial use, Rush delivery" />
+                                <SuggestionItem hasCheckbox title="Antal koncept" description="1, 3, 5, 10 concepts" />
                             </>
                         ) : (
                             <>

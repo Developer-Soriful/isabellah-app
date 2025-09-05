@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Pressable, Modal, FlatList, ScrollView, Keyboard, Alert, Text, TextInput, SafeAreaView } from 'react-native';
+import { View, Pressable, Modal, ScrollView, Keyboard, Alert, Text, TextInput, SafeAreaView } from 'react-native';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import Icon, { IconName } from './Icon';
 import Input from './forms/Input';
 import ThemedText from './ThemedText';
@@ -12,13 +13,12 @@ interface ServiceVariantCreatorProps {
 
 interface Option {
     name: string;
-    values: string[];
+    values: { value: string; price: string; deliveryDays: string }[];
 }
 
 interface Variant extends Record<string, string | null> {
     price: string;
     deliveryDays: string;
-    image: null;
 }
 
 const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock }) => {
@@ -26,13 +26,13 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
     const [options, setOptions] = useState<Option[]>([]);
     const [variants, setVariants] = useState<Variant[]>([]);
     const [modalVisible, setModalVisible] = useState(false);
-    const [currentOption, setCurrentOption] = useState<Option>({ name: '', values: [''] });
+    const [currentOption, setCurrentOption] = useState<Option>({ name: '', values: [{ value: '', price: '', deliveryDays: '' }] });
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
     const addOption = () => {
         if (options.length < 3) {
             setModalVisible(true);
-            setCurrentOption({ name: '', values: [''] });
+            setCurrentOption({ name: '', values: [{ value: '', price: '', deliveryDays: '' }] });
             setEditingIndex(null);
         }
     };
@@ -44,7 +44,7 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
     };
 
     const handleSaveOption = () => {
-        const trimmedValues = currentOption.values.filter(v => v.trim());
+        const trimmedValues = currentOption.values.filter(v => v.value.trim());
 
         if (!currentOption.name.trim()) {
             Alert.alert("Missing Option Name", "Please enter an option name before saving.");
@@ -73,7 +73,7 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
         // Adds a new empty value to the current option values
         setCurrentOption(prevOption => ({
             ...prevOption,
-            values: [...prevOption.values, '']
+            values: [...prevOption.values, { value: '', price: '', deliveryDays: '' }]
         }));
     };
     const deleteOption = () => {
@@ -88,15 +88,26 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
     const removeValue = (index: number) => {
         let updatedValues = [...currentOption.values];
         updatedValues.splice(index, 1);
-        setCurrentOption({ ...currentOption, values: updatedValues.length ? updatedValues : [''] });
+        setCurrentOption({ ...currentOption, values: updatedValues.length ? updatedValues : [{ value: '', price: '', deliveryDays: '' }] });
     };
 
     const generateVariants = (updatedOptions: Option[]) => {
         let combinations = updatedOptions.reduce((acc: Record<string, string>[], option) => {
-            if (acc.length === 0) return option.values.map(v => ({ [option.name]: v }));
-            return acc.flatMap(prev => option.values.map(value => ({ ...prev, [option.name]: value })));
+            if (acc.length === 0) return option.values.map(v => ({ [option.name]: v.value, price: v.price, deliveryDays: v.deliveryDays }));
+            return acc.flatMap(prev =>
+                option.values.map(v => ({
+                    ...prev,
+                    [option.name]: v.value,
+                    price: v.price,
+                    deliveryDays: v.deliveryDays
+                }))
+            );
         }, []);
-        setVariants(combinations.map(variant => ({ ...variant, price: '', deliveryDays: '', image: null })));
+        setVariants(combinations.map(variant => ({
+            ...variant,
+            price: variant.price ?? '',
+            deliveryDays: variant.deliveryDays ?? ''
+        })));
     };
 
 
@@ -116,7 +127,7 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
                         <View className="flex-row flex-wrap gap-1 mt-1">
                             {option.values.map((value, i) => (
                                 <View key={i} className="px-3 py-1 bg-gray-200 dark:bg-gray-700 rounded-lg text-sm">
-                                    <ThemedText key={i} className="text-sm">{value}</ThemedText>
+                                    <ThemedText key={i} className="text-sm">{value.value}</ThemedText>
                                 </View>
                             ))}
                         </View>
@@ -130,7 +141,7 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
                     className=" py-3 px-4 rounded-lg border border-neutral-400 items-center flex-row justify-center relative z-50"
                 >
                     <Icon name="Plus" size={20} />
-                    <Text className="dark:text-white ml-2">Add option </Text>
+                    <Text className="dark:text-white ml-2">Lägg till alternativ </Text>
                 </Pressable>
             )
                 :
@@ -139,129 +150,100 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
                 </View>
             }
 
-            {variants.length > 0 && (
-                <View className="mt-4">
-                    <Text className="dark:text-white text-xl font-medium mt-0 mb-2">Service Packages</Text>
-                    {variants.map((variant, index) => (
-                        <View key={index} className="border border-neutral-400 p-2 rounded-lg mb-2">
-
-                            <View className="flex-row justify-start items-center">
-                                <Text className='ml-2'>{Object.values(variant).slice(0, -3).join(' / ')}</Text>
-                                <View className='flex-row ml-auto'>
-                                    <View className='w-[80px]'>
-                                        <Input
-                                            label="Price"
-                                            containerClassName='mb-0'
-                                            keyboardType="numeric"
-                                            value={variant.price}
-
-                                            onChangeText={(text) => {
-                                                let updatedVariants = [...variants];
-                                                updatedVariants[index].price = text;
-                                                setVariants(updatedVariants);
-                                            }}
-                                        />
-                                    </View>
-                                    <Input
-                                        label="Days"
-                                        containerClassName="mb-0 w-20 ml-2"
-                                        className="h-[55px]"
-                                        keyboardType="numeric"
-                                        onChangeText={(text) => {
-                                            let updatedVariants = [...variants];
-                                            updatedVariants[index].deliveryDays = text;
-                                            setVariants(updatedVariants);
-                                        }}
-                                    />
-                                </View>
-                            </View>
-                        </View>
-                    ))}
-                </View>
-            )}
 
             <Modal visible={modalVisible} transparent animationType="slide">
                 <SafeAreaView className='flex-1 bg-light-primary dark:bg-dark-primary'>
-                    <View className='flex-1 w-full bg-light-primary dark:bg-dark-primary'>
+                    <KeyboardAvoidingView
+                        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+                        className="flex-1 w-full bg-light-primary dark:bg-dark-primary"
+                    >
                         <View className='flex-row w-full justify-between px-4'>
-
-
-                        <Pressable onPress={() => setModalVisible(false)} className='w-12 h-12 rounded-full items-start justify-center'>
-                            <Icon name="X" size={25} />
-                        </Pressable>
-
-                        <View className='flex-row'>
-                            <Pressable
-                                onPress={() => {
-                                    Alert.alert(
-                                        "Delete Option",
-                                        "Are you sure you want to delete this option?",
-                                        [
-                                            { text: "Cancel", style: "cancel" },
-                                            { text: "Delete", style: "destructive", onPress: () => deleteOption() },
-                                        ]
-                                    );
-                                }}
-                                className='w-12 h-12  rounded-full items-center justify-center'>
-                            
-                                <Icon name="Trash" size={18} />
+                            <Pressable onPress={() => setModalVisible(false)} className='w-12 h-12 rounded-full items-start justify-center'>
+                                <Icon name="X" size={25} />
                             </Pressable>
-                            <Button onPress={handleSaveOption} title="Save" size="medium" className='bg-black dark:bg-white px-6  items-center ml-2 justify-center'></Button>
+                            <View className='flex-row'>
+                                <Pressable
+                                    onPress={() => {
+                                        Alert.alert(
+                                            "Delete Option",
+                                            "Are you sure you want to delete this option?",
+                                            [
+                                                { text: "Cancel", style: "cancel" },
+                                                { text: "Delete", style: "destructive", onPress: () => deleteOption() },
+                                            ]
+                                        );
+                                    }}
+                                    className='w-12 h-12  rounded-full items-center justify-center'>
+                                    <Icon name="Trash" size={18} />
+                                </Pressable>
+                                <Button onPress={handleSaveOption} title="Save" size="medium" className='bg-black dark:bg-white px-6  items-center ml-2 justify-center'></Button>
+                            </View>
                         </View>
-                    </View>
-                    <View className="flex-1 mt-8">
-                        <View className="px-4  w-full">
-                            <ThemedText className=' text-xl font-medium'>Option name</ThemedText>
-                            <ThemedText className='text-sm w-full mb-4'>Package type, delivery time, revisions</ThemedText>
-                            <Input label="Name" value={currentOption.name} onChangeText={(text) => setCurrentOption({ ...currentOption, name: text })} />
-                            <ThemedText className='text-xl font-medium mt-8'>Values</ThemedText>
-                            <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm w-full'>Basic, Standard, Premium, etc.</ThemedText>
-                            <FlatList
-                                className='mt-4 border border-neutral-500 rounded-lg relative'
-                                data={currentOption.values}
-                                keyExtractor={(item, index) => index.toString()}
-                                renderItem={({ item, index }) => (
-                                    <View className="flex-row items-center border-b border-neutral-500">
-                                        <TextInput
-                                            className="flex-1 py-3 px-4 dark:text-white dark:placeholder:text-white"
-                                            placeholder="Enter value"
-                                            placeholderTextColor={colors.placeholder}
-                                            value={item}
-                                            onChangeText={(text) => {
-                                                const updatedValues = currentOption.values.map((val, i) => (i === index ? text : val));
-
-                                                // If the user is typing in the last input, add a new empty one
-                                                if (index === updatedValues.length - 1 && text !== "") {
-                                                    updatedValues.push("");
-                                                }
-
-                                                setCurrentOption({
-                                                    ...currentOption,
-                                                    values: updatedValues
-                                                });
-                                            }}
-                                            onSubmitEditing={Keyboard.dismiss}
-                                        />
-                                        <Pressable onPress={() => removeValue(index)} className="px-3">
-                                            <Icon name="Trash" size={20} />
-                                        </Pressable>
-                                    </View>
-                                )}
-                                ListFooterComponent={
+                        <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
+                            <View className="px-4 w-full mt-8">
+                                <ThemedText className='text-xl font-medium'>Typ</ThemedText>
+                                <ThemedText className='text-sm w-full mb-4'>Exempel: Pakettyp, leveranstid, antal revideringar</ThemedText>
+                                <Input label="Typ" value={currentOption.name} onChangeText={(text) => setCurrentOption({ ...currentOption, name: text })} />
+                                <ThemedText className='text-xl font-medium mt-8'>Värden</ThemedText>
+                                <ThemedText className='text-light-subtext dark:text-dark-subtext text-sm w-full'>Exempel: Bas, Standard, Premium</ThemedText>
+                                <View className='mt-3 border border-neutral-500 rounded-lg relative'>
+                                    {currentOption.values.map((item, index) => (
+                                        <View key={index} className="border-b border-neutral-400 p-4">
+                                            <Input
+                                                label="Värde"
+                                                value={item.value}
+                                                containerClassName="mb-1"
+                                                onChangeText={(text) => {
+                                                    const updatedValues = currentOption.values.map((val, i) => (
+                                                        i === index ? { ...val, value: text } : val
+                                                    ));
+                                                    setCurrentOption({ ...currentOption, values: updatedValues });
+                                                }}
+                                            />
+                                            <View className="flex-row gap-4 mt-0">
+                                                <View className="flex-1">
+                                                    <Input
+                                                        label="Pris"
+                                                        keyboardType="numeric"
+                                                        value={item.price}
+                                                        onChangeText={(text) => {
+                                                            const updatedValues = currentOption.values.map((val, i) => (
+                                                                i === index ? { ...val, price: text } : val
+                                                            ));
+                                                            setCurrentOption({ ...currentOption, values: updatedValues });
+                                                        }}
+                                                    />
+                                                </View>
+                                                <View className="flex-1">
+                                                    <Input
+                                                        label="Dagar"
+                                                        keyboardType="numeric"
+                                                        value={item.deliveryDays}
+                                                        onChangeText={(text) => {
+                                                            const updatedValues = currentOption.values.map((val, i) => (
+                                                                i === index ? { ...val, deliveryDays: text } : val
+                                                            ));
+                                                            setCurrentOption({ ...currentOption, values: updatedValues });
+                                                        }}
+                                                    />
+                                                </View>
+                                            </View>
+                                            <Pressable onPress={() => removeValue(index)} className="mt-2">
+                                                <Icon name="Trash" size={20} />
+                                            </Pressable>
+                                        </View>
+                                    ))}
                                     <Pressable
                                         onPress={addValue}
                                         className="py-3 px-4 rounded-lg items-center flex-row justify-center"
                                     >
                                         <Icon name="Plus" size={20} />
-                                        <ThemedText className="ml-2">Add value</ThemedText>
+                                        <ThemedText className="ml-2">Lägg till värde</ThemedText>
                                     </Pressable>
-                                }
-                            />
-
-                        </View>
-                    </View>
-
-                </View>
+                                </View>
+                            </View>
+                        </ScrollView>
+                    </KeyboardAvoidingView>
                 </SafeAreaView>
             </Modal>
 

@@ -7,6 +7,7 @@ interface ExtendedUser {
   uid: string;
   email: string | null;
   firstName?: string;
+  lastName?: string;
   category?: string;
   bio?: string;
   // Lägg till fler fält vid behov

@@ -17,6 +17,7 @@ import Divider from '@/components/layout/Divider';
 import { useAuth } from '../contexts/AuthContext';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/firebaseConfig';
+import { categories as allCategories } from '../constants/metaOptions';
 
 export default function UserProfileScreen() {
     const { user } = useAuth();
@@ -87,7 +88,11 @@ export default function UserProfileScreen() {
             setFirstName(data.firstName || '');
             setLastName(data.lastName || '');
             setBio(data.bio || '');
-            setCategories(data.categories || []);
+            const matchedCategories = (data.categories || []).map((value: string) => {
+              const match = allCategories.find((c) => c.value === value);
+              return match ? match.label : value;
+            });
+            setCategories(matchedCategories);
             setPlatforms(Array.isArray(data.platforms) ? data.platforms.join(', ') : data.platforms || '');
             setExperience(data.experience ? `${data.experience} år` : '');
           }
@@ -248,12 +253,12 @@ export default function UserProfileScreen() {
                         <Divider className='my-8' />
                         <Section titleSize="md" title="Specialiteter" className="mb-4">
                             <View className="flex-row flex-wrap mt-2">
-                                {categories.map((specialty, index) => (
+                                {categories.map((label: string, index: number) => (
                                     <View
                                         key={index}
                                         className="bg-light-secondary dark:bg-dark-secondary rounded-full px-4 py-2 mr-2 mb-2"
                                     >
-                                        <ThemedText className="text-sm font-medium">{specialty}</ThemedText>
+                                        <ThemedText className="text-sm font-medium">{label}</ThemedText>
                                     </View>
                                 ))}
                             </View>

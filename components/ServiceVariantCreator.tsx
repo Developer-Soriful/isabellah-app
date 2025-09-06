@@ -6,9 +6,26 @@ import Input from './forms/Input';
 import ThemedText from './ThemedText';
 import useThemeColors from '@/app/contexts/ThemeColors';
 import { Button } from './Button';
+import { getFirestore, collection, addDoc } from 'firebase/firestore';
+import { useAuth } from '@/app/contexts/AuthContext';
 
 interface ServiceVariantCreatorProps {
-    hasStock?: boolean;
+    value: {
+        variantTitle: string;
+        variantValues: {
+            variantValue: string;
+            variantPrice: string;
+            variantDays: string;
+        }[];
+    }[];
+    onVariantsChange?: (variants: {
+        variantTitle: string;
+        variantValues: {
+            variantValue: string;
+            variantPrice: string;
+            variantDays: string;
+        }[];
+    }[]) => void;
 }
 
 interface Option {
@@ -21,13 +38,23 @@ interface Variant extends Record<string, string | null> {
     deliveryDays: string;
 }
 
-const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock }) => {
+const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ value, onVariantsChange }) => {
     const colors = useThemeColors();
-    const [options, setOptions] = useState<Option[]>([]);
+    const [options, setOptions] = useState<Option[]>(() =>
+      value.map((variant) => ({
+          name: variant.variantTitle,
+          values: variant.variantValues.map(v => ({
+              value: v.variantValue,
+              price: v.variantPrice,
+              deliveryDays: v.variantDays
+          }))
+      }))
+    );
     const [variants, setVariants] = useState<Variant[]>([]);
     const [modalVisible, setModalVisible] = useState(false);
     const [currentOption, setCurrentOption] = useState<Option>({ name: '', values: [{ value: '', price: '', deliveryDays: '' }] });
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
+    const { user } = useAuth();
 
     const addOption = () => {
         if (options.length < 3) {
@@ -43,7 +70,7 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
         setModalVisible(true);
     };
 
-    const handleSaveOption = () => {
+    const handleSaveOption = async () => {
         const trimmedValues = currentOption.values.filter(v => v.value.trim());
 
         if (!currentOption.name.trim()) {
@@ -64,6 +91,21 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
         }
 
         setOptions(updatedOptions);
+
+        // Format data to match desired Firebase structure
+        const formattedVariants = updatedOptions.map(option => ({
+          variantTitle: option.name,
+          variantValues: option.values.map(v => ({
+            variantValue: v.value,
+            variantPrice: v.price,
+            variantDays: v.deliveryDays
+          }))
+        }));
+
+        if (typeof onVariantsChange === 'function') {
+          onVariantsChange(formattedVariants);
+        }
+
         setModalVisible(false);
         generateVariants(updatedOptions);
     };
@@ -176,7 +218,15 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ hasStock 
                                     className='w-12 h-12  rounded-full items-center justify-center'>
                                     <Icon name="Trash" size={18} />
                                 </Pressable>
-                                <Button onPress={handleSaveOption} title="Save" size="medium" className='bg-black dark:bg-white px-6  items-center ml-2 justify-center'></Button>
+                                <Button
+                                    onPress={() => {
+                                        console.log("Save button pressed");
+                                        handleSaveOption();
+                                    }}
+                                    title="Save"
+                                    size="medium"
+                                    className="bg-black dark:bg-white px-6 items-center ml-2 justify-center"
+                                />
                             </View>
                         </View>
                         <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>

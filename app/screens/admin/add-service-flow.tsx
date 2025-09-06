@@ -17,8 +17,15 @@ import { Button } from '@/components/Button';
 
 import { categories, taskTypes } from '../../constants/metaOptions';
 
+import { db } from '@/firebaseConfig';
+import { collection, addDoc, Timestamp, doc, getDoc, setDoc } from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
+
+import { useLocalSearchParams } from 'expo-router';
+
 const AddServiceFlow = () => {
     const navigation = useNavigation();
+    const { serviceId } = useLocalSearchParams();
     const [currentStepIndex, setCurrentStepIndex] = useState(0);
     
     const [selectedTaskType, setSelectedTaskType] = useState<string | null>(null);
@@ -31,6 +38,29 @@ const AddServiceFlow = () => {
     const [description, setDescription] = useState('');
     const [basePrice, setBasePrice] = useState('');
     const [baseDeliveryTime, setBaseDeliveryTime] = useState('');
+    const [serviceVariants, setServiceVariants] = useState<any[]>([]);
+
+    useEffect(() => {
+        const fetchService = async () => {
+            if (serviceId) {
+                const docRef = doc(db, 'services', serviceId as string);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    setServiceName(data.title || '');
+                    setDescription(data.description || '');
+                    setSelectedCategory(data.category || null);
+                    setSelectedTaskType(data.taskType || null);
+                    setBasePrice(data.basePrice?.toString() || '');
+                    setBaseDeliveryTime(data.baseDeliveryTime?.toString() || '');
+                    setServiceVariants(data.serviceVariants || []);
+                }
+            }
+        };
+
+        fetchService();
+    }, [serviceId]);
     
     const handleDeleteService = () => {
         Alert.alert(
@@ -55,13 +85,51 @@ const AddServiceFlow = () => {
         return true; // Prevent default back behavior
     };
 
-    const handleComplete = () => {
+    const handleComplete = async () => {
         if (!basePrice.trim() || !baseDeliveryTime.trim()) {
             Alert.alert("Vänligen fyll i baspris och normal leveranstid innan du slutför.");
             return;
         }
-        console.log("Service Added Successfully");
-        navigation.goBack();
+
+        try {
+            const auth = getAuth();
+            const user = auth.currentUser;
+
+            if (!user) {
+                Alert.alert("Fel", "Ingen användare är inloggad.");
+                return;
+            }
+
+            const serviceData = {
+                userId: user.uid,
+                userEmail: user.email,
+                title: serviceName,
+                description,
+                category: selectedCategory,
+                taskType: selectedTaskType,
+                basePrice: Number(basePrice),
+                baseDeliveryTime: Number(baseDeliveryTime),
+                updatedAt: Timestamp.now(),
+                serviceVariants: serviceVariants,
+            };
+
+            if (serviceId) {
+                const serviceRef = doc(db, "services", serviceId as string);
+                await setDoc(serviceRef, serviceData, { merge: true });
+                console.log("Service updated successfully");
+            } else {
+                const newDoc = await addDoc(collection(db, "services"), {
+                    ...serviceData,
+                    createdAt: Timestamp.now(),
+                });
+                console.log("Service created successfully with ID:", newDoc.id);
+            }
+
+            navigation.goBack();
+        } catch (error) {
+            console.error("Fel vid uppladdning av uppdrag:", error);
+            Alert.alert("Fel", "Något gick fel när uppdraget skulle sparas.");
+        }
     };
 
     const validateStep = (index: number) => {
@@ -176,7 +244,10 @@ const AddServiceFlow = () => {
                             </View>
                             <Suggestion isOptions />
                         </View>
-                        <ServiceVariantCreator />
+                        <ServiceVariantCreator
+                            value={serviceVariants}
+                            onVariantsChange={(variants) => setServiceVariants(variants)}
+                        />
                         <View className='h-20 w-full' />
                     </View>
                 </Step>

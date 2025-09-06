@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { View, Image, FlatList, TextInput, TouchableOpacity, Pressable } from 'react-native';
 import { router } from 'expo-router';
 import Icon from '@/components/Icon';
@@ -8,8 +8,12 @@ import AnimatedView from '@/components/AnimatedView';
 import { Chip } from '@/components/Chip';
 import Section from '@/components/layout/Section';
 import FloatingButton from '@/components/FloatingButton';
+import { collection, query, where, getDocs, onSnapshot } from 'firebase/firestore';
+import { db } from '../../../firebaseConfig';
+import { useAuth } from '../../contexts/AuthContext';
 
 // Sample service data using existing images
+/*
 const serviceData = [
   {
     id: '1',
@@ -68,35 +72,51 @@ const serviceData = [
     category: 'content'
   }
 ];
+*/
 
 // Categories for filtering
+import { taskTypes } from '../../constants/metaOptions';
+
 const categories = [
-  { id: 'all', label: 'All' },
-  { id: 'design', label: 'Design' },
-  { id: 'development', label: 'Development' },
-  { id: 'marketing', label: 'Marketing' },
-  { id: 'content', label: 'Content' }
+  { id: 'all', label: 'Alla' },
+  ...taskTypes.map((type) => ({
+    id: type.value,
+    label: type.label,
+  }))
 ];
 
 export default function AdminServicesScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [services, setServices] = useState<any[]>([]);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (!user?.uid) return;
+
+    const q = query(collection(db, 'services'), where('userId', '==', user.uid));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const fetched = querySnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+      setServices(fetched);
+    });
+
+    return () => unsubscribe();
+  }, [user?.uid]);
 
   // Simple filtering logic
-  const filteredServices = serviceData.filter(service => {
-    // Filter by search query
-    const matchesQuery = service.title.toLowerCase().includes(searchQuery.toLowerCase());
-    
-    // Filter by category
-    const matchesCategory = 
-      selectedCategory === 'all' || 
-      service.category === selectedCategory;
-    
+  const filteredServices = services.filter(service => {
+    const matchesQuery = service.title?.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesCategory =
+      selectedCategory === 'all' ||
+      service.taskType === selectedCategory;
     return matchesQuery && matchesCategory;
   });
 
   const handleServicePress = (serviceId: string) => {
-    router.push(`/screens/admin/add-service-flow`);
+    router.push(`/screens/admin/add-service-flow?serviceId=${serviceId}`);
   };
 
   return (
@@ -174,12 +194,10 @@ export default function AdminServicesScreen() {
                   resizeMode="cover"
                 />
                 <View className="flex-1 ml-3">
-                  <ThemedText className="font-semibold">{item.title}</ThemedText>
-                  <View className="flex-row items-center mt-1">
-                    <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext">
-                      {item.price}
-                    </ThemedText>
-                  </View>
+                  <ThemedText className="font-semibold mb-1">{item.title}</ThemedText>
+                  <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext">
+                    {item.basePrice ? `${item.basePrice} kr` : ''}
+                  </ThemedText>
                 </View>
                 <Icon name="ChevronRight" size={20} className="opacity-30" />
               </TouchableOpacity>
@@ -188,9 +206,9 @@ export default function AdminServicesScreen() {
         ) : (
           <View className="flex-1 items-center justify-center px-6">
             <Icon name="Briefcase" size={64} className="text-light-secondary dark:text-dark-secondary mb-4" />
-            <ThemedText className="text-xl font-bold mb-2">No services found</ThemedText>
+            <ThemedText className="text-xl font-bold mb-2">Inga aktiva uppdrag</ThemedText>
             <ThemedText className="text-center text-light-subtext dark:text-dark-subtext">
-              Try changing your search or filter criteria
+              Skapa ditt första uppdrag genom att trycka på plus-ikonen uppe till höger
             </ThemedText>
           </View>
         )}

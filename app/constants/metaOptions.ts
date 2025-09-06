@@ -36,9 +36,9 @@ export const platforms = [
 ];
 
 export const taskTypes = [
-  { label: '🎥 Video', value: 'video', description: 'TikTok, Reels, YouTube, UGC-video' },
-  { label: '📸 Bild', value: 'image', description: 'Instagram Post, Produktfoto, Lifestylebilder' },
-  { label: '🗣️ Recension / UGC', value: 'review', description: 'Kundrecension, Testa produkt' },
-  { label: '🧑‍💼 Event / IRL', value: 'event', description: 'Dela ut flyers, besöka butik, ambassadör' },
-  { label: '❓ Annat', value: 'other', description: 'Något som inte passar in i ovanstående' },
+  { label: 'Video', value: 'video', description: 'TikTok, Reels, YouTube, UGC-video' },
+  { label: 'Bild', value: 'image', description: 'Instagram Post, Produktfoto, Lifestylebilder' },
+  { label: 'Recension / UGC', value: 'review', description: 'Kundrecension, Testa produkt' },
+  { label: 'Event / IRL', value: 'event', description: 'Dela ut flyers, besöka butik, ambassadör' },
+  { label: 'Annat', value: 'other', description: 'Något som inte passar in i ovanstående' },
 ];

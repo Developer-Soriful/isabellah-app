@@ -34,7 +34,8 @@ export default function ProfileScreen() {
                         </View>
 
                     </View>
-
+                    
+                    {/* PROFILE FOR CREATOR AND PROFILE FOR BUSINESS */}
                     {isBusinessMode ? (
                         <>
                             <AnimatedView className='gap-1 px-4' animation='scaleIn'>
@@ -45,7 +46,8 @@ export default function ProfileScreen() {
                                 <ListLink showChevron title="View profile" description="View your profile" icon="User" href="/screens/user-profile" />
                             </AnimatedView>
                         </>
-                    ) : (
+                        
+                    ) :  (
                         <AnimatedView className='' animation='scaleIn'>
                             <BecomeProvider />
                             <View className='gap-1 px-4'>

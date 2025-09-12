@@ -10,7 +10,8 @@ interface ExtendedUser {
   lastName?: string;
   category?: string;
   bio?: string;
-  // Lägg till fler fält vid behov
+  role?: string;
+  // Add more field when needed
 }
 
 interface AuthContextType {

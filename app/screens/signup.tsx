@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Pressable, StyleSheet, Text } from 'react-native';
+import { View, Pressable, StyleSheet, Text, ScrollView } from 'react-native';
 import { Link, router } from 'expo-router';
 import Input from '@/components/forms/Input';
 import ThemedText from '@/components/ThemedText';
@@ -144,137 +144,144 @@ export default function SignupScreen() {
   };
 
   return (
-    <View className="flex-1 bg-light-primary dark:bg-dark-primary p-6" style={{paddingTop: insets.top}}>
-      <View className="mt-8">
-        <ThemedText className="text-4xl font-outfit-bold mb-14">Multia<Text className="text-highlight">.</Text></ThemedText>
-        <ThemedText className="text-xl font-bold mb-4">Skapa konto</ThemedText>
-    
-        <View className="flex-row justify-between">
-          <View className="flex-1 mr-2">
-            <Input
-              label="Förnamn"
-              value={firstName}
-              onChangeText={(text) => setFirstName(text)}
-              autoCapitalize="words"
-            />
-          </View>
-          <View className="flex-1 ml-2">
-            <Input
-              label="Efternamn"
-              value={lastName}
-              onChangeText={(text) => setLastName(text)}
-              autoCapitalize="words"
-            />
-          </View>
-        </View>
-        
-        <Input
-          label="Email"
-          //leftIcon="mail"
-          value={email}
-          onChangeText={(text) => {
-            setEmail(text);
-            if (emailError) validateEmail(text);
-          }}
-          error={emailError}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoComplete="email"
-        />
-        
-        <Input
-          label="Lösenord"
-          //leftIcon="lock"
-          value={password}
-          onChangeText={(text) => {
-            setPassword(text);
-            checkPasswordStrength(text);
-            if (passwordError) validatePassword(text);
-          }}
-          error={passwordError}
-          isPassword={true}
-          autoCapitalize="none"
-        />
-       
-        <Input
-          label="Bekräfta lösenord"
-          //leftIcon="lock"
-          value={confirmPassword}
-          onChangeText={(text) => {
-            setConfirmPassword(text);
-            if (confirmPasswordError) validateConfirmPassword(text);
-          }}
-          error={confirmPasswordError}
-          isPassword={true}
-          autoCapitalize="none"
-        />
-         {password.length > 0 && (
-          <View className="mb-4">
-            <View className="w-full h-1 bg-light-secondary dark:bg-dark-secondary rounded-full overflow-hidden">
-              <View 
-                className={`h-full rounded-full ${passwordStrength >= 75 ? 'bg-green-500' : passwordStrength >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
-                style={{ width: `${passwordStrength}%` }}
+    <ScrollView
+      className="flex-1 bg-light-primary dark:bg-dark-primary"
+      style={{ paddingTop: insets.top }}
+      contentContainerStyle={{ padding: 24, paddingBottom: insets.bottom + 20 }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View>
+        <View className="mt-8">
+          <ThemedText className="text-4xl font-outfit-bold mb-14">Multia<Text className="text-highlight">.</Text></ThemedText>
+          <ThemedText className="text-xl font-bold mb-4">Skapa konto</ThemedText>
+      
+          <View className="flex-row justify-between">
+            <View className="flex-1 mr-2">
+              <Input
+                label="Förnamn"
+                value={firstName}
+                onChangeText={(text) => setFirstName(text)}
+                autoCapitalize="words"
               />
             </View>
-            <ThemedText className="text-xs mt-1 text-light-subtext dark:text-dark-subtext">
-              {strengthText}
-            </ThemedText>
+            <View className="flex-1 ml-2">
+              <Input
+                label="Efternamn"
+                value={lastName}
+                onChangeText={(text) => setLastName(text)}
+                autoCapitalize="words"
+              />
+            </View>
           </View>
-        )}
-        
-        <View className="flex-row justify-center space-x-4 mb-6">
-          <Pressable
-            onPress={() => {
-              setSelectedRole('creator');
-              setRoleError(false);
+          
+          <Input
+            label="Email"
+            //leftIcon="mail"
+            value={email}
+            onChangeText={(text) => {
+              setEmail(text);
+              if (emailError) validateEmail(text);
             }}
-            className={`px-8 py-4 rounded-full border ${
-              selectedRole === 'creator' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
-            }`}
-            android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
-          >
-            <ThemedText className={`font-semibold text-sm ${
-              selectedRole === 'creator' ? 'text-white' : 'text-gray-700'
-            }`}>
-              Kreatör
-            </ThemedText>
-          </Pressable>
-          <Pressable
-            onPress={() => {
-              setSelectedRole('business');
-              setRoleError(false);
+            error={emailError}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoComplete="email"
+          />
+          
+          <Input
+            label="Lösenord"
+            //leftIcon="lock"
+            value={password}
+            onChangeText={(text) => {
+              setPassword(text);
+              checkPasswordStrength(text);
+              if (passwordError) validatePassword(text);
             }}
-            className={`px-8 py-4 rounded-full border ${
-              selectedRole === 'business' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
-            }`}
-            android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
-          >
-            <ThemedText className={`font-semibold text-sm ${
-              selectedRole === 'business' ? 'text-white' : 'text-gray-700'
-            }`}>
-              Företagare
-            </ThemedText>
-          </Pressable>
-        </View>
-
-        <Button 
-          title="Skapa konto" 
-          onPress={handleSignup} 
-          loading={isLoading}
-          size="large"
-          className="mb-6"
-        />
-        
-        <View className="flex-row justify-center">
-          <ThemedText className="text-light-subtext dark:text-dark-subtext">Har du redan ett konto? </ThemedText>
-          <Link href="/screens/login" asChild>
-            <Pressable>
-              <ThemedText className="underline">Logga in</ThemedText>
+            error={passwordError}
+            isPassword={true}
+            autoCapitalize="none"
+          />
+         
+          <Input
+            label="Bekräfta lösenord"
+            //leftIcon="lock"
+            value={confirmPassword}
+            onChangeText={(text) => {
+              setConfirmPassword(text);
+              if (confirmPasswordError) validateConfirmPassword(text);
+            }}
+            error={confirmPasswordError}
+            isPassword={true}
+            autoCapitalize="none"
+          />
+           {password.length > 0 && (
+            <View className="mb-4">
+              <View className="w-full h-1 bg-light-secondary dark:bg-dark-secondary rounded-full overflow-hidden">
+                <View 
+                  className={`h-full rounded-full ${passwordStrength >= 75 ? 'bg-green-500' : passwordStrength >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
+                  style={{ width: `${passwordStrength}%` }}
+                />
+              </View>
+              <ThemedText className="text-xs mt-1 text-light-subtext dark:text-dark-subtext">
+                {strengthText}
+              </ThemedText>
+            </View>
+          )}
+          
+          <View className="flex-row justify-center space-x-4 mb-6">
+            <Pressable
+              onPress={() => {
+                setSelectedRole('creator');
+                setRoleError(false);
+              }}
+              className={`px-8 py-4 rounded-full border ${
+                selectedRole === 'creator' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
+              }`}
+              android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
+            >
+              <ThemedText className={`font-semibold text-sm ${
+                selectedRole === 'creator' ? 'text-white' : 'text-gray-700'
+              }`}>
+                Kreatör
+              </ThemedText>
             </Pressable>
-          </Link>
+            <Pressable
+              onPress={() => {
+                setSelectedRole('business');
+                setRoleError(false);
+              }}
+              className={`px-8 py-4 rounded-full border ${
+                selectedRole === 'business' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
+              }`}
+              android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
+            >
+              <ThemedText className={`font-semibold text-sm ${
+                selectedRole === 'business' ? 'text-white' : 'text-gray-700'
+              }`}>
+                Företagare
+              </ThemedText>
+            </Pressable>
+          </View>
+
+          <Button 
+            title="Skapa konto" 
+            onPress={handleSignup} 
+            loading={isLoading}
+            size="large"
+            className="mb-6"
+          />
+          
+          <View className="flex-row justify-center">
+            <ThemedText className="text-light-subtext dark:text-dark-subtext">Har du redan ett konto? </ThemedText>
+            <Link href="/screens/login" asChild>
+              <Pressable>
+                <ThemedText className="underline">Logga in</ThemedText>
+              </Pressable>
+            </Link>
+          </View>
         </View>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 

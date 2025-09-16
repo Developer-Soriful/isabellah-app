@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text, TextInput } from 'react-native';
-import { styled } from 'nativewind';
 import { Stack } from 'expo-router';
 import AnimatedFab from '@/components/AnimatedFab';
 import Icon from '@/components/Icon';
@@ -9,8 +8,8 @@ import ThemedText from '@/components/ThemedText';
 import Input from '@/components/forms/Input';
 import { Button } from '@/components/Button';
 
-const StyledView = styled(View);
-const StyledText = styled(Text);
+const StyledView = View as unknown as React.ComponentType<any>;
+const StyledText = Text as unknown as React.ComponentType<any>;
 
 export default function FabExampleScreen() {
     const colors = useThemeColors();

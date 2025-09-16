@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
 import { FlatList, FlatListProps } from 'react-native';
-import { styled } from 'nativewind';
+// Remove deprecated styled; use FlatList directly with className
 
 // Create a styled FlatList
-const StyledFlatList = styled(FlatList);
+const StyledFlatList = FlatList as unknown as React.ComponentType<any>;
 
 // Define the props type, making it generic
 export type ThemedFlatListProps<T> = FlatListProps<T> & {

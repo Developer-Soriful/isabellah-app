@@ -1,7 +1,6 @@
-import '../global.css';
+import './global.css';
 import React from 'react';
 import { Stack } from 'expo-router';
-import { NativeWindStyleSheet } from 'nativewind';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import useThemedNavigation from './hooks/useThemedNavigation';
@@ -10,9 +9,7 @@ import { BusinessModeProvider } from './contexts/BusinesModeContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-NativeWindStyleSheet.setOutput({
-  default: 'native',
-});
+// nativewind v4 no longer requires manual output configuration
 
 function ThemedLayout() {
   const { ThemedStatusBar, screenOptions } = useThemedNavigation();

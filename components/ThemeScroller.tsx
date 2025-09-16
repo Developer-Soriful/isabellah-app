@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, ScrollViewProps, View, Animated, NativeSyntheticEvent, NativeScrollEvent } from 'react-native';
-import { styled } from 'nativewind';
+// Remove deprecated styled; use ScrollView directly with className
 
 interface ThemeScrollerProps extends ScrollViewProps {
   children: React.ReactNode;
@@ -11,7 +11,7 @@ interface ThemeScrollerProps extends ScrollViewProps {
 }
 
 // Use basic ScrollView instead of styled for better compatibility with Animated
-const StyledScrollView = styled(ScrollView);
+const StyledScrollView = ScrollView as unknown as React.ComponentType<any>;
 
 export default function ThemedScroller({
   children,

@@ -112,7 +112,7 @@ const ThemeTabs: React.FC<ThemeTabsProps> = ({
                                             <ThemedText
                                                 className={`text-base ${activeTab === index ? 'text-highlight' : ''}`}
                                             >
-                                                {tab.props.name}
+                                                {(tab.props as any).name}
                                             </ThemedText>
                                             {activeTab === index && (
                                                 <View className='absolute bottom-0 h-[2px] w-full bg-highlight' />
@@ -139,7 +139,7 @@ const ThemeTabs: React.FC<ThemeTabsProps> = ({
                                             <ThemedText
                                                 className={`text-base ${activeTab === index ? 'text-highlight' : ''}`}
                                             >
-                                                {tab.props.name}
+                                                {(tab.props as any).name}
                                             </ThemedText>
                                             {activeTab === index && (
                                                 <View className='absolute bottom-0 h-[2px] w-full bg-highlight' />

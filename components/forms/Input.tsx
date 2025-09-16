@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, TextInput as RNTextInput, Animated, Pressable, TextInputProps } from 'react-native';
-import { styled } from 'nativewind';
+// Remove deprecated styled import; nativewind v4 supports className directly
 import Icon, { IconName } from '../Icon';
 import ThemedText from '../ThemedText';
 import useThemeColors from '@/app/contexts/ThemeColors';
@@ -20,7 +20,7 @@ interface CustomTextInputProps extends TextInputProps {
   inRow?: boolean;
 }
 
-const StyledTextInput = styled(RNTextInput);
+const StyledTextInput = RNTextInput as unknown as React.ComponentType<any>;
 
 const Input: React.FC<CustomTextInputProps> = ({
   label,

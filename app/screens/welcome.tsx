@@ -96,7 +96,7 @@ export default function OnboardingScreen() {
                         </Pressable>
                         <Pressable onPress={() => router.push('/(drawer)/(tabs)')} className='flex-1 border border-black dark:border-white rounded-full flex flex-row items-center justify-center py-4'>
 
-                            <AntDesign name="apple1" size={22} color={colors.text} />
+                            <AntDesign name="apple" size={22} color={colors.text} />
 
                         </Pressable>
                     </View>

@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { View, TouchableWithoutFeedback, ViewStyle, TextStyle, Dimensions, LayoutChangeEvent } from 'react-native';
-import { styled } from 'nativewind';
+// Replace deprecated styled API with direct components using className
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -12,9 +12,9 @@ import Animated, {
 import Icon, { IconName } from './Icon';
 import useThemeColors from '@/app/contexts/ThemeColors';
 
-const StyledAnimatedView = styled(Animated.View);
-const StyledView = styled(View);
-const StyledTouchableWithoutFeedback = styled(TouchableWithoutFeedback);
+const StyledAnimatedView = Animated.View as unknown as React.ComponentType<any>;
+const StyledView = View as unknown as React.ComponentType<any>;
+const StyledTouchableWithoutFeedback = TouchableWithoutFeedback as unknown as React.ComponentType<any>;
 const { width: windowWidth } = Dimensions.get('window');
 type AnimatedFabProps = {
   icon: IconName;

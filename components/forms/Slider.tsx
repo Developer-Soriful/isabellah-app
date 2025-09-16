@@ -3,11 +3,11 @@ import { View, StyleProp, ViewStyle, LayoutChangeEvent } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
-  useAnimatedGestureHandler,
   runOnJS,
   useDerivedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { Gesture, GestureDetector, GestureUpdateEvent, PanGestureHandlerEventPayload } from 'react-native-gesture-handler';
 import { PanGestureHandler, PanGestureHandlerGestureEvent, TapGestureHandler } from 'react-native-gesture-handler';
 import ThemedText from '../ThemedText';
 import useThemeColors from '@/app/contexts/ThemeColors';
@@ -141,43 +141,33 @@ const Slider = ({
   };
 
   // Handle pan gesture
-  const panHandler = useAnimatedGestureHandler<
-    PanGestureHandlerGestureEvent,
-    AnimatedGestureContext
-  >({
-    onStart: (_, ctx) => {
-      ctx.startPercentage = percentage.value;
-    },
-    onActive: (event, ctx) => {
-      // Calculate position relative to usable width (excluding thumb)
+  const panGesture = Gesture.Pan()
+    .onBegin(() => {
+      'worklet';
+      // @ts-expect-error - context is available in gesture callbacks
+      panGesture.context = { startPercentage: percentage.value } as AnimatedGestureContext;
+    })
+    .onUpdate((event: GestureUpdateEvent<PanGestureHandlerEventPayload>) => {
+      'worklet';
+      const ctx = (panGesture as any).context as AnimatedGestureContext;
       const usableWidth = containerWidth.value - currentSize.thumbSize;
       if (usableWidth <= 0) return;
-      
       let newPercentage = ctx.startPercentage + event.translationX / usableWidth;
       newPercentage = Math.min(Math.max(newPercentage, 0), 1);
-      
-      // Calculate raw value
       const rawValue = minValue + newPercentage * (maxValue - minValue);
-      
-      // Apply stepping
       let steppedValue;
       if (step > 0) {
         steppedValue = Math.round((rawValue - minValue) / step) * step + minValue;
         steppedValue = Math.min(Math.max(steppedValue, minValue), maxValue);
-        
-        // Recalculate percentage from stepped value
         newPercentage = (steppedValue - minValue) / (maxValue - minValue);
       } else {
         steppedValue = rawValue;
       }
-      
       percentage.value = newPercentage;
-      
       if (onValueChange) {
         runOnJS(onValueChange)(steppedValue);
       }
-    },
-  });
+    });
 
   // Thumb position style
   const thumbStyle = useAnimatedStyle(() => ({
@@ -263,7 +253,7 @@ const Slider = ({
             />
             
             {/* Thumb */}
-            <PanGestureHandler onGestureEvent={panHandler}>
+            <GestureDetector gesture={panGesture}>
               <Animated.View 
                 style={[
                   {
@@ -284,7 +274,7 @@ const Slider = ({
                   thumbStyle,
                 ]}
               />
-            </PanGestureHandler>
+            </GestureDetector>
           </Animated.View>
         </TapGestureHandler>
       </View>

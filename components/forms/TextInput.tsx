@@ -1,14 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, TextInput as RNTextInput, Animated, Pressable, TextInputProps } from 'react-native';
-import { styled } from 'nativewind';
+// Remove deprecated styled import; rely on className prop support
 import Icon from '../Icon';
 
 import ThemedText from '../ThemedText';
 import useThemeColors from '@/app/contexts/ThemeColors';
 
+import type { IconName } from '../Icon';
+
 interface CustomTextInputProps extends TextInputProps {
   label: string;
-  rightIcon?: string;
+  rightIcon?: IconName;
   onRightIconPress?: () => void;
   error?: string;
   isPassword?: boolean;
@@ -16,7 +18,7 @@ interface CustomTextInputProps extends TextInputProps {
   containerClassName?: string;
 }
 
-const StyledTextInput = styled(RNTextInput);
+const StyledTextInput = RNTextInput as unknown as React.ComponentType<any>;
 
 const TextInput: React.FC<CustomTextInputProps> = ({
   label,
@@ -74,7 +76,7 @@ const TextInput: React.FC<CustomTextInputProps> = ({
           onPress={togglePasswordVisibility} 
           className="absolute right-3 top-[18px] z-10"
         >
-          <Icon name={showPassword ? 'eye-off' : 'eye'} size={20} color={colors.text} />
+          <Icon name={showPassword ? 'EyeOff' : 'Eye'} size={20} color={colors.text} />
         </Pressable>
       );
     }

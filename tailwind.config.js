@@ -4,8 +4,8 @@ module.exports = {
     "./App.{js,ts,tsx}",
     "./components/**/*.{js,ts,tsx}",
     "./app/**/*.{js,ts,tsx}",
-    "./global.css", // Include global.css
-  ],
+  ], 
+   presets: [require("nativewind/preset")],
   theme: {
     extend: {
       fontFamily: {

@@ -1,4 +1,5 @@
-import { View, Text, FlatList, Dimensions, Image, Pressable, SafeAreaView, Animated } from 'react-native';
+import { View, Text, FlatList, Dimensions, Image, Pressable, Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState, useRef, useEffect } from 'react';
 import ThemedText from '@/components/ThemedText';
 import { StatusBar } from 'expo-status-bar';

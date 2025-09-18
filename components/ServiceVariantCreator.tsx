@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Pressable, Modal, ScrollView, Keyboard, Alert, Text, TextInput, SafeAreaView } from 'react-native';
+import { View, Pressable, Modal, ScrollView, Keyboard, Alert, Text, TextInput } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import Icon, { IconName } from './Icon';
 import Input from './forms/Input';

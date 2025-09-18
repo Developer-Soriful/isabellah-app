@@ -24,7 +24,7 @@ const savedItems = [
     price: '$120',
     rating: 4.8,
     image: require('@/assets/img/service-1.jpg'),
-    category: 'web-design'
+    category: 'web-design',
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ const savedItems = [
     price: '$85',
     rating: 4.6,
     image: require('@/assets/img/service-2.jpg'),
-    category: 'logo'
+    category: 'logo',
   },
   {
     id: 3,
@@ -40,7 +40,7 @@ const savedItems = [
     price: '$95',
     rating: 4.9,
     image: require('@/assets/img/service-3.jpg'),
-    category: 'logo'
+    category: 'logo',
   },
   {
     id: 4,
@@ -48,7 +48,7 @@ const savedItems = [
     price: '$150',
     rating: 4.7,
     image: require('@/assets/img/service-4.jpg'),
-    category: 'web-design'
+    category: 'web-design',
   },
   {
     id: 5,
@@ -56,30 +56,31 @@ const savedItems = [
     price: '$250',
     rating: 4.5,
     image: require('@/assets/img/service-1.jpg'),
-    category: 'web-development'
+    category: 'web-development',
   },
 ];
 
 const BookmarksScreen = () => {
   const [selectedCategory, setSelectedCategory] = useState<Category>('all');
 
-  const filteredItems = selectedCategory === 'all'
-    ? savedItems
-    : savedItems.filter(item => item.category === selectedCategory);
+  const filteredItems =
+    selectedCategory === 'all'
+      ? savedItems
+      : savedItems.filter((item) => item.category === selectedCategory);
 
   return (
     <View className="flex-1 bg-light-primary dark:bg-dark-primary">
-      <AnimatedView animation="scaleIn" className='flex-1'>
+      <AnimatedView animation="scaleIn" className="flex-1">
         <Header />
         <ThemeScroller>
           <Section
-            titleSize='3xl'
-            className='my-16'
+            titleSize="3xl"
+            className="my-16"
             title="Sparade uppdrag"
             subtitle={`${filteredItems.length} uppdrag att titta på`}
           />
 
-          <CardScroller className='mb-4' space={5}>
+          <CardScroller className="mb-4" space={5}>
             <Chip
               label="All"
               isSelected={selectedCategory === 'all'}
@@ -136,28 +137,42 @@ interface SavedItemCardProps {
 const SavedItemCard = ({ title, image, price, rating }: SavedItemCardProps) => {
   return (
     <Link asChild href="/screens/product-detail">
-      <TouchableOpacity 
-      style={{
-        ...shadowPresets.card
-    }}
-      activeOpacity={0.8} className='w-full mb-4 flex flex-row rounded-lg bg-light-secondary dark:bg-dark-secondary'>
-        <View className='w-1/3 h-[110px] relative'>
-          <Image source={image} className='w-full h-full rounded-l-lg' />
+      <TouchableOpacity
+        style={{
+          ...shadowPresets.card,
+        }}
+        activeOpacity={0.8}
+        className="mb-4 flex w-full flex-row rounded-lg bg-light-secondary dark:bg-dark-secondary">
+        <View className="relative h-[110px] w-1/3">
+          <Image source={image} className="h-full w-full rounded-l-lg" />
+
+          {/* Linear Gradient Overlay */}
           <LinearGradient
             dither={false}
             colors={['rgba(0,0,0,0.4)', 'rgba(0,0,0,0)']}
-            className='absolute w-full h-full top-0 left-0 items-start justify-start p-3 rounded-l-lg'
-          >
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              borderTopLeftRadius: 8,
+              borderBottomLeftRadius: 8,
+            }}
+          />
+
+          {/* Bookmark icon */}
+          <View className="absolute left-0 top-0 p-3">
             <Favorite initialState={true} size={20} isWhite />
-          </LinearGradient>
-        </View>
-        <View className='p-3 flex-1 justify-between'>
-          <View className='flex-1 justify-start'>
-            <ThemedText className='text-sm font-semibold'>{title}</ThemedText>
           </View>
-          <View className='flex-row justify-between items-end flex-1'>
-            <ShowRating size='sm' rating={rating} />
-            <ThemedText className='text-sm font-semibold'>{price}</ThemedText>
+        </View>
+        <View className="flex-1 justify-between p-3">
+          <View className="flex-1 justify-start">
+            <ThemedText className="text-sm font-semibold">{title}</ThemedText>
+          </View>
+          <View className="flex-1 flex-row items-end justify-between">
+            <ShowRating size="sm" rating={rating} />
+            <ThemedText className="text-sm font-semibold">{price}</ThemedText>
           </View>
         </View>
       </TouchableOpacity>
@@ -165,4 +180,4 @@ const SavedItemCard = ({ title, image, price, rating }: SavedItemCardProps) => {
   );
 };
 
-export default BookmarksScreen; 
+export default BookmarksScreen;

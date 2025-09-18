@@ -83,14 +83,18 @@ export default function LoginScreen() {
   };
 
   return (
-    <View className="flex-1 bg-light-primary dark:bg-dark-primary p-6" style={{paddingTop: insets.top}}>
-     
-      
+    <View
+      className="flex-1 bg-light-primary p-6 dark:bg-dark-primary"
+      style={{ paddingTop: insets.top }}>
       <View className="mt-8">
-      <ThemedText className="text-4xl font-outfit-bold mb-14">Multia<Text className="text-highlight">.</Text></ThemedText>
-        <ThemedText className="text-3xl font-bold mb-1">Välkommen tillbaka</ThemedText>
-        <ThemedText className="text-light-subtext dark:text-dark-subtext mb-14">Logga in på ditt konto</ThemedText>
-        
+        <ThemedText className="mb-14 font-outfit-bold text-4xl">
+          Multia<Text className="text-highlight">.</Text>
+        </ThemedText>
+        <ThemedText className="mb-1 text-3xl font-bold">Välkommen tillbaka</ThemedText>
+        <ThemedText className="mb-14 text-light-subtext dark:text-dark-subtext">
+          Logga in på ditt konto
+        </ThemedText>
+
         <Input
           label="E-post"
           value={email}
@@ -104,7 +108,7 @@ export default function LoginScreen() {
           autoCapitalize="none"
           autoComplete="email"
         />
-        
+
         <Input
           label="Lösenord"
           value={password}
@@ -117,27 +121,31 @@ export default function LoginScreen() {
           isPassword={true}
           autoCapitalize="none"
         />
-        
-        <Link className='underline text-black dark:text-white text-sm mb-4' href="/screens/forgot-password">
-            Glömt lösenord?
+
+        <Link
+          className="mb-4 text-sm text-black underline dark:text-white"
+          href="/screens/forgot-password">
+          Glömt lösenord?
         </Link>
-       
+
         {loginError ? (
-          <ThemedText className="text-red-500 text-xs mt-4 mb-4 text-center">
+          <ThemedText className="mb-4 mt-4 text-center text-xs text-red-500">
             {loginError}
           </ThemedText>
         ) : null}
-        
-        <Button 
-          title="Logga in" 
-          onPress={handleLogin} 
+
+        <Button
+          title="Logga in"
+          onPress={handleLogin}
           loading={isLoading}
           size="large"
           className="mb-6"
         />
-        
+
         <View className="flex-row justify-center">
-          <ThemedText className="text-light-subtext dark:text-dark-subtext">Har du inget konto? </ThemedText>
+          <ThemedText className="text-light-subtext dark:text-dark-subtext">
+            Har du inget konto?{' '}
+          </ThemedText>
           <Link href="/screens/signup" asChild>
             <Pressable>
               <ThemedText className="underline">Registrera dig</ThemedText>
@@ -148,12 +156,3 @@ export default function LoginScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  googleIcon: {
-    width: 20,
-    height: 20,
-    backgroundColor: '#4285F4',
-    borderRadius: 2,
-  },
-});

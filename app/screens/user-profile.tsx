@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity, Text, Share } from 'react-native';
-import { Video, ResizeMode } from 'expo-av';
+import { useVideoPlayer, VideoView, VideoSource } from 'expo-video';
 import { ScrollView } from 'react-native';
 import { router, Link } from 'expo-router';
 import ThemeTabs, { ThemeTab } from '@/components/ThemeTabs';
@@ -14,10 +14,8 @@ import Favorite from '@/components/Favorite';
 import ShowRating from '@/components/ShowRating';
 import Avatar from '@/components/Avatar';
 import Divider from '@/components/layout/Divider';
-import { useAuth } from '../contexts/AuthContext';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '@/firebaseConfig';
-import { categories as allCategories } from '../constants/metaOptions';
+import { useAuth } from '../../global-contexts/AuthContext';
+import { categories as allCategories } from '@/constants/metaOptions';
 
 export default function UserProfileScreen() {
     const { user } = useAuth();
@@ -81,21 +79,7 @@ export default function UserProfileScreen() {
     useEffect(() => {
       const fetchUserData = async () => {
         if (user?.uid) {
-          const userRef = doc(db, 'users', user.uid);
-          const userSnap = await getDoc(userRef);
-          if (userSnap.exists()) {
-            const data = userSnap.data();
-            setFirstName(data.firstName || '');
-            setLastName(data.lastName || '');
-            setBio(data.bio || '');
-            const matchedCategories = (data.categories || []).map((value: string) => {
-              const match = allCategories.find((c) => c.value === value);
-              return match ? match.label : value;
-            });
-            setCategories(matchedCategories);
-            setPlatforms(Array.isArray(data.platforms) ? data.platforms.join(', ') : data.platforms || '');
-            setExperience(data.experience ? `${data.experience} år` : '');
-          }
+          // TODO: Replace with MongoDB API call to fetch user data
         }
       };
       fetchUserData();
@@ -218,6 +202,19 @@ export default function UserProfileScreen() {
         }
     };
 
+    const videoSources: VideoSource[] = [
+      require('@/assets/img/videoprofile.mov'),
+      require('@/assets/img/videoprofile.mov'),
+      require('@/assets/img/videoprofile.mov'),
+    ].map((assetId) => ({
+      assetId,
+    }));
+
+    const videoPlayers = videoSources.map((source) =>
+      useVideoPlayer(source, (player) => {
+        player.loop = true;
+      })
+    );
 
     return (
         <View className="flex-1 bg-light-primary dark:bg-dark-primary">
@@ -267,16 +264,12 @@ export default function UserProfileScreen() {
                         <Section titleSize="md" title="Content" className="mb-4">
                           <View className="mt-3">
                             <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} className="flex-row gap-4">
-                              {[1, 2, 3].map((index) => (
-                                <Video
+                              {videoPlayers.map((player, index) => (
+                                <VideoView
                                   key={index}
-                                  source={require('@/assets/img/videoprofile.mov')}
-                                  rate={1.0}
-                                  volume={1.0}
-                                  isMuted={false}
-                                  resizeMode={ResizeMode.COVER}
-                                  useNativeControls
+                                  player={player}
                                   style={{ width: 240, height: 400, borderRadius: 12 }}
+                                  fullscreenOptions={{ enable: true }}
                                 />
                               ))}
                             </ScrollView>

@@ -1,7 +1,7 @@
 import { View, ImageBackground, Text, TouchableOpacity } from 'react-native';
 import Header, { HeaderIcon } from '@/components/Header';
 import ThemedText from '@/components/ThemedText';
-import { useBusinessMode } from '@/app/contexts/BusinesModeContext';
+import { useBusinessMode } from '@/global-contexts/BusinesModeContext';
 import Avatar from '@/components/Avatar';
 import ListLink from '@/components/ListLink';
 import AnimatedView from '@/components/AnimatedView';
@@ -9,7 +9,7 @@ import ThemedScroller from '@/components/ThemeScroller';
 import { Link } from 'expo-router';
 import BusinessSwitch from '@/components/BusinessSwitch';
 import React from 'react';
-import { useAuth } from '@/app/contexts/AuthContext';
+import { useAuth } from '@/global-contexts/AuthContext';
 
 
 export default function ProfileScreen() {

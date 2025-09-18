@@ -7,8 +7,7 @@ import Input from './forms/Input';
 import ThemedText from './ThemedText';
 import useThemeColors from '@/app/contexts/ThemeColors';
 import { Button } from './Button';
-import { getFirestore, collection, addDoc } from 'firebase/firestore';
-import { useAuth } from '@/app/contexts/AuthContext';
+import { useAuth } from '@/global-contexts/AuthContext';
 
 interface ServiceVariantCreatorProps {
     value: {
@@ -93,7 +92,7 @@ const ServiceVariantCreator: React.FC<ServiceVariantCreatorProps> = ({ value, on
 
         setOptions(updatedOptions);
 
-        // Format data to match desired Firebase structure
+        // Format data to match desired database structure
         const formattedVariants = updatedOptions.map(option => ({
           variantTitle: option.name,
           variantValues: option.values.map(v => ({

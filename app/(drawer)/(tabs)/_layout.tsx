@@ -2,7 +2,7 @@ import { useThemeColors } from 'app/contexts/ThemeColors';
 import { TabButton } from 'components/TabButton';
 import { Tabs, TabList, TabTrigger, TabSlot } from 'expo-router/ui';
 import React from 'react';
-import { useBusinessMode } from '@/app/contexts/BusinesModeContext';
+import { useBusinessMode } from '@/global-contexts/BusinesModeContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Layout() {
@@ -66,7 +66,7 @@ export default function Layout() {
             {/* Consumer mode tabs */}
             <TabTrigger 
               name="index" 
-              href="/" 
+              href="/(drawer)/(tabs)" 
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
@@ -75,7 +75,7 @@ export default function Layout() {
             
             <TabTrigger 
               name="orders" 
-              href="/orders" 
+              href="/(drawer)/(tabs)/orders" 
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
@@ -84,7 +84,7 @@ export default function Layout() {
             
             <TabTrigger 
               name="search" 
-              href="/(tabs)/search" 
+              href="/(drawer)/(tabs)/search" 
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
@@ -93,7 +93,7 @@ export default function Layout() {
             
             <TabTrigger 
               name="bookmarks" 
-              href="/bookmarks" 
+              href="/(drawer)/(tabs)/bookmarks" 
               asChild
               style={{ display: isBusinessMode ? 'none' : 'flex' }}
             >
@@ -101,7 +101,7 @@ export default function Layout() {
             </TabTrigger>
 
             {/* Profile tab - always visible */}
-            <TabTrigger name="profile" href="/profile" asChild>
+            <TabTrigger name="profile" href="/(drawer)/(tabs)/profile" asChild>
               <TabButton avatar={require('@/assets/img/thomino.jpg')} />
             </TabTrigger>
           </TabList>

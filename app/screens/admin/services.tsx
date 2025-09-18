@@ -8,9 +8,8 @@ import AnimatedView from '@/components/AnimatedView';
 import { Chip } from '@/components/Chip';
 import Section from '@/components/layout/Section';
 import FloatingButton from '@/components/FloatingButton';
-import { collection, query, where, getDocs, onSnapshot } from 'firebase/firestore';
-import { db } from '../../../firebaseConfig';
-import { useAuth } from '../../contexts/AuthContext';
+// Removed Firestore imports; will use placeholder fetch instead.
+import { useAuth } from '../../../global-contexts/AuthContext';
 
 // Sample service data using existing images
 /*
@@ -75,7 +74,7 @@ const serviceData = [
 */
 
 // Categories for filtering
-import { taskTypes } from '../../constants/metaOptions';
+import { taskTypes } from '@/constants/metaOptions';
 
 const categories = [
   { id: 'all', label: 'Alla' },
@@ -94,16 +93,49 @@ export default function AdminServicesScreen() {
   useEffect(() => {
     if (!user?.uid) return;
 
-    const q = query(collection(db, 'services'), where('userId', '==', user.uid));
-    const unsubscribe = onSnapshot(q, (querySnapshot) => {
-      const fetched = querySnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      setServices(fetched);
-    });
-
-    return () => unsubscribe();
+    // Simulate fetching services from a MongoDB API
+    let isMounted = true;
+    const fetchServices = () => {
+      setTimeout(() => {
+        if (isMounted) {
+          // Dummy data simulating fetched services
+          setServices([
+            {
+              id: '1',
+              title: 'Logo Design Package',
+              basePrice: 850,
+              image: require('@/assets/img/service-1.jpg'),
+              taskType: 'design'
+            },
+            {
+              id: '2',
+              title: 'Website Development',
+              basePrice: 2500,
+              image: require('@/assets/img/service-2.jpg'),
+              taskType: 'development'
+            },
+            {
+              id: '3',
+              title: 'Social Media Management',
+              basePrice: 1200,
+              image: require('@/assets/img/service-3.jpg'),
+              taskType: 'marketing'
+            },
+            {
+              id: '4',
+              title: 'Content Writing',
+              basePrice: 750,
+              image: require('@/assets/img/service-4.jpg'),
+              taskType: 'content'
+            }
+          ]);
+        }
+      }, 600); // Simulate network delay
+    };
+    fetchServices();
+    return () => {
+      isMounted = false;
+    };
   }, [user?.uid]);
 
   // Simple filtering logic

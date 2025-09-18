@@ -1,7 +1,4 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
-import { auth, db } from '@/firebaseConfig';
-import { doc, getDoc } from 'firebase/firestore';
 
 interface ExtendedUser {
   uid: string;
@@ -30,30 +27,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<ExtendedUser | null>(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        const userRef = doc(db, 'users', firebaseUser.uid);
-        const userSnap = await getDoc(userRef);
+    // Placeholder effect: simulate a logged-in user or null until MongoDB is implemented
+    const simulatedUser: ExtendedUser | null = {
+      uid: 'dummy-uid',
+      email: 'dummy@example.com',
+      firstName: 'Dummy',
+      lastName: 'User',
+      category: 'test',
+      bio: 'This is a dummy user.',
+      role: 'user',
+    };
+    setUser(simulatedUser);
 
-        if (userSnap.exists()) {
-          const extraData = userSnap.data();
-          setUser({
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-            ...extraData,
-          });
-        } else {
-          setUser({
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-          });
-        }
-      } else {
-        setUser(null);
-      }
-    });
-
-    return () => unsubscribe();
+    // Cleanup function if needed
+    return () => {
+      setUser(null);
+    };
   }, []);
 
   return (

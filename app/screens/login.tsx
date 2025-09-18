@@ -1,4 +1,3 @@
-import { doc, getDoc } from 'firebase/firestore';
 import React, { useState } from 'react';
 import { View, Pressable, StyleSheet, Text } from 'react-native';
 import { Stack, Link, router } from 'expo-router';
@@ -7,10 +6,8 @@ import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useThemeColors from '@/app/contexts/ThemeColors';
-import { auth, db } from '../../firebaseConfig'; 
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { useBusinessMode } from '../contexts/BusinesModeContext';
-import { useAuth } from '../contexts/AuthContext';
+import { useBusinessMode } from '../../global-contexts/BusinesModeContext';
+import { useAuth } from '../../global-contexts/AuthContext';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -55,22 +52,20 @@ export default function LoginScreen() {
 
     if (isEmailValid && isPasswordValid) {
       setIsLoading(true);
+      setLoginError('');
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-        const user = auth.currentUser;
-        if (user) {
-          const userDocRef = doc(db,'users', user.uid);
-          const userDocSnap = await getDoc(userDocRef);
-          if (userDocSnap.exists()) {
-            const userData = userDocSnap.data();
-            if (userData.role === 'creator') {
-              setIsBusinessMode(true);
-            } else {
-              setIsBusinessMode(false);
-            }
-          }
+        // Simulate backend call to MongoDB
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        // Dummy authentication logic
+        // For example, if email contains "creator", set business mode
+        if (email.toLowerCase().includes('creator')) {
+          setIsBusinessMode(true);
+        } else {
+          setIsBusinessMode(false);
         }
-        // Inloggning lyckades, navigera vidare
+        // Optionally, setUser({ email }) if your context expects it
+        // setUser({ email });
+        // Simulate login success
         router.replace('/(drawer)/(tabs)/dashboard');
       } catch (error: any) {
         setLoginError('Inloggningen misslyckades. Vänligen försök igen.');

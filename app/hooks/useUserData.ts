@@ -1,30 +1,22 @@
 import { useState, useEffect } from 'react';
-import { getDoc, doc } from 'firebase/firestore';
-import { auth, db } from '@/firebaseConfig';
 
 export default function useUserData() {
-  const [user, setUser] = useState<any>(null);
-  const [authUser, setAuthUser] = useState(auth.currentUser);
+  type User = { uid: string; name: string; email: string };
+  const [user, setUser] = useState<User | null>(null);
+  const [authUser, setAuthUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const currentUser = auth.currentUser;
+        // Placeholder for fetching logged-in user from MongoDB
+        const currentUser = {
+          uid: 'testUid123',
+          name: 'Test User',
+          email: 'testuser@example.com',
+        };
         setAuthUser(currentUser);
-        if (!currentUser?.uid) {
-          setLoading(false);
-          return;
-        }
-
-        const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
-        if (userDoc.exists()) {
-          setUser({
-            id: userDoc.id,
-            uid: currentUser.uid,
-            ...userDoc.data(),
-          });
-        }
+        setUser(currentUser);
       } catch (error) {
         console.error("Fel vid hämtning av användardata:", error);
       } finally {

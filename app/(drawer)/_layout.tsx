@@ -38,7 +38,7 @@ export default function DrawerLayout() {
                 drawerContent={(props) => <CustomDrawerContent />}
             >
                 <Drawer.Screen
-                    name="index"
+                    name="(tabs)"
                     options={{
                         title: 'Menu',
                         drawerLabel: 'Menu',

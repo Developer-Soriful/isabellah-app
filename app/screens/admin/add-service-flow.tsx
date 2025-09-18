@@ -8,18 +8,15 @@ import useThemeColors from '@/app/contexts/ThemeColors';
 
 import Input from '@/components/forms/Input';
 import Select from '@/components/forms/Select';
-
+import { categories, taskTypes } from '@/constants/metaOptions';
 import ServiceVariantCreator from '@/components/ServiceVariantCreator';
 import { MultipleImagePicker } from '@/components/MultipleImagePicker';
 import ThemedText from '@/components/ThemedText';
 import MultiStep, { Step } from '@/components/MultiStep';
 import { Button } from '@/components/Button';
 
-import { categories, taskTypes } from '../../constants/metaOptions';
 
-import { db } from '@/firebaseConfig';
-import { collection, addDoc, Timestamp, doc, getDoc, setDoc } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
+
 
 import { useLocalSearchParams } from 'expo-router';
 
@@ -43,11 +40,18 @@ const AddServiceFlow = () => {
     useEffect(() => {
         const fetchService = async () => {
             if (serviceId) {
-                const docRef = doc(db, 'services', serviceId as string);
-                const docSnap = await getDoc(docRef);
-
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
+                // Simulate fetching service from MongoDB API
+                setTimeout(() => {
+                    // Dummy data for simulation
+                    const data = {
+                        title: 'Dummy Service',
+                        description: 'This is a dummy service fetched from MongoDB.',
+                        category: { label: 'Design', value: 'design' },
+                        taskType: 'one_time',
+                        basePrice: '500',
+                        baseDeliveryTime: '3',
+                        serviceVariants: [],
+                    };
                     setServiceName(data.title || '');
                     setDescription(data.description || '');
                     setSelectedCategory(data.category || null);
@@ -55,7 +59,7 @@ const AddServiceFlow = () => {
                     setBasePrice(data.basePrice?.toString() || '');
                     setBaseDeliveryTime(data.baseDeliveryTime?.toString() || '');
                     setServiceVariants(data.serviceVariants || []);
-                }
+                }, 500); // Simulate API delay
             }
         };
 
@@ -92,40 +96,16 @@ const AddServiceFlow = () => {
         }
 
         try {
-            const auth = getAuth();
-            const user = auth.currentUser;
-
-            if (!user) {
-                Alert.alert("Fel", "Ingen användare är inloggad.");
-                return;
-            }
-
-            const serviceData = {
-                userId: user.uid,
-                userEmail: user.email,
-                title: serviceName,
-                description,
-                category: selectedCategory,
-                taskType: selectedTaskType,
-                basePrice: Number(basePrice),
-                baseDeliveryTime: Number(baseDeliveryTime),
-                updatedAt: Timestamp.now(),
-                serviceVariants: serviceVariants,
-            };
-
-            if (serviceId) {
-                const serviceRef = doc(db, "services", serviceId as string);
-                await setDoc(serviceRef, serviceData, { merge: true });
-                console.log("Service updated successfully");
-            } else {
-                const newDoc = await addDoc(collection(db, "services"), {
-                    ...serviceData,
-                    createdAt: Timestamp.now(),
-                });
-                console.log("Service created successfully with ID:", newDoc.id);
-            }
-
-            navigation.goBack();
+            // Simulate saving/updating service to MongoDB API
+            setTimeout(() => {
+                // Here you could call your real API
+                console.log(
+                    serviceId
+                        ? "Simulated: Service updated in MongoDB!"
+                        : "Simulated: Service created in MongoDB!"
+                );
+                navigation.goBack();
+            }, 700);
         } catch (error) {
             console.error("Fel vid uppladdning av uppdrag:", error);
             Alert.alert("Fel", "Något gick fel när uppdraget skulle sparas.");

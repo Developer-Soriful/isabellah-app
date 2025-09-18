@@ -1,6 +1,3 @@
-import { doc, updateDoc } from 'firebase/firestore';
-import { db } from '../../firebaseConfig';
-
 export const updateUserProfile = async (uid: string, updates: Partial<{
     profession: string;
     categories: string[];
@@ -10,8 +7,7 @@ export const updateUserProfile = async (uid: string, updates: Partial<{
     coverImage: string;
     socials: Record<string, string>;
     experience: string; // 👈 lägg till detta
-
 }>) => {
-  const userRef = doc(db, 'users', uid);
-  await updateDoc(userRef, updates);
+  // TODO: Implement MongoDB integration for updating user profile
+  console.log(`Update user profile for UID: ${uid} with updates:`, updates);
 };

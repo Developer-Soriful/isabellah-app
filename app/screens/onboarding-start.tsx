@@ -3,7 +3,7 @@ import { View, ScrollView, Image, Platform, Text } from 'react-native';
 import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../../global-contexts/AuthContext';
 import { router } from 'expo-router';
 
 export default function OnboardingStart() {

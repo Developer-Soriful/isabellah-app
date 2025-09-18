@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, ScrollView, Image, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
 import { router } from 'expo-router';
-import { updateUserProfile } from '../../services/auth/updateUserProfile';
-import { getAuth, updateProfile } from 'firebase/auth';
+// import { updateUserProfile } from '../../services/auth/updateUserProfile';
 import MultiStep, { Step } from '@/components/MultiStep';
 import Selectable from '@/components/forms/Selectable';
 import ThemedText from '@/components/ThemedText';
@@ -10,12 +9,12 @@ import { Chip } from '@/components/Chip';
 import Icon, { IconName } from '@/components/Icon';
 import { Button } from '@/components/Button';
 import useThemeColors from '@/app/contexts/ThemeColors';
-import { useAuth } from '@/app/contexts/AuthContext';
+import { useAuth } from '@/global-contexts/AuthContext';
 import Input from '@/components/forms/Input';
 import Section from '@/components/layout/Section';
 import * as ImagePicker from 'expo-image-picker';
 import ShowRating from '@/components/ShowRating';
-import { contentTypes, categories, platforms } from '../constants/metaOptions';
+import { contentTypes, categories, platforms } from '@/constants/metaOptions';
 
 interface OnboardingData {
     profession: string; // 'ugc' | 'influencer' | 'both' | ''
@@ -534,40 +533,7 @@ export default function OnboardingScreen() {
     return (
         <MultiStep
             onComplete={async () => {
-                try {
-                    const auth = getAuth();
-                    const currentUser = auth.currentUser;
-
-                    if (!currentUser) {
-                        console.error('Ingen användare är inloggad.');
-                        return;
-                    }
-
-                    // Ensure profileImage and coverImage are passed to Firestore
-                    await updateUserProfile(currentUser.uid, {
-                        profession: data.profession,
-                        categories: data.categories,
-                        platforms: data.platforms,
-                        bio: data.bio,
-                        profileImage: data.profileImage,
-                        coverImage: data.coverImage,
-                        socials: data.socials,
-                        experience: data.experience, // 👈 lägg till detta
-                    });
-
-                    // Update Firebase Auth profile so AuthContext is notified
-                    await updateProfile(currentUser, {
-                        displayName: data.bio || '',
-                        photoURL: data.profileImage || '',
-                    });
-
-                    router.push({
-                        pathname: '/screens/user-profile',
-                        params: {}
-                    });
-                } catch (error) {
-                    console.error('Fel vid uppdatering av användarprofil:', error);
-                }
+                // TODO: Save users profile in MongoDB here
             }}
             onClose={() => router.push('/(drawer)/(tabs)/')}
             showStepIndicator={false}

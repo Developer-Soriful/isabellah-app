@@ -11,7 +11,7 @@ import { registerUser } from '@/services/auth/registerUser';
 export default function SignupScreen() {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
-    const [firstName, setFirstName] = useState('');
+  const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -129,7 +129,12 @@ export default function SignupScreen() {
         });
 
         setIsLoading(false);
-        router.replace('./onboarding-start');
+
+        if (selectedRole === 'creator') {
+          router.replace('./onboarding-start');
+        } else {
+          router.replace('./onboarding-business');
+        }
       } catch (error) {
         console.error('Registration failed:', error);
         setIsLoading(false);
@@ -148,15 +153,16 @@ export default function SignupScreen() {
       className="flex-1 bg-light-primary dark:bg-dark-primary"
       style={{ paddingTop: insets.top }}
       contentContainerStyle={{ padding: 24, paddingBottom: insets.bottom + 20 }}
-      keyboardShouldPersistTaps="handled"
-    >
+      keyboardShouldPersistTaps="handled">
       <View>
         <View className="mt-8">
-          <ThemedText className="text-4xl font-outfit-bold mb-14">Multia<Text className="text-highlight">.</Text></ThemedText>
-          <ThemedText className="text-xl font-bold mb-4">Skapa konto</ThemedText>
-      
+          <ThemedText className="mb-14 font-outfit-bold text-4xl">
+            Multia<Text className="text-highlight">.</Text>
+          </ThemedText>
+          <ThemedText className="mb-4 text-xl font-bold">Skapa konto</ThemedText>
+
           <View className="flex-row justify-between">
-            <View className="flex-1 mr-2">
+            <View className="mr-2 flex-1">
               <Input
                 label="Förnamn"
                 value={firstName}
@@ -164,7 +170,7 @@ export default function SignupScreen() {
                 autoCapitalize="words"
               />
             </View>
-            <View className="flex-1 ml-2">
+            <View className="ml-2 flex-1">
               <Input
                 label="Efternamn"
                 value={lastName}
@@ -173,7 +179,7 @@ export default function SignupScreen() {
               />
             </View>
           </View>
-          
+
           <Input
             label="Email"
             //leftIcon="mail"
@@ -187,7 +193,7 @@ export default function SignupScreen() {
             autoCapitalize="none"
             autoComplete="email"
           />
-          
+
           <Input
             label="Lösenord"
             //leftIcon="lock"
@@ -201,7 +207,7 @@ export default function SignupScreen() {
             isPassword={true}
             autoCapitalize="none"
           />
-         
+
           <Input
             label="Bekräfta lösenord"
             //leftIcon="lock"
@@ -214,34 +220,38 @@ export default function SignupScreen() {
             isPassword={true}
             autoCapitalize="none"
           />
-           {password.length > 0 && (
+          {password.length > 0 && (
             <View className="mb-4">
-              <View className="w-full h-1 bg-light-secondary dark:bg-dark-secondary rounded-full overflow-hidden">
-                <View 
+              <View className="h-1 w-full overflow-hidden rounded-full bg-light-secondary dark:bg-dark-secondary">
+                <View
                   className={`h-full rounded-full ${passwordStrength >= 75 ? 'bg-green-500' : passwordStrength >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
                   style={{ width: `${passwordStrength}%` }}
                 />
               </View>
-              <ThemedText className="text-xs mt-1 text-light-subtext dark:text-dark-subtext">
+              <ThemedText className="mt-1 text-xs text-light-subtext dark:text-dark-subtext">
                 {strengthText}
               </ThemedText>
             </View>
           )}
-          
-          <View className="flex-row justify-center space-x-4 mb-6">
+
+          <View className="mb-6 flex-row justify-center space-x-4">
             <Pressable
               onPress={() => {
                 setSelectedRole('creator');
                 setRoleError(false);
               }}
-              className={`px-8 py-4 rounded-full border ${
-                selectedRole === 'creator' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
+              className={`rounded-full border px-8 py-4 ${
+                selectedRole === 'creator'
+                  ? 'border-black bg-black'
+                  : roleError
+                    ? 'border-red-500 bg-gray-200'
+                    : 'border-gray-200 bg-gray-200'
               }`}
-              android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
-            >
-              <ThemedText className={`font-semibold text-sm ${
-                selectedRole === 'creator' ? 'text-white' : 'text-gray-700'
-              }`}>
+              android_ripple={{ color: 'rgba(0,0,0,0.1)' }}>
+              <ThemedText
+                className={`text-sm font-semibold ${
+                  selectedRole === 'creator' ? 'text-white' : 'text-gray-700'
+                }`}>
                 Kreatör
               </ThemedText>
             </Pressable>
@@ -250,29 +260,35 @@ export default function SignupScreen() {
                 setSelectedRole('business');
                 setRoleError(false);
               }}
-              className={`px-8 py-4 rounded-full border ${
-                selectedRole === 'business' ? 'bg-black border-black' : roleError ? 'border-red-500 bg-gray-200' : 'border-gray-200 bg-gray-200'
+              className={`rounded-full border px-8 py-4 ${
+                selectedRole === 'business'
+                  ? 'border-black bg-black'
+                  : roleError
+                    ? 'border-red-500 bg-gray-200'
+                    : 'border-gray-200 bg-gray-200'
               }`}
-              android_ripple={{ color: 'rgba(0,0,0,0.1)' }}
-            >
-              <ThemedText className={`font-semibold text-sm ${
-                selectedRole === 'business' ? 'text-white' : 'text-gray-700'
-              }`}>
+              android_ripple={{ color: 'rgba(0,0,0,0.1)' }}>
+              <ThemedText
+                className={`text-sm font-semibold ${
+                  selectedRole === 'business' ? 'text-white' : 'text-gray-700'
+                }`}>
                 Företagare
               </ThemedText>
             </Pressable>
           </View>
 
-          <Button 
-            title="Skapa konto" 
-            onPress={handleSignup} 
+          <Button
+            title="Skapa konto"
+            onPress={handleSignup}
             loading={isLoading}
             size="large"
             className="mb-6"
           />
-          
+
           <View className="flex-row justify-center">
-            <ThemedText className="text-light-subtext dark:text-dark-subtext">Har du redan ett konto? </ThemedText>
+            <ThemedText className="text-light-subtext dark:text-dark-subtext">
+              Har du redan ett konto?{' '}
+            </ThemedText>
             <Link href="/screens/login" asChild>
               <Pressable>
                 <ThemedText className="underline">Logga in</ThemedText>
@@ -284,12 +300,3 @@ export default function SignupScreen() {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  googleIcon: {
-    width: 20,
-    height: 20,
-    backgroundColor: '#4285F4',
-    borderRadius: 2,
-  },
-});

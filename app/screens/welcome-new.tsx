@@ -221,7 +221,7 @@ export default function OnboardingScreen() {
           {slides.map((_, index) => (
             <View
               key={index}
-              className={`mx-1 h-2 rounded-full ${index === currentIndex ? 'w-2 bg-highlight' : 'w-2 bg-light-secondary dark:bg-dark-secondary'}`}
+              className={`mx-1 h-2 rounded-full ${index === currentIndex ? 'w-6 bg-highlight' : 'w-2 bg-light-secondary dark:bg-dark-secondary'}`}
             />
           ))}
         </View>
@@ -230,17 +230,19 @@ export default function OnboardingScreen() {
         <View className="mb-global flex w-full flex-col space-y-2 px-6">
           <View className="flex flex-row items-center justify-center gap-2">
             <Pressable
-              onPress={() => router.push('/(drawer)/(tabs)')}
+              onPress={() => router.push('/screens/role-selection')}
               className="flex flex-1 flex-row items-center justify-center rounded-full border border-black py-4 dark:border-white">
               <AntDesign name="google" size={22} color={colors.text} />
             </Pressable>
+
             <Pressable
               onPress={() => router.push('/screens/signup')}
               className="flex w-1/4 flex-1 flex-row items-center justify-center rounded-full bg-black py-4 dark:bg-white">
               <Icon name="Mail" size={20} color={colors.invert} />
             </Pressable>
+
             <Pressable
-              onPress={() => router.push('/(drawer)/(tabs)')}
+              onPress={() => router.push('/screens/role-selection')}
               className="flex flex-1 flex-row items-center justify-center rounded-full border border-black py-4 dark:border-white">
               <AntDesign name="apple" size={22} color={colors.text} />
             </Pressable>

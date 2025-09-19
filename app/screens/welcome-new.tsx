@@ -28,29 +28,30 @@ interface SlideData {
 const slides: SlideData[] = [
   {
     id: '1',
-    title: 'Subtle parallax',
-    image: require('@/assets/img/user-3.jpg'),
+    title: 'Find Experts Instantly',
+    image: require('@/assets/img/user-6.jpg'),
     banner: require('@/assets/img/banner-4.jpg'),
-    description: 'Welcome to the app',
-    iconName: 'smartphone',
+    description: 'Connect with talented professionals ready to bring your ideas to life',
+    iconName: 'users',
     boxColor: 'bg-pink-600',
   },
   {
     id: '2',
-    title: 'Elegant design',
-    image: require('@/assets/img/user-2.jpg'),
+    title: 'Start Earning Today',
+    image: require('@/assets/img/user-5.jpg'),
     banner: require('@/assets/img/banner-2.jpg'),
-    description: 'Elegant design for your marketplace app',
-    iconName: 'pen-tool',
+    description:
+      'Share your skills and start building your freelance career with millions of buyers',
+    iconName: 'trending-up',
     boxColor: 'bg-violet-500',
   },
   {
     id: '3',
-    title: 'Customizable & Fast',
-    image: require('@/assets/img/user-1.jpg'),
+    title: 'Secure & Fast Payments',
+    image: require('@/assets/img/user-7.jpg'),
     banner: require('@/assets/img/banner-3.jpg'),
-    description: 'Easily modify themes and layouts.',
-    iconName: 'headphones',
+    description: 'Get paid safely and on time with our protected payment system',
+    iconName: 'shield',
     boxColor: 'bg-teal-500',
   },
 ];
@@ -175,7 +176,7 @@ export default function OnboardingScreen() {
                     }}>
                     <Image
                       source={item.image}
-                      className="h-44 w-44 border-8 border-light-secondary dark:border-dark-secondary"
+                      className="h-60 w-60 border-8 border-light-secondary dark:border-dark-secondary"
                       style={{ borderRadius: 40 }}
                     />
                   </Animated.View>
@@ -203,7 +204,7 @@ export default function OnboardingScreen() {
                   </Animated.View>
                 </View>
 
-                <Animated.View className="items-center justify-center">
+                <Animated.View className="w-4/6 items-center justify-center">
                   <ThemedText className="mt-4 font-outfit-bold text-2xl">{item.title}</ThemedText>
                   <Text className="mt-2 text-center text-light-subtext dark:text-dark-subtext">
                     {item.description}

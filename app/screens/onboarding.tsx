@@ -8,7 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { router } from 'expo-router';
+import { router, useRouter } from 'expo-router';
 // import { updateUserProfile } from '../../services/auth/updateUserProfile';
 import MultiStep, { Step } from '@/components/MultiStep';
 import Selectable from '@/components/forms/Selectable';
@@ -23,6 +23,7 @@ import Section from '@/components/layout/Section';
 import * as ImagePicker from 'expo-image-picker';
 import ShowRating from '@/components/ShowRating';
 import { contentTypes, categories, platforms } from '@/constants/metaOptions';
+import { useBusinessMode } from '@/global-contexts/BusinesModeContext';
 
 interface OnboardingData {
   profession: string; // 'ugc' | 'influencer' | 'both' | ''
@@ -521,11 +522,20 @@ export default function OnboardingScreen() {
     }
   };
 
+  const { isBusinessMode, toggleMode } = useBusinessMode();
+
+  const handleComplete = () => {
+    if (isBusinessMode) {
+      toggleMode();
+      router.push('(drawer)/(tabs)');
+    } else {
+      router.push('(drawer)/(tabs)');
+    }
+  };
+
   return (
     <MultiStep
-      onComplete={async () => {
-        // TODO: Save users profile in MongoDB here
-      }}
+      onComplete={handleComplete}
       onClose={() => router.push('/(drawer)/(tabs)/')}
       showStepIndicator={false}>
       <Step title="Creator Type">

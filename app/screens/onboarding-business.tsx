@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text } from 'react-native';
 import MultiStep, { Step } from '@/components/MultiStep';
+import { useRouter } from 'expo-router';
+import { useBusinessMode } from '@/global-contexts/BusinesModeContext';
 
 const OnboardingBusiness = () => {
   const [companyName, setCompanyName] = useState('');
@@ -9,6 +11,7 @@ const OnboardingBusiness = () => {
   const [phone, setPhone] = useState('');
   const [interests, setInterests] = useState('');
   const [category, setCategory] = useState('');
+  const router = useRouter();
 
   const inputStyle = {
     borderWidth: 1,
@@ -25,8 +28,19 @@ const OnboardingBusiness = () => {
     elevation: 2,
   };
 
+  const { isBusinessMode, toggleMode } = useBusinessMode();
+
+  const handleComplete = () => {
+    if (isBusinessMode) {
+      router.push('(drawer)/(tabs)/dashboard');
+    } else {
+      toggleMode();
+      router.push('(drawer)/(tabs)/dashboard');
+    }
+  };
+
   return (
-    <MultiStep onComplete={() => console.log('Completed onboarding')}>
+    <MultiStep onComplete={handleComplete}>
       <Step title="Företagsnamn">
         <View style={{ padding: 20, justifyContent: 'center', flex: 1 }}>
           <Text>Företagsnamn</Text>

@@ -6,7 +6,6 @@
     "version": "1.0.0",
     "runtimeVersion": "1.0.0",
     "scheme": "multia",
-    
     "web": {
       "bundler": "metro",
       "favicon": "./assets/favicon.png"
@@ -16,7 +15,8 @@
     },
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      "expo-audio"
     ],
     "orientation": "portrait",
     "icon": "./assets/icon.png",

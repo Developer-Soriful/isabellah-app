@@ -526,9 +526,9 @@ export default function OnboardingScreen() {
 
   const handleComplete = () => {
     if (isBusinessMode) {
-      toggleMode();
       router.push('(drawer)/(tabs)');
     } else {
+      toggleMode();
       router.push('(drawer)/(tabs)');
     }
   };

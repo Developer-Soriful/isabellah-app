@@ -525,12 +525,8 @@ export default function OnboardingScreen() {
   const { isBusinessMode, toggleMode } = useBusinessMode();
 
   const handleComplete = () => {
-    if (isBusinessMode) {
-      router.push('(drawer)/(tabs)');
-    } else {
-      toggleMode();
-      router.push('(drawer)/(tabs)');
-    }
+    // Navigate to creator tabs after completing onboarding
+    router.replace('/(drawer)/(tabs)');
   };
 
   return (

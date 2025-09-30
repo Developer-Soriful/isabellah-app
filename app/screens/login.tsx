@@ -19,7 +19,7 @@ export default function LoginScreen() {
   const [loginError, setLoginError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { setIsBusinessMode } = useBusinessMode();
-  const { setUser } = useAuth();
+  const { login } = useAuth();
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,17 +56,34 @@ export default function LoginScreen() {
       try {
         // Simulate backend call to MongoDB
         await new Promise((resolve) => setTimeout(resolve, 1000));
-        // Dummy authentication logic
-        // For example, if email contains "creator", set business mode
-        if (email.toLowerCase().includes('creator')) {
+        
+        // Determine user role based on email or other logic
+        const userRole = email.toLowerCase().includes('creator') ? 'creator' : 'business';
+        
+        // Set business mode based on role
+        if (userRole === 'creator') {
           setIsBusinessMode(true);
         } else {
           setIsBusinessMode(false);
         }
-        // Optionally, setUser({ email }) if your context expects it
-        // setUser({ email });
-        // Simulate login success
-        router.replace('/(drawer)/(tabs)/dashboard');
+        
+        // Create user object and login
+        const userData = {
+          uid: 'user-' + Date.now(),
+          email: email,
+          firstName: 'User',
+          lastName: 'Name',
+          role: userRole as 'creator' | 'business',
+        };
+        
+        login(userData);
+        
+        // Navigate to appropriate tab based on role
+        if (userRole === 'creator') {
+          router.replace('/(drawer)/(tabs)/dashboard');
+        } else {
+          router.replace('/(drawer)/(tabs)');
+        }
       } catch (error: any) {
         setLoginError('Inloggningen misslyckades. Vänligen försök igen.');
         setEmailError('');

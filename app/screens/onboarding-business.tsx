@@ -31,12 +31,8 @@ const OnboardingBusiness = () => {
   const { isBusinessMode, toggleMode } = useBusinessMode();
 
   const handleComplete = () => {
-    if (isBusinessMode) {
-      router.push('(drawer)/(tabs)/dashboard');
-    } else {
-      toggleMode();
-      router.push('(drawer)/(tabs)/dashboard');
-    }
+    // Navigate to business dashboard after completing onboarding
+    router.replace('/(drawer)/(tabs)/dashboard');
   };
 
   return (

@@ -12,14 +12,8 @@ export default function OnboardingStart() {
 
   const handleStart = () => {
     try {
-      // console.log("Användare:", user);
-      // console.log("Användarroll är 'business':", user?.role === 'business');
-
-      if (user?.role === 'business') {
-        router.push('/screens/onboarding-business');
-      } else {
-        router.push('/screens/onboarding');
-      }
+      // Navigate to the main onboarding flow for creators
+      router.push('/screens/onboarding');
     } catch (error) {
       console.error('❌ Navigationsfel:', error);
     }

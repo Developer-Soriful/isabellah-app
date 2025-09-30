@@ -7,46 +7,53 @@ interface ExtendedUser {
   lastName?: string;
   category?: string;
   bio?: string;
-  role?: string;
+  role?: 'creator' | 'business';
   // Add more field when needed
 }
 
 interface AuthContextType {
   user: ExtendedUser | null;
   setUser: React.Dispatch<React.SetStateAction<ExtendedUser | null>>;
+  isAuthenticated: boolean;
+  login: (userData: ExtendedUser) => void;
+  logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
   setUser: () => {},
+  isAuthenticated: false,
+  login: () => {},
+  logout: () => {},
 });
 
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<ExtendedUser | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const login = (userData: ExtendedUser) => {
+    setUser(userData);
+    setIsAuthenticated(true);
+  };
+
+  const logout = () => {
+    setUser(null);
+    setIsAuthenticated(false);
+  };
 
   useEffect(() => {
-    // Placeholder effect: simulate a logged-in user or null until MongoDB is implemented
-    const simulatedUser: ExtendedUser | null = {
-      uid: 'dummy-uid',
-      email: 'dummy@example.com',
-      firstName: 'Dummy',
-      lastName: 'User',
-      category: 'test',
-      bio: 'This is a dummy user.',
-      role: 'user',
-    };
-    setUser(simulatedUser);
-
-    // Cleanup function if needed
-    return () => {
-      setUser(null);
-    };
+    // Check for existing authentication state
+    // For now, we'll start with no user (unauthenticated state)
+    // In a real app, you would check AsyncStorage or your auth service here
+    console.log('AuthContext initialized - user not authenticated');
+    setUser(null);
+    setIsAuthenticated(false);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, setUser }}>
+    <AuthContext.Provider value={{ user, setUser, isAuthenticated, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

@@ -7,6 +7,8 @@ import { Button } from '@/components/Button';
 import useThemeColors from '@/app/contexts/ThemeColors';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { registerUser } from '@/services/auth/registerUser';
+import { useBusinessMode } from '../../global-contexts/BusinesModeContext';
+import { useAuth } from '../../global-contexts/AuthContext';
 
 export default function SignupScreen() {
   const insets = useSafeAreaInsets();
@@ -26,6 +28,10 @@ export default function SignupScreen() {
   // Role selection state
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [roleError, setRoleError] = useState(false);
+
+  // Context hooks
+  const { setIsBusinessMode } = useBusinessMode();
+  const { login } = useAuth();
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -128,8 +134,27 @@ export default function SignupScreen() {
           role: selectedRole === 'creator' ? 'creator' : 'business',
         });
 
+        // Set business mode based on role
+        if (selectedRole === 'creator') {
+          setIsBusinessMode(true);
+        } else {
+          setIsBusinessMode(false);
+        }
+
+        // Create user object and login
+        const userData = {
+          uid: 'user-' + Date.now(),
+          email: email,
+          firstName: firstName,
+          lastName: lastName,
+          role: selectedRole as 'creator' | 'business',
+        };
+        
+        login(userData);
+
         setIsLoading(false);
 
+        // Navigate to onboarding based on role
         if (selectedRole === 'creator') {
           router.replace('./onboarding-start');
         } else {

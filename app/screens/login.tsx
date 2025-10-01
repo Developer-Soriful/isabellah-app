@@ -6,7 +6,7 @@ import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useThemeColors from '@/app/contexts/ThemeColors';
-import { useBusinessMode } from '../../global-contexts/BusinesModeContext';
+// No longer need BusinessModeContext since we have separate layouts
 import { useAuth } from '../../global-contexts/AuthContext';
 
 export default function LoginScreen() {
@@ -18,7 +18,7 @@ export default function LoginScreen() {
   const [passwordError, setPasswordError] = useState('');
   const [loginError, setLoginError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { setIsBusinessMode } = useBusinessMode();
+  // No longer need business mode since we have separate layouts
   const { login } = useAuth();
 
   const validateEmail = (email: string) => {
@@ -60,12 +60,10 @@ export default function LoginScreen() {
         // Determine user role based on email or other logic
         const userRole = email.toLowerCase().includes('creator') ? 'creator' : 'business';
         
-        // Set business mode based on role
-        if (userRole === 'creator') {
-          setIsBusinessMode(true);
-        } else {
-          setIsBusinessMode(false);
-        }
+        console.log('Login - Email:', email);
+        console.log('Login - Determined role:', userRole);
+        
+        // No need to set business mode since we have separate layouts
         
         // Create user object and login
         const userData = {
@@ -78,11 +76,12 @@ export default function LoginScreen() {
         
         login(userData);
         
-        // Navigate to appropriate tab based on role
+        // Navigate to appropriate layout based on role (NOW CORRECTLY NAMED)
+        console.log('Login - Navigating to:', userRole === 'creator' ? 'creator layout' : 'business layout');
         if (userRole === 'creator') {
-          router.replace('/(drawer)/(tabs)/dashboard');
+          router.replace('/(creator-drawer)/(creator-tabs)');
         } else {
-          router.replace('/(drawer)/(tabs)');
+          router.replace('/(business-drawer)/(business-tabs)');
         }
       } catch (error: any) {
         setLoginError('Inloggningen misslyckades. Vänligen försök igen.');

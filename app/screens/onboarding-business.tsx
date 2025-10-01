@@ -28,11 +28,11 @@ const OnboardingBusiness = () => {
     elevation: 2,
   };
 
-  const { isBusinessMode, toggleMode } = useBusinessMode();
+  const { isBusinessMode } = useBusinessMode();
 
   const handleComplete = () => {
-    // Navigate to business dashboard after completing onboarding
-    router.replace('/(drawer)/(tabs)/dashboard');
+    // Navigate to business layout after completing business onboarding (NOW CORRECTLY NAMED)
+    router.replace('/(business-drawer)/(business-tabs)');
   };
 
   return (

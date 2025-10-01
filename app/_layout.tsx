@@ -13,16 +13,29 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 function ThemedLayout() {
   const { ThemedStatusBar, screenOptions } = useThemedNavigation();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
   console.log('ThemedLayout - isAuthenticated:', isAuthenticated);
+  console.log('ThemedLayout - user role:', user?.role);
+  console.log('ThemedLayout - user data:', user);
 
   return (
     <>
       <ThemedStatusBar />
       <Stack screenOptions={screenOptions}>
         {isAuthenticated ? (
-          <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+          <>
+            {/* Business Layout */}
+            <Stack.Screen 
+              name="(business-drawer)" 
+              options={{ headerShown: false }}
+            />
+            {/* Creator Layout */}
+            <Stack.Screen 
+              name="(creator-drawer)" 
+              options={{ headerShown: false }}
+            />
+          </>
         ) : (
           <>
             <Stack.Screen name="screens/welcome" options={{ headerShown: false }} />

@@ -522,11 +522,11 @@ export default function OnboardingScreen() {
     }
   };
 
-  const { isBusinessMode, toggleMode } = useBusinessMode();
+  const { isBusinessMode } = useBusinessMode();
 
   const handleComplete = () => {
-    // Navigate to creator tabs after completing onboarding
-    router.replace('/(drawer)/(tabs)');
+    // Navigate to creator layout after completing creator onboarding (NOW CORRECTLY NAMED)
+    router.replace('/(creator-drawer)/(creator-tabs)');
   };
 
   return (

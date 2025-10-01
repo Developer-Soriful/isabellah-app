@@ -7,7 +7,6 @@ import ListLink from '@/components/ListLink';
 import AnimatedView from '@/components/AnimatedView';
 import ThemedScroller from '@/components/ThemeScroller';
 import { Link } from 'expo-router';
-import BusinessSwitch from '@/components/BusinessSwitch';
 import React from 'react';
 import { useAuth } from '@/contexts/global/AuthContext';
 
@@ -59,7 +58,6 @@ export default function ProfileScreen() {
                     )}
 
                 </ThemedScroller>
-                <BusinessSwitch />
 
             </View>
         </View>

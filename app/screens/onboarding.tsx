@@ -525,8 +525,8 @@ export default function OnboardingScreen() {
   const { isBusinessMode } = useBusinessMode();
 
   const handleComplete = () => {
-    // Navigate to creator layout after completing creator onboarding (NOW CORRECTLY NAMED)
-    router.replace('/(creator-drawer)/(creator-tabs)');
+    // Navigate directly to creator home (dashboard) after onboarding
+    router.replace('/(creator-drawer)/(creator-tabs)/dashboard');
   };
 
   return (

@@ -29,6 +29,9 @@ interface OnboardingData {
   profession: string; // 'ugc' | 'influencer' | 'both' | ''
   profileImage?: string;
   coverImage?: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
   // location removed
   bio?: string;
   categories?: string[];
@@ -338,6 +341,34 @@ const ProfileDetailsStep: React.FC<StepProps> = ({ data, updateData }) => {
 
       {/* Location section removed */}
 
+      <Section title="Personlig information" titleSize="md" padding="sm">
+        <View className="flex-row gap-4">
+          <Input
+            variant="classic"
+            containerClassName="flex-1"
+            placeholder="Förnamn"
+            value={data.firstName || ''}
+            onChangeText={(text) => updateData({ firstName: text })}
+          />
+          <Input
+            variant="classic"
+            containerClassName="flex-1"
+            placeholder="Efternamn"
+            value={data.lastName || ''}
+            onChangeText={(text) => updateData({ lastName: text })}
+          />
+        </View>
+        <Input
+          variant="classic"
+          containerClassName="mt-4"
+          placeholder="E-postadress"
+          value={data.email || ''}
+          onChangeText={(text) => updateData({ email: text })}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
+      </Section>
+
       <Section title="Om mig" titleSize="md" padding="sm">
         <Input
           variant="classic"
@@ -506,6 +537,9 @@ export default function OnboardingScreen() {
     profession: '',
     profileImage: '',
     coverImage: '',
+    firstName: '',
+    lastName: '',
+    email: '',
     bio: '',
     categories: [],
     platforms: [],
@@ -524,7 +558,22 @@ export default function OnboardingScreen() {
 
   const { isBusinessMode } = useBusinessMode();
 
+  const { setUser, user } = useAuth();
+
   const handleComplete = () => {
+    // Save onboarding data to user context
+    setUser({
+      uid: 'temp-uid', // In real app, this would come from auth service
+      email: data.email || user?.email || '',
+      firstName: data.firstName || user?.firstName || '',
+      lastName: data.lastName || user?.lastName || '',
+      profileImage: data.profileImage,
+      coverImage: data.coverImage,
+      bio: data.bio,
+      role: 'creator',
+      category: data.categories?.[0] || '',
+    });
+    
     // Navigate directly to creator home (dashboard) after onboarding
     router.replace('/(creator-drawer)/(creator-tabs)/dashboard');
   };

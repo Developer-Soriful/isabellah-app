@@ -21,17 +21,44 @@ export default function ProfileScreen() {
 
                 <ThemedScroller>
 
-                    <View className="flex-col  items-center justify-center mb-10">
-                        <AnimatedView className="" animation='scaleIn' duration={1000}>
-                            <Avatar src={require('@/assets/img/thomino.jpg')} size="xxl" />
-                        </AnimatedView>
-                        <View className="flex-1 mt-4 items-center justify-center">
-                            <ThemedText className="text-2xl font-bold">{user?.firstName} {user?.lastName}</ThemedText>
-                            <View className='flex flex-row items-center'>
-                                <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext ml-2'>{user?.email}</ThemedText>
+                    <View className="mb-10">
+                        {/* Cover Photo */}
+                        <View className="relative h-32 w-full overflow-hidden rounded-t-2xl">
+                            <ImageBackground 
+                                source={user?.coverImage ? { uri: user.coverImage } : require('@/assets/img/banner-2.jpg')}
+                                className="h-full w-full"
+                                resizeMode="cover"
+                            >
+                                <View className="absolute inset-0 bg-black/20" />
+                            </ImageBackground>
+                        </View>
+                        
+                        {/* Profile Section */}
+                        <View className="relative -mt-16 items-center px-6 pb-6">
+                            <AnimatedView className="relative" animation='scaleIn' duration={1000}>
+                                <Avatar 
+                                    src={user?.profileImage ? { uri: user.profileImage } : require('@/assets/img/thomino.jpg')} 
+                                    size="xxl" 
+                                />
+                            </AnimatedView>
+                            
+                            {/* Business Badge */}
+                            <View className="mt-3 bg-blue-600 px-4 py-2 rounded-full shadow-lg border border-blue-400">
+                                <ThemedText className="text-white text-sm font-bold">🏢 Business</ThemedText>
+                            </View>
+                            
+                            <View className="mt-4 items-center">
+                                <ThemedText className="text-2xl font-bold text-center">
+                                    {user?.businessName || `${user?.firstName || 'Namn'} ${user?.lastName || 'Saknas'}`}
+                                </ThemedText>
+                                
+                                <View className='flex flex-row items-center mt-2'>
+                                    <ThemedText className='text-sm text-light-subtext dark:text-dark-subtext'>
+                                        {user?.email || 'email@example.com'}
+                                    </ThemedText>
+                                </View>
                             </View>
                         </View>
-
                     </View>
                     
                     {/* PROFILE FOR CREATOR AND PROFILE FOR BUSINESS */}
@@ -48,7 +75,7 @@ export default function ProfileScreen() {
                         
                     ) :  (
                         <AnimatedView className='' animation='scaleIn'>
-                            <BecomeProvider />
+                            {/* <BecomeProvider /> */}
                             <View className='gap-1 px-4'>
                                 <ListLink showChevron title="Ändra profil" description="Profilbild, email, lösenord" icon="Edit2" href="/screens/edit-profile" />
                                 <ListLink showChevron title="Mina samarbeten" description="Se alla mina samarbeten" icon="Calendar" href="/(business-drawer)/(business-tabs)/orders" />

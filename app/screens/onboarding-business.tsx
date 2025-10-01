@@ -3,6 +3,7 @@ import { View, TextInput, Text } from 'react-native';
 import MultiStep, { Step } from '@/components/MultiStep';
 import { useRouter } from 'expo-router';
 import { useBusinessMode } from '@/contexts/global/BusinesModeContext';
+import { useAuth } from '@/contexts/global/AuthContext';
 
 const OnboardingBusiness = () => {
   const [companyName, setCompanyName] = useState('');
@@ -11,6 +12,9 @@ const OnboardingBusiness = () => {
   const [phone, setPhone] = useState('');
   const [interests, setInterests] = useState('');
   const [category, setCategory] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
   const router = useRouter();
 
   const inputStyle = {
@@ -29,9 +33,21 @@ const OnboardingBusiness = () => {
   };
 
   const { isBusinessMode } = useBusinessMode();
+  const { setUser, user } = useAuth();
 
   const handleComplete = () => {
-    // Navigate to business layout after completing business onboarding (NOW CORRECTLY NAMED)
+    // Save business onboarding data to user context
+    setUser({
+      uid: 'temp-uid', // In real app, this would come from auth service
+      email: email || user?.email || '',
+      firstName: firstName || user?.firstName || '',
+      lastName: lastName || user?.lastName || '',
+      businessName: companyName,
+      role: 'business',
+      category: category,
+    });
+    
+    // Navigate to business layout after completing business onboarding
     router.replace('/(business-drawer)/(business-tabs)');
   };
 
@@ -83,6 +99,36 @@ const OnboardingBusiness = () => {
             keyboardType="phone-pad"
             style={inputStyle}
             placeholderTextColor="#9CA3AF"
+          />
+        </View>
+      </Step>
+      <Step title="Personlig information">
+        <View style={{ padding: 20, justifyContent: 'center', flex: 1 }}>
+          <Text>Förnamn</Text>
+          <TextInput
+            placeholder="Ditt förnamn"
+            value={firstName}
+            onChangeText={setFirstName}
+            style={inputStyle}
+            placeholderTextColor="#9CA3AF"
+          />
+          <Text style={{ marginTop: 20 }}>Efternamn</Text>
+          <TextInput
+            placeholder="Ditt efternamn"
+            value={lastName}
+            onChangeText={setLastName}
+            style={inputStyle}
+            placeholderTextColor="#9CA3AF"
+          />
+          <Text style={{ marginTop: 20 }}>E-postadress</Text>
+          <TextInput
+            placeholder="din@email.com"
+            value={email}
+            onChangeText={setEmail}
+            style={inputStyle}
+            placeholderTextColor="#9CA3AF"
+            keyboardType="email-address"
+            autoCapitalize="none"
           />
         </View>
       </Step>

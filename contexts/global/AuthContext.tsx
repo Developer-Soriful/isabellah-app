@@ -8,6 +8,9 @@ interface ExtendedUser {
   category?: string;
   bio?: string;
   role?: 'creator' | 'business';
+  profileImage?: string;
+  coverImage?: string;
+  businessName?: string;
   // Add more field when needed
 }
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Pressable, ViewStyle } from 'react-native';
-import { cn } from '@/lib/utils';
+import { cn } from '@/utils/utils';
 import ThemedText from '../ThemedText';
 
 interface FormTabProps {

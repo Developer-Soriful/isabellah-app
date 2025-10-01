@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ActionSheet, { ActionSheetRef, FlatList } from 'react-native-actions-sheet';
 import Icon from '@/components/Icon';
 import { useNavigation } from '@react-navigation/native';
-import useThemeColors from '@/app/contexts/ThemeColors';
+import useThemeColors from '@/contexts/ThemeColors';
 
 import Input from '@/components/forms/Input';
 import Select from '@/components/forms/Select';

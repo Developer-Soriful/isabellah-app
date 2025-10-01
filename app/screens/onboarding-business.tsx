@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, TextInput, Text } from 'react-native';
 import MultiStep, { Step } from '@/components/MultiStep';
 import { useRouter } from 'expo-router';
-import { useBusinessMode } from '@/global-contexts/BusinesModeContext';
+import { useBusinessMode } from '@/contexts/global/BusinesModeContext';
 
 const OnboardingBusiness = () => {
   const [companyName, setCompanyName] = useState('');

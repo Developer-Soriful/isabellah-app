@@ -9,7 +9,7 @@ import { Chip } from '@/components/Chip';
 import Section from '@/components/layout/Section';
 import FloatingButton from '@/components/FloatingButton';
 // Removed Firestore imports; will use placeholder fetch instead.
-import { useAuth } from '../../../global-contexts/AuthContext';
+import { useAuth } from '../../../contexts/global/AuthContext';
 
 // Sample service data using existing images
 /*

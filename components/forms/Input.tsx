@@ -3,7 +3,7 @@ import { View, TextInput as RNTextInput, Animated, Pressable, TextInputProps } f
 // Remove deprecated styled import; nativewind v4 supports className directly
 import Icon, { IconName } from '../Icon';
 import ThemedText from '../ThemedText';
-import useThemeColors from '@/app/contexts/ThemeColors';
+import useThemeColors from '@/contexts/ThemeColors';
 
 export type InputVariant = 'animated' | 'classic' | 'underlined';
 

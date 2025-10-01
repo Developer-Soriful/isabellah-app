@@ -3,7 +3,7 @@ import { View, Text, TextInput } from 'react-native';
 import { Stack } from 'expo-router';
 import AnimatedFab from '@/components/AnimatedFab';
 import Icon from '@/components/Icon';
-import useThemeColors from '../contexts/ThemeColors';
+import useThemeColors from '@/contexts/ThemeColors';
 import ThemedText from '@/components/ThemedText';
 import Input from '@/components/forms/Input';
 import { Button } from '@/components/Button';

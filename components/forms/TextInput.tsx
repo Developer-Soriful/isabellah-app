@@ -4,7 +4,7 @@ import { View, TextInput as RNTextInput, Animated, Pressable, TextInputProps } f
 import Icon from '../Icon';
 
 import ThemedText from '../ThemedText';
-import useThemeColors from '@/app/contexts/ThemeColors';
+import useThemeColors from '@/contexts/ThemeColors';
 
 import type { IconName } from '../Icon';
 

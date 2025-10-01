@@ -5,9 +5,9 @@ import Input from '@/components/forms/Input';
 import ThemedText from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useThemeColors from '@/app/contexts/ThemeColors';
+import useThemeColors from '@/contexts/ThemeColors';
 // No longer need BusinessModeContext since we have separate layouts
-import { useAuth } from '../../global-contexts/AuthContext';
+import { useAuth } from '../../contexts/global/AuthContext';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();

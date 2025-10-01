@@ -16,14 +16,14 @@ import ThemedText from '@/components/ThemedText';
 import { Chip } from '@/components/Chip';
 import Icon, { IconName } from '@/components/Icon';
 import { Button } from '@/components/Button';
-import useThemeColors from '@/app/contexts/ThemeColors';
-import { useAuth } from '@/global-contexts/AuthContext';
+import useThemeColors from '@/contexts/ThemeColors';
+import { useAuth } from '@/contexts/global/AuthContext';
 import Input from '@/components/forms/Input';
 import Section from '@/components/layout/Section';
 import * as ImagePicker from 'expo-image-picker';
 import ShowRating from '@/components/ShowRating';
 import { contentTypes, categories, platforms } from '@/constants/metaOptions';
-import { useBusinessMode } from '@/global-contexts/BusinesModeContext';
+import { useBusinessMode } from '@/contexts/global/BusinesModeContext';
 
 interface OnboardingData {
   profession: string; // 'ugc' | 'influencer' | 'both' | ''

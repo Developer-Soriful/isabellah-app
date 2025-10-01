@@ -4,7 +4,7 @@ import { LineChart, BarChart } from 'react-native-chart-kit';
 import CustomCard from '@/components/CustomCard';
 import ThemedText from '@/components/ThemedText';
 import Icon from '@/components/Icon';
-import useThemeColors from '@/app/contexts/ThemeColors';
+import useThemeColors from '@/contexts/ThemeColors';
 import ThemedScroller from '@/components/ThemeScroller';
 import Header from '@/components/Header';
 import Section from '@/components/layout/Section';

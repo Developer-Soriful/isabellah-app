@@ -22,7 +22,7 @@ import { Link } from 'expo-router';
 import Avatar from '@/components/Avatar';
 import ShowRating from '@/components/ShowRating';
 import DrawerButton from '@/components/DrawerButton';
-import useCollapsibleHeader from '@/app/hooks/useCollapsibleHeader';
+import useCollapsibleHeader from '@/hooks/useCollapsibleHeader';
 import AnimatedView from '@/components/AnimatedView';
 import { shadowPresets } from '@/utils/useShadow';
 

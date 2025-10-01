@@ -5,9 +5,9 @@ import { KeyboardAvoidingView, Platform } from 'react-native';
 import Icon, { IconName } from './Icon';
 import Input from './forms/Input';
 import ThemedText from './ThemedText';
-import useThemeColors from '@/app/contexts/ThemeColors';
+import useThemeColors from '@/contexts/ThemeColors';
 import { Button } from './Button';
-import { useAuth } from '@/global-contexts/AuthContext';
+import { useAuth } from '@/contexts/global/AuthContext';
 
 interface ServiceVariantCreatorProps {
     value: {

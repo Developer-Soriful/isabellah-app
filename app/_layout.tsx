@@ -1,12 +1,12 @@
 import './global.css';
 import React from 'react';
 import { Stack } from 'expo-router';
-import { ThemeProvider } from './contexts/ThemeContext';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import useThemedNavigation from './hooks/useThemedNavigation';
+import useThemedNavigation from '@/hooks/useThemedNavigation';
 import { Platform } from 'react-native';
-import { BusinessModeProvider } from '../global-contexts/BusinesModeContext';
-import { AuthProvider, useAuth } from '../global-contexts/AuthContext';
+import { BusinessModeProvider } from '@/contexts/global/BusinesModeContext';
+import { AuthProvider, useAuth } from '@/contexts/global/AuthContext';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // nativewind v4 no longer requires manual output configuration

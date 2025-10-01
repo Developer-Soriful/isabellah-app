@@ -14,7 +14,7 @@ import Favorite from '@/components/Favorite';
 import ShowRating from '@/components/ShowRating';
 import Avatar from '@/components/Avatar';
 import Divider from '@/components/layout/Divider';
-import { useAuth } from '../../global-contexts/AuthContext';
+import { useAuth } from '../../contexts/global/AuthContext';
 import { categories as allCategories } from '@/constants/metaOptions';
 
 export default function UserProfileScreen() {

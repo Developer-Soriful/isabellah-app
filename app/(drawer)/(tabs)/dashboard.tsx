@@ -1,4 +1,4 @@
-import { useAuth } from '@/global-contexts/AuthContext';
+import { useAuth } from '@/contexts/global/AuthContext';
 import Header, { HeaderIcon } from '@/components/Header';
 import ThemeScroller from '@/components/ThemeScroller';
 import React from 'react';

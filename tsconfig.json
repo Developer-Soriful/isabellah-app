@@ -28,6 +28,6 @@
     "nativewind-env.d.ts"
   ],
   "exclude": [
-    "archive/**"
+    "(archive)/**"
   ]
 }

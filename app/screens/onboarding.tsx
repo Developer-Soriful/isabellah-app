@@ -556,8 +556,6 @@ export default function OnboardingScreen() {
     }
   };
 
-  const { isBusinessMode } = useBusinessMode();
-
   const { setUser, user } = useAuth();
 
   const handleComplete = () => {
@@ -573,9 +571,10 @@ export default function OnboardingScreen() {
       role: 'creator',
       category: data.categories?.[0] || '',
     });
-    
+
     // Navigate directly to creator home (dashboard) after onboarding
-    router.replace('/(creator-drawer)/(creator-tabs)/dashboard');
+    // router.replace('/(creator-drawer)/(creator-tabs)/dashboard');
+    router.replace('/screens/notification-permission');
   };
 
   return (

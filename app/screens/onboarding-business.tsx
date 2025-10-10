@@ -32,7 +32,6 @@ const OnboardingBusiness = () => {
     elevation: 2,
   };
 
-  const { isBusinessMode } = useBusinessMode();
   const { setUser, user } = useAuth();
 
   const handleComplete = () => {
@@ -46,9 +45,10 @@ const OnboardingBusiness = () => {
       role: 'business',
       category: category,
     });
-    
+
     // Navigate to business layout after completing business onboarding
-    router.replace('/(business-drawer)/(business-tabs)');
+    // router.replace('/(business-drawer)/(business-tabs)');
+    router.replace('/screens/notification-permission');
   };
 
   return (

@@ -15,77 +15,77 @@ import Fontisto from '@expo/vector-icons/Fontisto';
 import ShowRating from '@/components/ShowRating';
 
 // Mock data for UI display
-const PACKAGE_OPTIONS = [
-  {
-    id: 'basic',
-    name: 'Basic Logo Package',
-    price: '$99',
-    deliveryTime: '3 days',
-    icon: 'Pen',
-    revisions: '2 revisions',
-    features: ['2 initial concepts', 'High resolution files', 'Logo transparency'],
-  },
-  {
-    id: 'standard',
-    name: 'Standard Logo Package',
-    price: '$199',
-    icon: 'Star',
-    deliveryTime: '5 days',
-    revisions: '5 revisions',
-    features: [
-      '4 initial concepts',
-      'High resolution files',
-      'Logo transparency',
-      'Source files',
-      'Social media kit',
-    ],
-  },
-  {
-    id: 'premium',
-    name: 'Premium Logo Package',
-    price: '$349',
-    icon: 'Gem',
-    deliveryTime: '7 days',
-    revisions: 'Unlimited revisions',
-    features: [
-      '6 initial concepts',
-      'High resolution files',
-      'Logo transparency',
-      'Source files',
-      'Social media kit',
-      'Brand guidelines',
-      'Stationery design',
-    ],
-  },
-];
+// const PACKAGE_OPTIONS = [
+//   {
+//     id: 'basic',
+//     name: 'Basic Logo Package',
+//     price: '$99',
+//     deliveryTime: '3 days',
+//     icon: 'Pen',
+//     revisions: '2 revisions',
+//     features: ['2 initial concepts', 'High resolution files', 'Logo transparency'],
+//   },
+//   {
+//     id: 'standard',
+//     name: 'Standard Logo Package',
+//     price: '$199',
+//     icon: 'Star',
+//     deliveryTime: '5 days',
+//     revisions: '5 revisions',
+//     features: [
+//       '4 initial concepts',
+//       'High resolution files',
+//       'Logo transparency',
+//       'Source files',
+//       'Social media kit',
+//     ],
+//   },
+//   {
+//     id: 'premium',
+//     name: 'Premium Logo Package',
+//     price: '$349',
+//     icon: 'Gem',
+//     deliveryTime: '7 days',
+//     revisions: 'Unlimited revisions',
+//     features: [
+//       '6 initial concepts',
+//       'High resolution files',
+//       'Logo transparency',
+//       'Source files',
+//       'Social media kit',
+//       'Brand guidelines',
+//       'Stationery design',
+//     ],
+//   },
+// ];
 
 // Step 1
-const ProjectDetailsStep = () => {
-  const [selectedPackage, setSelectedPackage] = useState('standard');
+// const ProjectDetailsStep = () => {
+//   const [selectedPackage, setSelectedPackage] = useState('standard');
 
-  return (
-    <ScrollView className="flex-1 p-4">
-      <Section
-        title="Logo Design Package"
-        titleSize="2xl"
-        subtitle="Choose your package"
-        className="mb-8 mt-4"
-      />
+//   return (
+//     <ScrollView className="flex-1 p-4">
+//       <Section
+//         title="Logo Design Package"
+//         titleSize="2xl"
+//         subtitle="Choose your package"
+//         className="mb-8 mt-4"
+//       />
 
-      {PACKAGE_OPTIONS.map((pkg) => (
-        <Selectable
-          key={pkg.id}
-          title={pkg.name}
-          description={`${pkg.price} • ${pkg.deliveryTime} • ${pkg.revisions}`}
-          icon={pkg.icon as IconName}
-          selected={selectedPackage === pkg.id}
-          onPress={() => setSelectedPackage(pkg.id)}
-          containerClassName="mb-4"
-        />
-      ))}
-    </ScrollView>
-  );
-};
+//       {PACKAGE_OPTIONS.map((pkg) => (
+//         <Selectable
+//           key={pkg.id}
+//           title={pkg.name}
+//           description={`${pkg.price} • ${pkg.deliveryTime} • ${pkg.revisions}`}
+//           icon={pkg.icon as IconName}
+//           selected={selectedPackage === pkg.id}
+//           onPress={() => setSelectedPackage(pkg.id)}
+//           containerClassName="mb-4"
+//         />
+//       ))}
+//     </ScrollView>
+//   );
+// };
 
 // step 2
 const PaymentStep = () => {
@@ -172,9 +172,10 @@ const ReviewStep = () => (
         </View>
       </View>
     </View>
+
     {/* Service Package */}
     <View className="px-global">
-      <View className="rounded-lg bg-light-secondary p-global dark:bg-dark-secondary">
+      {/* <View className="rounded-lg bg-light-secondary p-global dark:bg-dark-secondary">
         <View className="mb-2 flex-row">
           <View className="flex-1">
             <View className="flex-row items-center justify-between">
@@ -191,7 +192,7 @@ const ReviewStep = () => (
             <ThemedText className="mt-2 font-bold">$199.00</ThemedText>
           </View>
         </View>
-      </View>
+      </View> */}
 
       {/* Project Requirements */}
       <View className="mt-4 rounded-lg bg-light-secondary p-global dark:bg-dark-secondary">
@@ -250,7 +251,7 @@ const ReviewStep = () => (
         <View className="rounded-lg">
           <View className="mb-2 flex-row justify-between">
             <ThemedText>Service Package</ThemedText>
-            <ThemedText>$199.00</ThemedText>
+            <ThemedText>$999.00</ThemedText>
           </View>
           <View className="mb-2 flex-row justify-between">
             <ThemedText>Platform Fee</ThemedText>
@@ -259,7 +260,7 @@ const ReviewStep = () => (
           <View className="my-4 h-[1px] bg-light-secondary dark:bg-dark-secondary" />
           <View className="mb-10 flex-row justify-between">
             <ThemedText className="text-lg font-bold">Total</ThemedText>
-            <ThemedText className="text-lg font-bold">$218.90</ThemedText>
+            <ThemedText className="text-lg font-bold">$1018.90</ThemedText>
           </View>
         </View>
       </View>
@@ -282,9 +283,9 @@ const CheckoutScreen = () => {
           setCurrentStep(nextStep);
           return true;
         }}>
-        <Step title="Project Details">
+        {/* <Step title="Project Details">
           <ProjectDetailsStep />
-        </Step>
+        </Step> */}
 
         <Step title="Payment">
           <PaymentStep />

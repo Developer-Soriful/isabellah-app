@@ -9,8 +9,6 @@ import { BusinessModeProvider } from '@/contexts/global/BusinesModeContext';
 import { AuthProvider, useAuth } from '@/contexts/global/AuthContext';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-// nativewind v4 no longer requires manual output configuration
-
 function ThemedLayout() {
   const { ThemedStatusBar, screenOptions } = useThemedNavigation();
   const { isAuthenticated, user } = useAuth();
@@ -26,15 +24,9 @@ function ThemedLayout() {
         {isAuthenticated ? (
           <>
             {/* Business Layout */}
-            <Stack.Screen 
-              name="(business-drawer)" 
-              options={{ headerShown: false }}
-            />
+            <Stack.Screen name="(business-drawer)" options={{ headerShown: false }} />
             {/* Creator Layout */}
-            <Stack.Screen 
-              name="(creator-drawer)" 
-              options={{ headerShown: false }}
-            />
+            <Stack.Screen name="(creator-drawer)" options={{ headerShown: false }} />
           </>
         ) : (
           <>

@@ -38,12 +38,12 @@ export default function ProfileScreen() {
             icon="HelpCircle"
             href="/screens/help"
           />
-          <ListLink
+          {/* <ListLink
             title="Logga ut"
             description="Logga ut från ditt konto"
             icon="LogOut"
             href="/screens/logout"
-          />
+          /> */}
         </View>
       </ThemedScroller>
     </AnimatedView>

@@ -95,6 +95,19 @@ export default function ProfileScreen() {
                 icon="CreditCard"
                 href="/screens/profile/payments"
               />
+              <ListLink
+                title="Hjälp"
+                description="Kontakta support"
+                icon="HelpCircle"
+                href="/screens/help"
+              />
+              <ListLink
+                showChevron
+                title="Logga ut"
+                description="Logga ut från ditt konto"
+                icon="LogOut"
+                href="/screens/profile/payments"
+              />
             </View>
           </Section>
         </ThemedScroller>

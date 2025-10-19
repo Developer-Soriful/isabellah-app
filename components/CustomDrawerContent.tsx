@@ -21,11 +21,11 @@ export default function CustomDrawerContent() {
 
       <View className="mb-6 mt-10 flex-col border-b border-light-secondary pb-6 dark:border-dark-secondary">
         <NavItem href="/(drawer)/(tabs)/profile" icon="User" label="Profil" />
-        <NavItem href="/screens/onboarding-start" icon="Lightbulb" label="Kom igång" />
+        {/* <NavItem href="/screens/onboarding-start" icon="Lightbulb" label="Kom igång" /> */}
         <NavItem href="/screens/welcome-new" icon="Package" label="Välkommen" />
         <NavItem href="/screens/notification-permission" icon="ShieldCheck" label="Behörigheter" />
-        <NavItem href="/screens/chat/list" icon="MessageCircle" label="Chatt" />
-        <NavItem href="/screens/login" icon="ArrowLeft" label="Logga ut" />
+        {/* <NavItem href="/screens/chat/list" icon="MessageCircle" label="Chatt" /> */}
+        {/* <NavItem href="/screens/login" icon="ArrowLeft" label="Logga ut" /> */}
       </View>
       <View className="flex-row items-center justify-between">
         <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext">

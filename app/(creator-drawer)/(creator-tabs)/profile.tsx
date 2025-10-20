@@ -11,70 +11,83 @@ import Card from '@/components/Card';
 import { Link } from 'expo-router';
 import React from 'react';
 import { useAuth } from '@/contexts/global/AuthContext';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default function ProfileScreen() {
   const { user } = useAuth();
   return (
     <View className="flex-1 bg-light-primary dark:bg-dark-primary">
       <Header
-      //  rightComponents={[<HeaderIcon icon="Settings" href="/screens/settings" />]}
+        leftComponent={[
+          <ThemedText className="mb-8 mt-4 font-outfit-bold text-2xl">
+            Multia<Text className="text-highlight">.</Text>
+          </ThemedText>,
+        ]}
+        //  rightComponents={[<HeaderIcon icon="Settings" href="/screens/settings" />]}
       />
+
       <View className="flex-1 bg-light-primary dark:bg-dark-primary">
         <ThemedScroller>
           {/* Profile Header Card */}
           <Section padding="none" className="px-4">
-            <View className="overflow-hidden rounded-xl bg-light-secondary shadow-md shadow-black/10 dark:bg-dark-secondary">
-              {/* Cover Photo */}
-              <View className="relative h-40 w-full">
-                <ImageBackground
-                  source={
-                    user?.coverImage
-                      ? { uri: user.coverImage }
-                      : require('@/assets/img/banner-2.jpg')
+            {/* Profile Info */}
+            <View className="flex-row-reverse items-center justify-between">
+              {/* profile image */}
+              <AnimatedView className="relative" animation="scaleIn" duration={1000}>
+                <Avatar
+                  src={
+                    user?.profileImage
+                      ? { uri: user.profileImage }
+                      : require('@/assets/img/user-3.jpg')
                   }
-                  className="h-full w-full"
-                  resizeMode="cover">
-                  <View className="absolute inset-0 bg-black/20" />
-                </ImageBackground>
-              </View>
+                  size="xxl"
+                />
+              </AnimatedView>
 
-              {/* Profile Info */}
-              <View className="relative -mt-20 items-center px-6 pb-6">
-                <AnimatedView className="relative" animation="scaleIn" duration={1000}>
-                  <Avatar
-                    src={
-                      user?.profileImage
-                        ? { uri: user.profileImage }
-                        : require('@/assets/img/thomino.jpg')
-                    }
-                    size="xxl"
-                  />
-                </AnimatedView>
-
-                {/* Creator Badge */}
-                <View className="mt-3 rounded-full border border-purple-400 bg-purple-600 px-4 py-2 shadow-lg">
-                  <ThemedText className="text-sm font-bold text-white">✨ Creator</ThemedText>
+              {/* username and email */}
+              <View>
+                <View className="flex-row items-center gap-2">
+                  <ThemedText className="text-2xl font-bold">
+                    {user?.businessName || `${user?.firstName || 'Md'} ${user?.lastName || 'Anik'}`}
+                  </ThemedText>
+                  <ThemedText className="border-hairline rounded-md px-2 text-sm font-bold">
+                    Creator
+                  </ThemedText>
                 </View>
 
-                <View className="mt-4 items-center">
-                  <ThemedText className="text-center text-2xl font-bold">
-                    {user?.firstName || 'Namn'} {user?.lastName || 'Saknas'}
-                  </ThemedText>
+                <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext">
+                  {user?.email || 'amdanikzz@gmail.com'}
+                </ThemedText>
 
-                  <View className="mt-2 flex flex-row items-center">
-                    <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext">
-                      {user?.email || 'email@example.com'}
+                <View className="mt-1 flex-row gap-2">
+                  <View className="border-hairline flex-row items-center gap-1 rounded-sm px-1.5 py-1">
+                    <Ionicons name="logo-tiktok" size={14} color="black" />
+                    <ThemedText className="text-sm font-semibold text-light-subtext dark:text-dark-subtext">
+                      Tiktok
+                    </ThemedText>
+                  </View>
+
+                  <View className="border-hairline flex-row items-center gap-1 rounded-sm px-1.5 py-1">
+                    <Ionicons name="logo-instagram" size={14} color="black" />
+                    <ThemedText className="text-sm font-semibold text-light-subtext dark:text-dark-subtext">
+                      Instagram
                     </ThemedText>
                   </View>
                 </View>
               </View>
             </View>
+
+            <ThemedText className="mt-4 text-sm text-light-subtext dark:text-dark-subtext">
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eaque, sequi. Sapiente
+              quidem nobis, amet nemo earum voluptatem beatae voluptatum? Lorem ipsum dolor sit.
+            </ThemedText>
           </Section>
 
           {/* Profile Menu */}
-          <Section title="Meny" titleSize="lg" padding="md" className="px-4">
-            <View className="rounded-2xl p-2">
+          <Section title="Meny" titleSize="xl" padding="xl" className="px-4">
+            <View>
               <ListLink
+                className="px-2"
                 showChevron
                 title="Ändra profil"
                 description="Profilbild, email, lösenord"
@@ -89,6 +102,7 @@ export default function ProfileScreen() {
                 href="/(business-drawer)/(business-tabs)/orders"
               /> */}
               <ListLink
+                className="px-2"
                 showChevron
                 title="Betalningar"
                 description="Hantera dina betalningar"
@@ -96,12 +110,14 @@ export default function ProfileScreen() {
                 href="/screens/profile/payments"
               />
               <ListLink
+                className="px-2"
                 title="Hjälp"
                 description="Kontakta support"
                 icon="HelpCircle"
                 href="/screens/help"
               />
               <ListLink
+                className="px-2"
                 showChevron
                 title="Logga ut"
                 description="Logga ut från ditt konto"

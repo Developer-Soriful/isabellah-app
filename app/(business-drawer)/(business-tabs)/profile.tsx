@@ -16,7 +16,9 @@ export default function ProfileScreen() {
   const { user } = useAuth();
   return (
     <View className="flex-1 bg-light-primary dark:bg-dark-primary">
-      <Header rightComponents={[<HeaderIcon icon="Settings" href="/screens/settings" />]} />
+      <Header
+      //  rightComponents={[<HeaderIcon icon="Settings" href="/screens/settings" />]}
+      />
 
       <View className="flex-1 bg-light-primary dark:bg-dark-primary">
         <ThemedScroller>
@@ -81,13 +83,13 @@ export default function ProfileScreen() {
                 icon="Edit2"
                 href="/screens/edit-profile"
               />
-              <ListLink
+              {/* <ListLink
                 showChevron
                 title="Mina samarbeten"
                 description="Se alla mina samarbeten"
                 icon="Calendar"
                 href="/(business-drawer)/(business-tabs)/orders"
-              />
+              /> */}
               <ListLink
                 showChevron
                 title="Betalningar"

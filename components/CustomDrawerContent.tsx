@@ -24,6 +24,7 @@ export default function CustomDrawerContent() {
         {/* <NavItem href="/screens/onboarding-start" icon="Lightbulb" label="Kom igång" /> */}
         <NavItem href="/screens/welcome-new" icon="Package" label="Välkommen" />
         <NavItem href="/screens/notification-permission" icon="ShieldCheck" label="Behörigheter" />
+        <NavItem href="/screens/profile/notifications" icon="Bell" label="Aviseringar" />
         {/* <NavItem href="/screens/chat/list" icon="MessageCircle" label="Chatt" /> */}
         {/* <NavItem href="/screens/login" icon="ArrowLeft" label="Logga ut" /> */}
       </View>

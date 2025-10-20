@@ -25,19 +25,19 @@ export default function ProfileScreen() {
 
         <View className="px-4">
           {/* <ListLink title="Betalningar" description="Hantera betalningsmetoder" icon="CreditCard" href="/screens/profile/payments" /> */}
-          <ListLink
+          {/* <ListLink
             title="Aviseringar"
             description="Push- och e-postmeddelanden"
             icon="Bell"
             href="/screens/profile/notifications"
-          />
+          /> */}
           {/*<ListLink title="Valuta" description="USD - Amerikansk dollar" icon="DollarSign" href="/screens/profile/currency" /> */}
-          <ListLink
+          {/* <ListLink
             title="Hjälp"
             description="Kontakta support"
             icon="HelpCircle"
             href="/screens/help"
-          />
+          /> */}
           {/* <ListLink
             title="Logga ut"
             description="Logga ut från ditt konto"

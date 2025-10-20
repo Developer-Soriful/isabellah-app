@@ -19,7 +19,7 @@ export default function ProfileScreen() {
     <View className="flex-1 bg-light-primary dark:bg-dark-primary">
       <Header
         leftComponent={[
-          <ThemedText className="mb-8 mt-4 font-outfit-bold text-2xl">
+          <ThemedText key="title" className="mb-8 mt-4 font-outfit-bold text-2xl">
             Multia<Text className="text-highlight">.</Text>
           </ThemedText>,
         ]}
@@ -47,7 +47,7 @@ export default function ProfileScreen() {
               {/* username and email */}
               <View>
                 <View className="flex-row items-center gap-2">
-                  <ThemedText className="text-2xl font-bold">
+                  <ThemedText className="text-3xl font-bold">
                     {user?.businessName || `${user?.firstName || 'Md'} ${user?.lastName || 'Anik'}`}
                   </ThemedText>
                   <ThemedText className="border-hairline rounded-md px-2 text-sm font-bold">
@@ -55,7 +55,7 @@ export default function ProfileScreen() {
                   </ThemedText>
                 </View>
 
-                <ThemedText className="text-sm text-light-subtext dark:text-dark-subtext">
+                <ThemedText className="text-md my-1.5 text-light-subtext dark:text-dark-subtext">
                   {user?.email || 'amdanikzz@gmail.com'}
                 </ThemedText>
 

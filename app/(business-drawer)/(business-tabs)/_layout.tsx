@@ -53,7 +53,7 @@ export default function BusinessTabsLayout() {
 
         {/* Profile tab - always visible */}
         <TabTrigger name="profile" href="/(business-drawer)/(business-tabs)/profile" asChild>
-          <TabButton avatar={require('@/assets/img/thomino.jpg')} />
+          <TabButton avatar={require('@/assets/img/user-2.jpg')} />
         </TabTrigger>
       </TabList>
     </Tabs>

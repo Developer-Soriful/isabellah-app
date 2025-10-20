@@ -17,12 +17,17 @@ module.exports = {
       },
       colors: {
         // Light theme colors
-        highlight: '#0EA5E9',
+        highlight: '#e6a1aa',
+        "light-nude-pink": "#e6a1aa",
+        "soft-pink": "#F7C8D3",
+        "deep-purple": "#6155a6",
+        "soft-lavender": "#A18CFF",
+
         light: {
           primary: '#ffffff', // White
           secondary: '#F5F5F5', // Light gray
           text: '#000000', // Black
-          subtext: '#64748B'
+          subtext: '#64748B',
         },
         // Dark theme colors
         dark: {

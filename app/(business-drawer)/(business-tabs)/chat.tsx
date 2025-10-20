@@ -24,7 +24,8 @@ const mockChats: ChatUser[] = [
     id: '1',
     name: 'John Doe',
     avatar: 'https://i.pravatar.cc/150?img=1',
-    lastMessage: 'Hey, how are you doing? Just checking in to see if you received the files I sent.',
+    lastMessage:
+      'Hey, how are you doing? Just checking in to see if you received the files I sent.',
     timestamp: '2m ago',
     unread: true,
   },
@@ -72,7 +73,7 @@ const mockChats: ChatUser[] = [
     id: '7',
     name: 'Alex Turner',
     avatar: 'https://i.pravatar.cc/150?img=7',
-    lastMessage: 'Let me know when you\'re available for a quick call.',
+    lastMessage: "Let me know when you're available for a quick call.",
     timestamp: 'Yesterday',
     unread: true,
   },
@@ -92,7 +93,7 @@ export default function ChatListScreen() {
   const [selectedFilter, setSelectedFilter] = useState<FilterType>('all');
 
   // Filter chats based on selection
-  const filteredChats = mockChats.filter(chat => {
+  const filteredChats = mockChats.filter((chat) => {
     if (selectedFilter === 'all') return true;
     if (selectedFilter === 'read') return !chat.unread;
     if (selectedFilter === 'unread') return chat.unread;
@@ -100,38 +101,28 @@ export default function ChatListScreen() {
   });
 
   // Count messages by filter type
-  const unreadCount = mockChats.filter(chat => chat.unread).length;
-  const readCount = mockChats.filter(chat => !chat.unread).length;
+  const unreadCount = mockChats.filter((chat) => chat.unread).length;
+  const readCount = mockChats.filter((chat) => !chat.unread).length;
 
   const renderChatItem = ({ item }: { item: ChatUser }) => (
     <Link href={`/screens/chat/${item.id}`} asChild>
       <TouchableOpacity
-        className={`flex-row items-center p-4 border-b border-light-secondary dark:border-dark-secondary ${item.unread ? '' : ''}`}
-      >
-        <Avatar
-          size="md"
-          src={item.avatar}
-          name={item.name}
-        />
-        <View className="flex-1 ml-3">
-          <View className="flex-row justify-between items-center">
-            <ThemedText className="font-medium text-base">
-              {item.name}
-            </ThemedText>
+        className={`flex-row items-center border-b border-light-secondary p-4 dark:border-dark-secondary ${item.unread ? '' : ''}`}>
+        <Avatar size="md" src={item.avatar} name={item.name} />
+        <View className="ml-3 flex-1">
+          <View className="flex-row items-center justify-between">
+            <ThemedText className="text-base font-medium">{item.name}</ThemedText>
             <ThemedText className="text-xs text-light-subtext dark:text-dark-subtext">
               {item.timestamp}
             </ThemedText>
           </View>
-          <View className="flex-row items-center mt-1">
+          <View className="mt-1 flex-row items-center">
             <ThemedText
               numberOfLines={1}
-              className={`flex-1 text-sm pr-10 ${item.unread ? 'text-black dark:text-white font-medium' : 'text-light-subtext dark:text-dark-subtext'}`}
-            >
+              className={`flex-1 pr-10 text-sm ${item.unread ? 'font-medium text-black dark:text-white' : 'text-light-subtext dark:text-dark-subtext'}`}>
               {item.lastMessage}
             </ThemedText>
-            {item.unread && (
-              <View className="w-2 h-2 rounded-full bg-highlight ml-2" />
-            )}
+            {item.unread && <View className="ml-2 h-2 w-2 rounded-full bg-highlight" />}
           </View>
         </View>
       </TouchableOpacity>
@@ -140,16 +131,11 @@ export default function ChatListScreen() {
 
   return (
     <>
-      <Header
-
-        title="Chat"
-      />
+      <Header title="Chat" />
       <View className="flex-1 bg-light-primary dark:bg-dark-primary">
-
-
-        <AnimatedView animation="scaleIn" className='flex-1'>
+        <AnimatedView animation="scaleIn" className="flex-1">
           <View className="px-4 py-0">
-            <CardScroller className='mb-2' space={5}>
+            <CardScroller className="mb-2" space={5}>
               <Chip
                 label="All"
                 isSelected={selectedFilter === 'all'}
@@ -169,11 +155,7 @@ export default function ChatListScreen() {
           </View>
 
           <FlatList
-            ListHeaderComponent={
-              <>
-
-              </>
-            }
+            ListHeaderComponent={<></>}
             data={filteredChats}
             renderItem={renderChatItem}
             keyExtractor={(item) => item.id}

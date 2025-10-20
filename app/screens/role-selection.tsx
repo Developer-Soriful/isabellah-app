@@ -34,7 +34,7 @@ const RoleSelectionScreen = () => {
         'Secure payments & money-back guarantee',
         'Get projects done quickly',
       ],
-      color: 'bg-blue-500',
+      color: 'bg-soft-lavender',
       gradient: 'from-blue-500 to-blue-600',
     },
     {
@@ -49,7 +49,7 @@ const RoleSelectionScreen = () => {
         'Access to millions of buyers',
         'Build your personal brand',
       ],
-      color: 'bg-purple-500',
+      color: 'bg-light-nude-pink',
       gradient: 'from-purple-500 to-purple-600',
     },
   ];
@@ -109,7 +109,7 @@ const RoleSelectionScreen = () => {
         {isSelected && (
           <View className="absolute right-4 top-4 z-10">
             <View
-              className={`h-6 w-6 rounded-full bg-${role.id === 'buyer' ? 'blue' : 'purple'}-500 items-center justify-center`}>
+              className={`h-6 w-6 rounded-full ${role.id === 'buyer' ? 'bg-soft-lavender' : 'bg-light-nude-pink'} items-center justify-center`}>
               <Ionicons name="checkmark" size={16} color="white" />
             </View>
           </View>
@@ -136,7 +136,7 @@ const RoleSelectionScreen = () => {
               <Ionicons
                 name="checkmark-circle"
                 size={16}
-                color={role.id === 'buyer' ? '#3B82F6' : '#8B5CF6'}
+                color={role.id === 'buyer' ? '#A18CFF' : '#e6a1aa'}
               />
               <Text className="ml-2 flex-1 text-xs text-gray-500 dark:text-gray-400">
                 {benefit}

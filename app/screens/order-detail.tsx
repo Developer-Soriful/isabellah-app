@@ -364,7 +364,7 @@ export default function OrderDetailScreen() {
               {/* Ordered */}
               <View className="mb-1 flex-row">
                 <View className="mr-3 items-center">
-                  <View className="h-8 w-8 items-center justify-center rounded-full bg-green-500">
+                  <View className="bg-light-nude-pink h-8 w-8 items-center justify-center rounded-full">
                     <Icon name="ClipboardCheck" size={16} color="white" />
                   </View>
                   {(order.timeline.accepted ||
@@ -386,7 +386,7 @@ export default function OrderDetailScreen() {
               {order.timeline.accepted && (
                 <View className="mb-1 flex-row">
                   <View className="mr-3 items-center">
-                    <View className="h-8 w-8 items-center justify-center rounded-full bg-blue-500">
+                    <View className="bg-soft-lavender h-8 w-8 items-center justify-center rounded-full">
                       <Icon name="Check" size={16} color="white" />
                     </View>
                     {(order.timeline.inProgress || order.timeline.completed) && (
@@ -406,7 +406,7 @@ export default function OrderDetailScreen() {
               {order.timeline.inProgress && (
                 <View className="mb-1 flex-row">
                   <View className="mr-3 items-center">
-                    <View className="h-8 w-8 items-center justify-center rounded-full bg-blue-500">
+                    <View className="bg-soft-lavender h-8 w-8 items-center justify-center rounded-full">
                       <Icon name="Clock" size={16} color="white" />
                     </View>
                     {order.timeline.completed && (
@@ -426,7 +426,7 @@ export default function OrderDetailScreen() {
               {order.timeline.completed && (
                 <View className="flex-row">
                   <View className="mr-3 items-center">
-                    <View className="h-8 w-8 items-center justify-center rounded-full bg-green-500">
+                    <View className="bg-light-nude-pink h-8 w-8 items-center justify-center rounded-full">
                       <Icon name="CheckCircle" size={16} color="white" />
                     </View>
                   </View>

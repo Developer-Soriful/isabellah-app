@@ -106,7 +106,7 @@ export default function ProfileScreen() {
                 title="Logga ut"
                 description="Logga ut från ditt konto"
                 icon="LogOut"
-                href="/screens/profile/payments"
+                href="/screens/logout"
               />
             </View>
           </Section>

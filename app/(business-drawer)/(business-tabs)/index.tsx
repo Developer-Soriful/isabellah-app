@@ -149,7 +149,7 @@ const HomeScreen = () => {
               title="Senast visade"
               titleSize="lg"
               className="pt-10"
-              link="/screens/products" /*linkText="Visa alla"*/
+              link="/screens/products"
             >
               <CardScroller space={5} className="mt-1 pb-4">
                 <Card
@@ -199,7 +199,7 @@ const HomeScreen = () => {
               title="Populära kreatörer"
               titleSize="lg"
               className="mt-6"
-              link="/screens/products" /*linkText="Visa alla"*/
+              link="/screens/products"
             >
               <CardScroller space={5} className="mt-1 pb-4">
                 <PopularUsers

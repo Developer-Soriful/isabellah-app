@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 import { BusinessModeProvider } from '@/contexts/global/BusinesModeContext';
 import { AuthProvider, useAuth } from '@/contexts/global/AuthContext';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
 function ThemedLayout() {
   const { ThemedStatusBar, screenOptions } = useThemedNavigation();
@@ -46,18 +47,20 @@ function ThemedLayout() {
 
 export default function RootLayout() {
   return (
-    <GestureHandlerRootView
-      className={`bg-light-primary dark:bg-dark-primary ${Platform.OS === 'ios' ? 'pb-0' : ''}`}
-      style={{ flex: 1 }}>
-      <SafeAreaProvider>
-        <AuthProvider>
-          <BusinessModeProvider>
-            <ThemeProvider>
-              <ThemedLayout />
-            </ThemeProvider>
-          </BusinessModeProvider>
-        </AuthProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <ErrorBoundary>
+      <GestureHandlerRootView
+        className={`bg-light-primary dark:bg-dark-primary ${Platform.OS === 'ios' ? 'pb-0' : ''}`}
+        style={{ flex: 1 }}>
+        <SafeAreaProvider>
+          <AuthProvider>
+            <BusinessModeProvider>
+              <ThemeProvider>
+                <ThemedLayout />
+              </ThemeProvider>
+            </BusinessModeProvider>
+          </AuthProvider>
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
+    </ErrorBoundary>
   );
 }
